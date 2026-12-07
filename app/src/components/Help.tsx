@@ -101,9 +101,13 @@ function search(query: string): { topic: string; title: string }[] {
   const texts = articles.filter(a => a.text.toLowerCase().includes(q))
     .sort((a, b) => Number(!a.title.toLowerCase().includes(q)) - Number(!b.title.toLowerCase().includes(q)));
   const described = functions.filter(f => !names.includes(f) && f.desc.toLowerCase().includes(q));
+  // точное имя функции - первым, иначе его заслоняют статьи, где она упомянута
+  const exact = byName.get(q);
+  const hit = (f: Func) => ({ topic: f.name, title: f.name });
   return [
+    ...(exact ? [hit(exact)] : []),
     ...texts.map(a => ({ topic: a.id, title: a.title })),
-    ...[...names, ...described].map(f => ({ topic: f.name, title: f.name })),
+    ...[...names, ...described].filter(f => f !== exact).map(hit),
   ].slice(0, 50);
 }
 
