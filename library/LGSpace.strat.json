@@ -1,6 +1,6 @@
 {
  "name": "LGSpace",
- "description": "Окно модели: открывает окно и передает HSpace схеме",
+ "description": "Окно модели: открывает окно и передаёт HSpace схеме",
  "vars": [
   {
    "name": "HSpace",

@@ -26,8 +26,8 @@ fn require_webview2() {
     const URL: &str = "https://go.microsoft.com/fwlink/p/?LinkId=2124703";
     let wide = |s: &str| s.encode_utf16().chain(Some(0)).collect::<Vec<u16>>();
     let text = wide(
-        "Для работы Stratum Modern нужен компонент Microsoft Edge WebView2 Runtime, а его нет.\n\n\
-         Открыть страницу загрузки? Установите WebView2 и запустите программу снова.",
+        "Не найден Microsoft Edge WebView2 Runtime - без него окно не открыть.\n\n\
+         Открыть страницу загрузки? После установки запустите программу ещё раз.",
     );
     // MB_YESNO | MB_ICONWARNING, ответ IDYES = 6
     let answer = unsafe { MessageBoxW(std::ptr::null_mut(), text.as_ptr(), wide("Stratum Modern").as_ptr(), 0x34) };

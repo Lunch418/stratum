@@ -1,6 +1,6 @@
 {
  "name": "Button",
- "description": "Кнопка: State = 1, пока нажата; Clicks - счетчик нажатий",
+ "description": "Кнопка: State = 1, пока нажата; Clicks - счётчик нажатий",
  "vars": [
   {
    "name": "HSpace",
