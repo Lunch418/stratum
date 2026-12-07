@@ -4,6 +4,7 @@
 // порта к блоку создаёт связь, контекстное меню и Delete удаляют.
 // Контактные площадки - точки, через которые связи идут к переменным самого
 // имиджа схемы ("Вставка -> Контактная площадка").
+import { Icon } from './Icon';
 import { useWindowEvent } from '../hooks';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, type ClassInfo } from '../api';
@@ -444,7 +445,7 @@ export function SchemeCanvas() {
                 onDoubleClick={e => { e.stopPropagation(); if (!isSelf && cls && (cls.children.length || cls.hasScheme)) enterScheme(c.class); }}>
                 <rect className="box" width={w} height={h} />
                 <image href={api.iconUrl(c.class)} x={4} y={(h - ICON) / 2} width={ICON} height={ICON} />
-                <text x={ICON + 10} y={h / 2 + 4}>{isSelf ? `${label} ⌂` : label}<title>{isSelf ? 'Сам имидж схемы: связи с его переменными' : c.name ? `${c.name} [${c.class}]` : c.class}</title></text>
+                <text x={ICON + 10} y={h / 2 + 4}>{label}<title>{isSelf ? 'Сам имидж схемы: связи с его переменными' : c.name ? `${c.name} [${c.class}]` : c.class}</title></text>
                 {ports.map((v, i) => (
                   <circle key={v.name} className="port" cx={i % 2 ? w : 0} cy={8 + Math.floor(i / 2) * 10} r={4} fill={`var(--type-${v.type.toLowerCase()})`} stroke="var(--bg-surface)"
                     onMouseDown={e => { if (!editable) return; e.stopPropagation(); const p = toScene(e); setWire({ from: c.handle, x: p.x, y: p.y }); setSelNode(c.handle); }}>
@@ -489,7 +490,7 @@ export function SchemeCanvas() {
         </g>
       </svg>
       <div className="toolbar">
-        {editable && <button className={`small${placingPad ? ' active' : ''}`} onClick={() => setPlacingPad(v => !v)} title="Вставка -> Контактная площадка: щёлкните на листе">+ Площадка</button>}
+        {editable && <button className={`small${placingPad ? ' active' : ''}`} onClick={() => setPlacingPad(v => !v)} title="Вставка -> Контактная площадка: щёлкните на листе"><Icon name="plus" size={13} />Площадка</button>}
         <button className="small" onClick={fitAll} title="Shift+1">Показать всё</button>
         <button className="small" onClick={() => setView(v => ({ ...v, k: 1 }))} title="Shift+0">100%</button>
         <ZoomSelect k={view.k} onSet={zoomTo} onFit={fitAll} />

@@ -1,4 +1,5 @@
 // Панель отладки: условные точки останова и профиль последнего такта.
+import { Icon } from './Icon';
 import { useEffect, useState } from 'react';
 import { api, type Breakpoint } from '../api';
 import { useStore } from '../store';
@@ -62,7 +63,7 @@ export function Debug() {
               <input type="checkbox" checked={b.enabled} onChange={() => api.breakpointToggle(b.id).then(refresh)} title="Включена" />
               <span className="mono" style={{ flex: 1 }}>{b.expr}</span>
               <span className="muted small" title={b.path}>{b.index !== null ? b.path.split('\\').pop() : `все ${b.class}`}</span>
-              <button aria-label="Убрать" className="small ghost" onClick={() => api.breakpointRemove(b.id).then(refresh)} title="Убрать">×</button>
+              <button aria-label="Убрать" className="small ghost" onClick={() => api.breakpointRemove(b.id).then(refresh)} title="Убрать"><Icon name="close" size={13} /></button>
             </div>
           ))}
         </div>

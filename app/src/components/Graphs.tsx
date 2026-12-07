@@ -1,5 +1,6 @@
 // Графики наблюдаемых переменных: значения по тактам с сервера, SVG-линии
 // с общей осью тактов и своей шкалой у каждой переменной.
+import { Icon } from './Icon';
 import { useEffect, useRef, useState } from 'react';
 import { api, type Trace } from '../api';
 import { useStore } from '../store';
@@ -63,7 +64,7 @@ export function Graphs() {
                 <span className="swatch" style={{ background: COLORS[i % COLORS.length] }} />
                 <span className="name" title={`${t.path}.${t.var}`}>{t.path.split('\\').pop()}.{t.var}</span>
                 <span className="mono val">{last === null ? '-' : fmt(last)}</span>
-                <button aria-label="Убрать" className="small ghost" title="Убрать" onClick={e => { e.stopPropagation(); api.traceRemove(t.id); }}>×</button>
+                <button aria-label="Убрать" className="small ghost" title="Убрать" onClick={e => { e.stopPropagation(); api.traceRemove(t.id); }}><Icon name="close" size={13} /></button>
               </div>
             );
           })}

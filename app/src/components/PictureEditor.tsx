@@ -248,7 +248,7 @@ export function PictureEditor({ kind }: { kind: Kind }) {
     setView({ k, x: mx - (mx - view.x) * (k / view.k), y: my - (my - view.y) * (k / view.k) });
   }
 
-  if (!klass) return <div className="empty">Выберите имидж в иерархии - здесь откроется его рисунок.</div>;
+  if (!klass) return <div className="empty"><Icon name="picture" size={32} />Выберите имидж в иерархии - здесь откроется его рисунок.</div>;
   if (!state) return <div className="empty">Загрузка рисунка...</div>;
 
   const selObjs = state.objects.filter(o => sel.includes(o.handle));
@@ -335,7 +335,7 @@ export function PictureEditor({ kind }: { kind: Kind }) {
           {one.brush && <label>Заливка <input type="color" value={one.brush.color} onChange={e => op({ op: 'set', handle: one.handle, field: 'brush.color', value: e.target.value })} />
             <select value={one.brush.style} onChange={e => op({ op: 'set', handle: one.handle, field: 'brush.style', value: Number(e.target.value) })}><option value={0}>сплошная</option><option value={1}>нет</option></select></label>}
           {one.points && <span className="muted">точек: {one.points.length}</span>}
-          {one.hyper && <span className="muted" title="Гиперссылка">↗ {one.hyper.target || '-'}</span>}
+          {one.hyper && <span className="muted" title="Гиперссылка">-> {one.hyper.target || '-'}</span>}
           <button className="small" onClick={() => setObjDialog(one.handle)} title="Параметры объекта: положение, линия, заливка, текст, гипербаза (двойной щелчок)">Свойства...</button>
         </div>
       )}

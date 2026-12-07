@@ -1,4 +1,5 @@
 // Окно модели: живые окна из ядра; мышь и клавиатура уходят в модель.
+import { Icon } from './Icon';
 import { useEffect, useRef, useState } from 'react';
 import { api, type Control } from '../api';
 import { useStore } from '../store';
@@ -76,7 +77,7 @@ export function ModelView() {
     return () => ro.disconnect();
   }, [frame, fit]);
 
-  if (!frame?.windows.length) return <div className="model"><div className="empty">Модель ещё не открыла окон. Нажмите "Пуск" (F5) или "Шаг" (F10) - окна появятся здесь.</div>{frame?.dialog && <ModelDialogBox d={frame.dialog} />}</div>;
+  if (!frame?.windows.length) return <div className="model"><div className="empty"><Icon name="window" size={32} />Модель ещё не открыла окон. Нажмите "Пуск" (F5) или "Шаг" (F10) - окна появятся здесь.</div>{frame?.dialog && <ModelDialogBox d={frame.dialog} />}</div>;
   const unsupported = frame.unsupported ?? [];
   return <div className="model-view">
     {unsupported.length > 0 && <div className="unsupported" role="status"

@@ -1,5 +1,6 @@
 // Командная палитра (Ctrl+Shift+P / Ctrl+K): команды IDE и переход к
 // имиджам по нечёткому поиску.
+import { Icon } from './Icon';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 export interface Command {
@@ -57,7 +58,9 @@ export function Palette({ commands, onClose }: Props) {
   return (
     <div className="modal-backdrop palette-backdrop" onMouseDown={onClose}>
       <div className="modal palette" onMouseDown={e => e.stopPropagation()}>
-        <input ref={input} type="text" placeholder="Команда или имя имиджа..." value={query} onChange={e => { setCursor(0); setQuery(e.target.value); }} onKeyDown={onKey} spellCheck={false} />
+        <div className="palette-input"><Icon name="search" />
+          <input ref={input} type="text" placeholder="Команда или имя имиджа..." value={query} onChange={e => { setCursor(0); setQuery(e.target.value); }} onKeyDown={onKey} spellCheck={false} />
+        </div>
         <div className="list" ref={list}>
           {items.map((c, i) => (
             <div key={c.id} className={`row${i === cursor ? ' active' : ''}`} onMouseEnter={() => setCursor(i)} onClick={() => { onClose(); c.run(); }}>
@@ -68,6 +71,7 @@ export function Palette({ commands, onClose }: Props) {
           ))}
           {!items.length && <div className="row muted">Ничего не найдено</div>}
         </div>
+        <div className="palette-foot"><span><kbd>Up</kbd><kbd>Down</kbd> выбор</span><span><kbd>Enter</kbd> выполнить</span><span><kbd>Esc</kbd> закрыть</span></div>
       </div>
     </div>
   );

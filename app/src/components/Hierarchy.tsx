@@ -1,5 +1,6 @@
 // Иерархия проекта: дерево экземпляров с фильтром; выбор синхронен со
 // схемой и инспектором. Ниже - библиотечные имиджи.
+import { Icon } from './Icon';
 import { useMemo, useState } from 'react';
 import { DRAG_CLASS } from './SchemeCanvas';
 import { api } from '../api';
@@ -82,7 +83,7 @@ export function Hierarchy() {
                 onContextMenu={e => openMenu(e, inst.class, false, inst.index)}
                 title={inst.path}>
                 <span className="twisty" onClick={e => { e.stopPropagation(); setCollapsed(s => { const n = new Set(s); if (!n.delete(inst.index)) n.add(inst.index); return n; }); }}>
-                  {kids ? (isCollapsed ? '▸' : '▾') : ''}
+                  {kids ? <Icon name={isCollapsed ? 'chevronRight' : 'chevronDown'} size={14} /> : null}
                 </span>
                 <img src={api.iconUrl(inst.class)} alt="" />
                 <span className="name">{inst.name}{inst.name !== inst.class && <span className="muted"> | {inst.class}</span>}</span>
@@ -92,8 +93,8 @@ export function Hierarchy() {
           })}
         </div>
         <div className="panel-title" style={{ cursor: 'pointer' }} onClick={() => setOwnOpen(o => !o)}>
-          Имиджи проекта <span className="spacer" />
-          <button className="small ghost" onClick={e => { e.stopPropagation(); newClass(); }} title="Создать пустой имидж">+ новый</button>
+          <Icon name={ownOpen ? 'chevronDown' : 'chevronRight'} size={14} />Имиджи проекта <span className="spacer" />
+          <button className="small ghost" onClick={e => { e.stopPropagation(); newClass(); }} title="Создать пустой имидж"><Icon name="plus" size={13} />новый</button>
           <span className="muted">{own.length}</span>
         </div>
         {ownOpen && (
@@ -109,7 +110,7 @@ export function Hierarchy() {
           </div>
         )}
         <div className="panel-title" style={{ cursor: 'pointer' }} onClick={() => setLibOpen(o => !o)}>
-          Библиотеки <span className="spacer" /><span className="muted">{libs.length}</span>
+          <Icon name={libOpen ? 'chevronDown' : 'chevronRight'} size={14} />Библиотеки <span className="spacer" /><span className="muted">{libs.length}</span>
         </div>
         {libOpen && [...groups.entries()].map(([g, list]) => (
           <div key={g} className="tree">

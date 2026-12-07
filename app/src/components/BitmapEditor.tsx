@@ -161,9 +161,9 @@ export function BitmapEditor({ klass, kind, handle, onClose, onSaved }: Props) {
           <button aria-label="Отменить" className="small icon-only" onClick={undo} title="Отменить"><Icon name="undo" /></button>
           <button aria-label="Сетка" className={`small icon-only${grid ? ' active' : ''}`} onClick={() => setGrid(g => !g)} title="Сетка"><Icon name="grid" /></button>
           <span className="sep" />
-          <button aria-label="Мельче" title="Мельче" className="small ghost mono" onClick={() => setZoom(z => Math.max(1, z - 1))}>−</button>
+          <button aria-label="Мельче" title="Мельче" className="small ghost mono" onClick={() => setZoom(z => Math.max(1, z - 1))}><Icon name="minus" size={14} /></button>
           <span className="mono small zoom-value" aria-live="polite">{zoom}×</span>
-          <button aria-label="Крупнее" title="Крупнее" className="small ghost mono" onClick={() => setZoom(z => Math.min(32, z + 1))}>+</button>
+          <button aria-label="Крупнее" title="Крупнее" className="small ghost mono" onClick={() => setZoom(z => Math.min(32, z + 1))}><Icon name="plus" size={14} /></button>
         </div>
         <div className="modal-body bitmap-body">
           {error ? <div className="muted">{error}</div> : <canvas ref={canvas} onMouseDown={onDown} onMouseMove={onMove} onMouseUp={onUp} onMouseLeave={onUp} onContextMenu={e => e.preventDefault()} />}

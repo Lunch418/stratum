@@ -1,5 +1,6 @@
 // Свойства графического объекта окна модели (диалог "Свойства двухмерного
 // объекта" оригинала как панель): положение, линия, заливка, точки.
+import { Icon } from './Icon';
 import { useEffect, useState } from 'react';
 import { api, type ObjectProps as Props } from '../api';
 import { useStore } from '../store';
@@ -39,7 +40,7 @@ export function ObjectProps() {
   return (
     <>
       <div className="panel-title">Объект #{o.handle} | {kindName(o.kind)} <span className="spacer" />
-        <button aria-label="Снять выбор" className="small ghost" onClick={() => pickObject(null)} title="Снять выбор">×</button>
+        <button aria-label="Снять выбор" className="small ghost" onClick={() => pickObject(null)} title="Снять выбор"><Icon name="close" size={13} /></button>
       </div>
       <div className="props">
         <label className="prop"><span>Имя</span><input type="text" defaultValue={o.name} key={'name' + o.name} onBlur={e => e.target.value !== o.name && set('name', e.target.value)} /></label>

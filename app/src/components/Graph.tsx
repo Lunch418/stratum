@@ -4,6 +4,7 @@
 // с числом узлов; вид можно двигать мышью и масштабировать колесом. Подписи
 // не наезжают друг на друга: каждая ставится туда, где свободно, а если
 // места нет - прячется до наведения.
+import { Icon } from './Icon';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../store';
 
@@ -178,7 +179,7 @@ export function Graph() {
           {shown.nodes.length} перем. | {shown.edges.length} дуг{hidden ? ` | ${hidden} подп. скрыто` : ''}
         </span>
       </div>
-      {!data && <div className="empty">Выберите имидж со схемой - здесь появится граф связей его переменных.</div>}
+      {!data && <div className="empty"><Icon name="graph" size={32} />Выберите имидж со схемой - здесь появится граф связей его переменных.</div>}
       {data && !shown.nodes.length && <div className="empty">В схеме "{klass}" нет зависимостей между переменными.</div>}
       <svg width={size.w} height={size.h} onWheel={onWheel} className={pan ? 'panning' : undefined}
         onMouseDown={e => { if (e.button === 0) setPan({ sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y }); }}

@@ -3,6 +3,7 @@
 // подменю раскрываются вправо, Escape закрывает. С клавиатуры: стрелки
 // ходят по заголовкам и пунктам, Enter/пробел выбирают, -> и ← открывают
 // и закрывают подменю, Home/End - к первому и последнему пункту.
+import { Icon } from './Icon';
 import { useEffect, useRef, useState } from 'react';
 
 export interface MenuItem {
@@ -112,10 +113,10 @@ function MenuList({ items, close, autoFocus, label, side, back }: {
             role={it.checked !== undefined ? 'menuitemcheckbox' : 'menuitem'} aria-checked={it.checked !== undefined ? !!it.checked : undefined}
             aria-haspopup={it.sub ? 'menu' : undefined} aria-expanded={it.sub ? sub === i : undefined}
             onClick={e => { if (it.sub) { setSubKbd(e.detail === 0); setSub(i); return; } if (it.run) { close(e.detail === 0); it.run(); } }}>
-            <span className="menu-check" aria-hidden="true">{it.checked ? '✓' : ''}</span>
+            <span className="menu-check" aria-hidden="true">{it.checked ? <Icon name="check" size={14} /> : null}</span>
             <span className="menu-label">{it.label}</span>
             {it.hint && <span className="muted menu-hint">{it.hint}</span>}
-            {it.sub && <span className="muted menu-more" aria-hidden="true">{">"}</span>}
+            {it.sub && <span className="muted menu-more" aria-hidden="true"><Icon name="chevronRight" size={14} /></span>}
           </button>
           {it.sub && sub === i && (
             <div className="submenu">

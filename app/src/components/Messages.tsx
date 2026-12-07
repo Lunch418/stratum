@@ -1,4 +1,5 @@
 // Панель сообщений: компиляция, LogMessage, ошибки времени выполнения.
+import { Icon } from './Icon';
 import { useState } from 'react';
 import { useStore } from '../store';
 
@@ -19,10 +20,10 @@ export function Messages() {
         <span className="spacer" /><span className="muted">{own.length + log.length}</span>
       </div>
       <div className="scroll messages">
-        {log.map((l, i) => <div key={'l' + i} className={`row${l.startsWith('ошибка') ? ' error' : ''}`}><span className="where">модель</span><span>{l}</span></div>)}
+        {log.map((l, i) => <div key={'l' + i} className={`row${l.startsWith('ошибка') ? ' error' : ''}`}><span className="lvl">{l.startsWith('ошибка') && <Icon name="error" size={13} />}</span><span className="where">модель</span><span>{l}</span></div>)}
         {own.slice().reverse().map((m, i) => (
           <div key={i} className={`row ${m.level}`} onClick={() => m.level === 'error' && setTab('code')} style={{ cursor: m.level === 'error' ? 'pointer' : 'default' }}>
-            <span className="where">{m.where}</span><span>{m.text}</span>
+            <span className="lvl"><Icon name={m.level === 'error' ? 'error' : 'info'} size={13} /></span><span className="where">{m.where}</span><span>{m.text}</span>
           </div>
         ))}
       </div>

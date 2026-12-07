@@ -402,8 +402,8 @@ export function CalcOrderDialog({ onClose }: { onClose: () => void }) {
               </div>); })}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <button type="button" className="small" disabled={sel === null} onClick={() => move(-1)}>▲ Выше</button>
-            <button type="button" className="small" disabled={sel === null} onClick={() => move(1)}>▼ Ниже</button>
+            <button type="button" className="small" disabled={sel === null} onClick={() => move(-1)}><Icon name="up" size={13} />Выше</button>
+            <button type="button" className="small" disabled={sel === null} onClick={() => move(1)}><Icon name="down" size={13} />Ниже</button>
           </div>
         </div>
       </div>
@@ -421,13 +421,13 @@ export function FilePickDialog({ title, ext, onPick, onClose, save }: { title: s
     <Frame title={title} width={640} onClose={onClose} onSubmit={() => path.trim() && onPick(path.trim())} action={save ? 'Сохранить' : 'Открыть'}>
       <div className="modal-body">
         <div className="mono small muted" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <button type="button" className="small" disabled={!listing?.parent} onClick={() => listing?.parent && setDir(listing.parent)}>↑</button>{listing?.dir}
+          <button type="button" className="small icon-only" aria-label="На уровень выше" title="На уровень выше" disabled={!listing?.parent} onClick={() => listing?.parent && setDir(listing.parent)}><Icon name="parent" size={14} /></button>{listing?.dir}
         </div>
         <div className="scroll list" style={{ maxHeight: 300, border: '1px solid var(--border)', borderRadius: 6, marginTop: 6 }}>
           {listing?.entries.map(e => (
             <div key={e.path} className={`row${path === e.path ? ' selected' : ''}`} style={{ cursor: 'pointer' }}
               onClick={() => e.kind === 'file' ? setPath(e.path) : setDir(e.path)} onDoubleClick={() => e.kind === 'file' && onPick(e.path)}>
-              <span className="muted" style={{ width: 18 }}>{e.kind === 'file' ? '▫' : '▸'}</span>{e.name}
+              <span className="muted" style={{ width: 18 }}><Icon name={e.kind === 'file' ? 'file' : 'folder'} size={14} /></span>{e.name}
             </div>
           ))}
           {!listing?.entries.length && <div className="muted" style={{ padding: 10 }}>Нет файлов {ext.split(',').map(e => '.' + e).join(', ')}.</div>}

@@ -9,6 +9,7 @@ programs include the following third-party components under their own licenses.
 |---|---|---|
 | React, React DOM | 19.x | MIT |
 | Zustand | 5.x | MIT |
+| Lucide icons (lucide-react) | 1.x | ISC (portions from Feather, MIT) |
 | Monaco Editor, @monaco-editor/react | 0.57 / 4.7 | MIT (Monaco ships its own third-party notices inside the package) |
 | Golos Text (variable font, via Fontsource) | 5.x | SIL Open Font License 1.1 |
 | JetBrains Mono (variable font, via Fontsource) | 5.x | SIL Open Font License 1.1 |

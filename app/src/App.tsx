@@ -180,7 +180,7 @@ export default function App() {
   return (
     <div className={`ide${view.toolbar ? '' : ' no-toolbar'}${view.statusbar ? '' : ' no-statusbar'}`}>
       <header className="topbar">
-        <span className="brand">Stratum<span className="brand-accent">Modern</span></span>
+        <span className="brand"><img src="/favicon.svg" alt="" width={18} height={18} />Stratum<span className="brand-accent">Modern</span></span>
         <MenuBar menus={menus} />
         <span className="sep" />
         <div className="transport">
@@ -285,12 +285,12 @@ export default function App() {
         <aside className="left"><Hierarchy /></aside>
         <section className="center">
           <div className="tabs">
-            <button className={s.tab === 'scheme' ? 'active' : ''} onClick={() => s.setTab('scheme')}>Схема</button>
-            <button className={s.tab === 'code' ? 'active' : ''} onClick={() => s.setTab('code')}>Код{s.selectedClass && <span className="tab-sub">{s.selectedClass}</span>}</button>
-            <button className={s.tab === 'model' ? 'active' : ''} onClick={() => s.setTab('model')}>Окно модели{frame?.windows.length ? <span className="tab-count">{frame.windows.length}</span> : null}</button>
-            <button className={s.tab === 'picture' ? 'active' : ''} onClick={() => s.setTab('picture')}>Рисунок{s.selectedClass && <span className="tab-sub">{s.selectedClass}</span>}</button>
-            <button className={s.tab === 'icon' ? 'active' : ''} onClick={() => s.setTab('icon')}>Иконка</button>
-            <button className={s.tab === 'graph' ? 'active' : ''} onClick={() => s.setTab('graph')}>Граф</button>
+            <button className={s.tab === 'scheme' ? 'active' : ''} onClick={() => s.setTab('scheme')}><Icon name="scheme" size={14} />Схема</button>
+            <button className={s.tab === 'code' ? 'active' : ''} onClick={() => s.setTab('code')}><Icon name="code" size={14} />Код{s.selectedClass && <span className="tab-sub">{s.selectedClass}</span>}</button>
+            <button className={s.tab === 'model' ? 'active' : ''} onClick={() => s.setTab('model')}><Icon name="window" size={14} />Окно модели{frame?.windows.length ? <span className="tab-count">{frame.windows.length}</span> : null}</button>
+            <button className={s.tab === 'picture' ? 'active' : ''} onClick={() => s.setTab('picture')}><Icon name="picture" size={14} />Рисунок{s.selectedClass && <span className="tab-sub">{s.selectedClass}</span>}</button>
+            <button className={s.tab === 'icon' ? 'active' : ''} onClick={() => s.setTab('icon')}><Icon name="icon" size={14} />Иконка</button>
+            <button className={s.tab === 'graph' ? 'active' : ''} onClick={() => s.setTab('graph')}><Icon name="graph" size={14} />Граф</button>
           </div>
           {frame?.halt && (
             <div className={`halt ${frame.halt.kind}`}>
@@ -306,7 +306,7 @@ export default function App() {
           )}
           {s.tab === 'scheme' && (
             <div className="breadcrumbs">
-              {s.schemePath.map((p, i) => <span key={i}>{i > 0 && ' > '}<button onClick={() => s.goToScheme(i)}>{p}</button></span>)}
+              {s.schemePath.map((p, i) => <span key={i}>{i > 0 && <Icon name="chevronRight" size={12} />}<button onClick={() => s.goToScheme(i)}>{p}</button></span>)}
             </div>
           )}
           <div className="tab-body">
@@ -324,10 +324,10 @@ export default function App() {
         </aside>
         <section className="bottom">
           <div className="tabs small-tabs">
-            <button className={s.bottomTab === 'messages' ? 'active' : ''} onClick={() => s.setBottomTab('messages')}>Сообщения</button>
-            <button className={s.bottomTab === 'graphs' ? 'active' : ''} onClick={() => s.setBottomTab('graphs')}>Графики{s.traceCount ? <span className="tab-count">{s.traceCount}</span> : null}</button>
-            <button className={s.bottomTab === 'debug' ? 'active' : ''} onClick={() => s.setBottomTab('debug')}>Отладка</button>
-            <button className={s.bottomTab === 'search' ? 'active' : ''} onClick={() => s.setBottomTab('search')}>Поиск</button>
+            <button className={s.bottomTab === 'messages' ? 'active' : ''} onClick={() => s.setBottomTab('messages')}><Icon name="messages" size={14} />Сообщения</button>
+            <button className={s.bottomTab === 'graphs' ? 'active' : ''} onClick={() => s.setBottomTab('graphs')}><Icon name="chart" size={14} />Графики{s.traceCount ? <span className="tab-count">{s.traceCount}</span> : null}</button>
+            <button className={s.bottomTab === 'debug' ? 'active' : ''} onClick={() => s.setBottomTab('debug')}><Icon name="debug" size={14} />Отладка</button>
+            <button className={s.bottomTab === 'search' ? 'active' : ''} onClick={() => s.setBottomTab('search')}><Icon name="search" size={14} />Поиск</button>
           </div>
           <div className="tab-body" style={{ display: 'flex', flexDirection: 'column' }}>
             {s.bottomTab === 'messages' ? <Messages /> : s.bottomTab === 'graphs' ? <Graphs /> : s.bottomTab === 'debug' ? <Debug /> : <Search />}
@@ -335,7 +335,7 @@ export default function App() {
         </section>
       </div>
       <footer className="statusbar">
-        <span className={`mode ${running ? 'run' : 'pause'}`}>{running ? 'Выполнение' : 'Пауза'}</span>
+        <span className={`mode ${running ? 'run' : 'pause'}`}><Icon name={running ? 'play' : 'pause'} size={11} />{running ? 'Выполнение' : 'Пауза'}</span>
         {env.statusTicks && <span className="mono">такт {frame?.tick ?? 0}</span>}
         {env.statusPerf && <span className="mono" title="Тактов в секунду">{tps} т/с</span>}
         <span>{s.selectedClass ?? ''}</span>

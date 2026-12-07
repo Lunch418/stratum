@@ -1,5 +1,6 @@
 // Редактор текста имиджа: Monaco с грамматикой языка Stratum, подсказками
 // по 960 функциям и константам, ошибками разбора от ядра.
+import { Icon } from './Icon';
 import Editor, { loader, type Monaco, type OnMount } from '@monaco-editor/react';
 import * as monacoLib from 'monaco-editor';
 import type { editor as MonacoEditor, Position } from 'monaco-editor';
@@ -206,7 +207,7 @@ export function CodeEditor() {
     });
   };
 
-  if (!klass) return <div className="empty">Выберите имидж в иерархии - здесь откроется его текст.</div>;
+  if (!klass) return <div className="empty"><Icon name="code" size={32} />Выберите имидж в иерархии - здесь откроется его текст.</div>;
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       <div className="panel-title">
