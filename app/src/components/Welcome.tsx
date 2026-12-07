@@ -15,10 +15,10 @@ export function Welcome({ onClose, onOpen }: { onClose: () => void; onOpen: () =
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => { fetch('/api/examples').then(r => r.json()).then(setExamples).catch(() => setError('Не удалось получить список примеров')); }, []);
+  useEffect(() => { fetch('/api/examples').then(r => r.json()).then(setExamples).catch(() => setError('Примеры не загрузились: ядро не отвечает')); }, []);
 
   async function start(url: string, run: boolean) {
-    if (unsaved && !window.confirm('В текущем проекте есть несохранённые правки - они пропадут. Продолжить?')) return;
+    if (unsaved && !window.confirm('Есть несохранённые правки, они пропадут. Продолжить?')) return;
     setBusy(true);
     setError('');
     try {
@@ -36,24 +36,24 @@ export function Welcome({ onClose, onOpen }: { onClose: () => void; onOpen: () =
 
   return (
     <div className="modal-backdrop" onMouseDown={onClose}>
-      <div className="modal welcome" style={{ width: 'min(620px, 94vw)' }} role="dialog" aria-label="Начало работы" onMouseDown={e => e.stopPropagation()}>
+      <div className="modal welcome" role="dialog" aria-label="Начало работы" onMouseDown={e => e.stopPropagation()}>
         <div className="panel-title">Начало работы <span className="spacer" /><button aria-label="Закрыть" title="Закрыть (Esc)" className="small ghost icon-only" onClick={onClose}><Icon name="close" /></button></div>
-        <div className="modal-body" style={{ maxHeight: '70vh', overflow: 'auto' }}>
-          <div className="welcome-actions" style={{ display: 'flex', gap: 8 }}>
-            <button autoFocus className="primary" disabled={busy} onClick={() => start('/api/starter', false)}>Новый проект</button>
-            <button disabled={busy} onClick={onOpen}>Открыть проект...</button>
+        <div className="modal-body">
+          <div className="welcome-actions">
+            <button autoFocus className="primary" disabled={busy} onClick={() => start('/api/starter', false)}><Icon name="plus" size={14} />Новый проект</button>
+            <button disabled={busy} onClick={onOpen}><Icon name="open" size={14} />Открыть проект...</button>
           </div>
-          <div className="panel-title" style={{ padding: '12px 0 4px', border: 0 }}>Примеры</div>
-          <div className="welcome-examples" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 8 }}>
+          <h3>Примеры</h3>
+          <div className="welcome-examples">
             {examples.map(e => (
-              <button key={e.id} className="welcome-example" disabled={busy} style={{ display: 'block', textAlign: 'left', height: 'auto', padding: 8, whiteSpace: 'normal' }}
+              <button key={e.id} className="welcome-example" disabled={busy}
                 onClick={() => start('/api/example?id=' + encodeURIComponent(e.id), true)}>
-                <b style={{ display: 'block' }}>{e.title}</b>
+                <b>{e.title}</b>
                 <span className="muted small">{e.description}</span>
               </button>
             ))}
           </div>
-          {error && <div className="small" role="alert" style={{ marginTop: 8 }}>{error}</div>}
+          {error && <div className="welcome-error small" role="alert">{error}</div>}
         </div>
       </div>
     </div>
