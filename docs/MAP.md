@@ -8,7 +8,8 @@
 - bin/stratum.rs - CLI ядра (запуск, проверка, экспорт, декомпиляция)
 
 ### formats/ - чтение и запись файлов Stratum 2000 и родного формата
-- mod.rs - реэкспорт подмодулей
+- mod.rs - реэкспорт подмодулей, load_project, порядок библиотек
+- builtin.rs (+core/build.rs) - вшитые library/ и examples/, новый проект: library, examples, extract_example, create_starter
 - reader.rs / writer.rs - little-endian поля и строки с префиксом длины: Reader, Writer, FormatError
 - cp1251.rs - перекодировка CP1251: decode, encode
 - dbf.rs - таблицы dBASE: Table, Field, Row, Codepage (cp866/cp1251), parse, to_bytes
@@ -61,6 +62,7 @@
 - guard.rs - защита сервера от чужих страниц: new_token, host_ok, origin_ok, token_ok
 
 ## core/tests
+- builtin.rs - своя библиотека и примеры: разбор, окно, мышь
 - corpus.rs - корпус из fixtures/ (локально) | equations.rs - решатель на проекте в памяти
 - fuzz_parsers.rs - fuzz: битые .cls/.vdr/.spj не должны паниковать
 - player_guard.rs - защита сервера на живом сервере | semantics.rs - семантика языка (регистр, фазы)
@@ -74,6 +76,10 @@
 - components/: ModelView, SchemeCanvas (схема), Hierarchy, DbfViewer (таблицы DBF), Inspector, ObjectProps/ObjectDialog, CodeEditor (Monaco), Debug, Messages, Graph/Graphs, PictureEditor, BitmapEditor, Palette, Help, Search, Options, MenuBar, Open/Link/Path/Print/ChooseClass/ProjectDialogs, Icon, ZoomSelect
 ## app/src-tauri/src
 - main.rs - оболочка Tauri: поднимает ядро и WebView (WebviewWindowBuilder)
+
+## library/, examples/
+- library/ - свои имиджи (родной формат) и icons.json (операции редактора графики)
+- examples/ - примеры; about.txt: заголовок и описание для экрана приветствия (app/src/components/Welcome.tsx)
 
 ## tools/ (Python/sh)
 - Форматы: cls_dump.py, spj_dump.py, vdr_dump.py, dbm2png.py, dump_resources.py, disasm.py, tpl2json.py

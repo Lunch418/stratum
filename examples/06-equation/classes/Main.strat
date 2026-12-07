@@ -1,0 +1,8 @@
+HANDLE HSpace
+FLOAT a
+FLOAT x
+FLOAT check
+
+x*x*x + x = a
+? x
+check := ~x * ~x * ~x + ~x

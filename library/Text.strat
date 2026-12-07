@@ -1,0 +1,22 @@
+HANDLE HSpace
+FLOAT x
+FLOAT y
+STRING Text
+FLOAT Size
+COLORREF FgColor
+HANDLE local HObject,HFont,HString,HText
+FLOAT local ret
+
+if (~HSpace == 0)
+ HSpace := GetVarH("..", "HSpace")
+endif
+if ((~HSpace != 0) && (~HObject == 0))
+ HFont := CreateFont2dpt(~HSpace, "Arial", ~Size, 0)
+ HString := CreateString2d(~HSpace, ~Text)
+ HText := CreateText2d(~HSpace, ~HFont, ~HString, ~FgColor, rgb(255,255,255))
+ HObject := CreateRasterText2d(~HSpace, ~HText, ~x, ~y, 0)
+endif
+if (~HObject != 0)
+ ret := SetString2d(~HSpace, ~HString, ~Text)
+ ret := SetObjectOrg2d(~HSpace, ~HObject, ~x, ~y)
+endif

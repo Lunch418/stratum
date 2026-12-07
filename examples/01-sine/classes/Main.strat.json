@@ -1,0 +1,113 @@
+{
+ "name": "Main",
+ "description": "Синусоида",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "amp",
+   "type": "FLOAT",
+   "default": "0.7",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "freq",
+   "type": "FLOAT",
+   "default": "1",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "t",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "signal",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [
+  {
+   "handle": 2,
+   "class": "LGSpace",
+   "name": "win",
+   "x": 0,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 3,
+   "class": "HSlider",
+   "name": "amp",
+   "x": 90,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 4,
+   "class": "HSlider",
+   "name": "freq",
+   "x": 180,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 5,
+   "class": "Oscilloscope",
+   "name": "scope",
+   "x": 270,
+   "y": 0,
+   "flags": 0
+  }
+ ],
+ "links": [
+  {
+   "handle": 100,
+   "source": 3,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "amp"
+    ]
+   ]
+  },
+  {
+   "handle": 101,
+   "source": 4,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "freq"
+    ]
+   ]
+  },
+  {
+   "handle": 102,
+   "source": 5,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "signal"
+    ]
+   ]
+  }
+ ]
+}

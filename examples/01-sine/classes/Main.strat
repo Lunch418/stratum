@@ -1,0 +1,8 @@
+HANDLE HSpace
+FLOAT amp
+FLOAT freq
+FLOAT t
+FLOAT signal
+
+t := t + 0.1 * ~freq
+signal := ~amp * sin(~t)

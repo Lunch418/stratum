@@ -1,0 +1,36 @@
+HANDLE HSpace
+FLOAT x
+FLOAT y
+FLOAT Width
+FLOAT Height
+STRING Text
+FLOAT State
+FLOAT Clicks
+HANDLE local HObject,HBox,HLabel,HPen,HBrush,HFont,HString,HText
+FLOAT local msg,xPos,yPos,fwKeys,ret
+
+if (~HSpace == 0)
+ HSpace := GetVarH("..", "HSpace")
+endif
+if ((~HSpace != 0) && (~HObject == 0))
+ HPen := CreatePen2d(~HSpace, 0, 1, rgb(90,100,120), 13)
+ HBrush := CreateBrush2d(~HSpace, 0, 0, rgb(226,232,242), 0, 13)
+ HBox := CreatePolyLine2d(~HSpace, ~HPen, ~HBrush, ~x, ~y, ~x + ~Width, ~y, ~x + ~Width, ~y + ~Height, ~x, ~y + ~Height, ~x, ~y)
+ HFont := CreateFont2dpt(~HSpace, "Arial", 10, 0)
+ HString := CreateString2d(~HSpace, ~Text)
+ HText := CreateText2d(~HSpace, ~HFont, ~HString, rgb(30,30,30), rgb(255,255,255))
+ HLabel := CreateRasterText2d(~HSpace, ~HText, ~x + 10, ~y + 7, 0)
+ HObject := CreateGroup2d(~HSpace, ~HBox, ~HLabel)
+ ret := RegisterObject(~HSpace, ~HObject, "", WM_LBUTTONDOWN, 1)
+ ret := RegisterObject(~HSpace, ~HObject, "", WM_LBUTTONUP, 0)
+endif
+if (~msg == WM_LBUTTONDOWN)
+ State := 1
+ Clicks := ~Clicks + 1
+ ret := SetBrushColor2d(~HSpace, ~HBrush, rgb(170,190,225))
+endif
+if (~msg == WM_LBUTTONUP)
+ State := 0
+ ret := SetBrushColor2d(~HSpace, ~HBrush, rgb(226,232,242))
+endif
+msg := 0

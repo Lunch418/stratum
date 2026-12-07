@@ -1,0 +1,175 @@
+{
+ "name": "Main",
+ "description": "Светофор",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "t",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "night",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "red",
+   "type": "FLOAT",
+   "default": "1",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "yellow",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "green",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "step",
+   "type": "FLOAT",
+   "default": "1",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [
+  {
+   "handle": 2,
+   "class": "LGSpace",
+   "name": "win",
+   "x": 0,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 3,
+   "class": "Rectangle",
+   "name": "body",
+   "x": 90,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 4,
+   "class": "Lamp",
+   "name": "r",
+   "x": 180,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 5,
+   "class": "Lamp",
+   "name": "y",
+   "x": 270,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 6,
+   "class": "Lamp",
+   "name": "g",
+   "x": 0,
+   "y": 80,
+   "flags": 0
+  },
+  {
+   "handle": 7,
+   "class": "CheckBox",
+   "name": "night",
+   "x": 90,
+   "y": 80,
+   "flags": 0
+  },
+  {
+   "handle": 8,
+   "class": "NumberIn",
+   "name": "speed",
+   "x": 180,
+   "y": 80,
+   "flags": 0
+  }
+ ],
+ "links": [
+  {
+   "handle": 100,
+   "source": 4,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Light",
+     "red"
+    ]
+   ]
+  },
+  {
+   "handle": 101,
+   "source": 5,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Light",
+     "yellow"
+    ]
+   ]
+  },
+  {
+   "handle": 102,
+   "source": 6,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Light",
+     "green"
+    ]
+   ]
+  },
+  {
+   "handle": 103,
+   "source": 7,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "State",
+     "night"
+    ]
+   ]
+  },
+  {
+   "handle": 104,
+   "source": 8,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "step"
+    ]
+   ]
+  }
+ ]
+}

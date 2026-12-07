@@ -12,7 +12,34 @@ use std::path::PathBuf;
 use std::sync::{mpsc, Arc};
 use tauri::{WebviewUrl, WebviewWindowBuilder};
 
+/// Окно рисует WebView2. В Windows 11 и обновлённой Windows 10 он есть, а где
+/// нет - переносной exe без установщика молча не открылся бы: объясняем.
+#[cfg(windows)]
+fn require_webview2() {
+    if tauri::webview_version().is_ok() {
+        return;
+    }
+    #[link(name = "user32")]
+    extern "system" {
+        fn MessageBoxW(window: *mut core::ffi::c_void, text: *const u16, caption: *const u16, kind: u32) -> i32;
+    }
+    const URL: &str = "https://go.microsoft.com/fwlink/p/?LinkId=2124703";
+    let wide = |s: &str| s.encode_utf16().chain(Some(0)).collect::<Vec<u16>>();
+    let text = wide(
+        "Для работы Stratum Modern нужен компонент Microsoft Edge WebView2 Runtime, а его нет.\n\n\
+         Открыть страницу загрузки? Установите WebView2 и запустите программу снова.",
+    );
+    // MB_YESNO | MB_ICONWARNING, ответ IDYES = 6
+    let answer = unsafe { MessageBoxW(std::ptr::null_mut(), text.as_ptr(), wide("Stratum Modern").as_ptr(), 0x34) };
+    if answer == 6 {
+        let _ = std::process::Command::new("explorer").arg(URL).spawn();
+    }
+    std::process::exit(1);
+}
+
 fn main() {
+    #[cfg(windows)]
+    require_webview2();
     // без аргумента открывается пустая IDE с диалогом «Открыть проект»
     let project = std::env::args().nth(1).map(PathBuf::from).unwrap_or_default();
     let libraries = stratum_core::formats::default_library_dirs();

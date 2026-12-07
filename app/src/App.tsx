@@ -23,6 +23,7 @@ import { handleBrowse } from './dbBrowse';
 import { DbfViewer } from './components/DbfViewer';
 import { NewProjectDialog, InfoDialog } from './components/ProjectDialogs';
 import { OpenDialog } from './components/OpenDialog';
+import { Welcome } from './components/Welcome';
 import { Palette, type Command } from './components/Palette';
 import { Icon } from './components/Icon';
 import { MenuBar } from './components/MenuBar';
@@ -91,7 +92,7 @@ export default function App() {
       const [tab, name] = location.hash.slice(1).split('/');
       if (tab === 'code' || tab === 'model' || tab === 'scheme' || tab === 'graph' || tab === 'picture' || tab === 'icon') s.setTab(tab);
       if (name) s.select(decodeURIComponent(name));
-      if (useStore.getState().project?.empty) setDialog('open');
+      if (useStore.getState().project?.empty) setDialog('welcome');
     }).catch(e => s.say({ level: 'error', where: 'ядро', text: String(e) }));
   // oxlint-disable-next-line react-hooks/exhaustive-deps -- intentional
   }, []);
@@ -205,7 +206,8 @@ export default function App() {
         <button aria-label={s.theme === 'light' ? 'Тёмная тема' : 'Светлая тема'} className="ghost icon-only" onClick={s.toggleTheme} title={s.theme === 'light' ? 'Тёмная тема' : 'Светлая тема'}><Icon name={s.theme === 'light' ? 'moon' : 'sun'} /></button>
         </div>
       </header>
-      {dialog === 'open' && <OpenDialog required={!!s.project?.empty} onClose={() => setDialog(null)} />}
+      {dialog === 'welcome' && <Welcome onClose={() => setDialog(null)} onOpen={() => setDialog('open')} />}
+      {dialog === 'open' && <OpenDialog required={false} onClose={() => setDialog(null)} />}
       {s.paletteOpen && <Palette commands={commands} onClose={() => s.setPaletteOpen(false)} />}
       {dialog === 'saveAs' && s.project && (
         <PathDialog title="Сохранить проект как" action="Сохранить" initial={s.project.native ? s.project.dir : s.project.dir.replace(/[\\/]+$/, '') + '-modern'}

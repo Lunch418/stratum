@@ -1,0 +1,12 @@
+HANDLE HSpace
+STRING WindowName
+FLOAT Width
+FLOAT Height
+FLOAT local ret
+
+
+if (~HSpace == 0)
+ HSpace := OpenSchemeWindow(~WindowName, GetClassName(".."), "WS_NORESIZE")
+ ret := SetClientSize(~WindowName, ~Width, ~Height)
+ ret := SetVar("..", "HSpace", ~HSpace)
+endif

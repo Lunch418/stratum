@@ -1,0 +1,183 @@
+{
+ "name": "HSlider",
+ "description": "Ползунок: Value от min до max, тянется мышью",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "x",
+   "type": "FLOAT",
+   "default": "20",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "y",
+   "type": "FLOAT",
+   "default": "20",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Width",
+   "type": "FLOAT",
+   "default": "200",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "min",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "max",
+   "type": "FLOAT",
+   "default": "100",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Value",
+   "type": "FLOAT",
+   "default": "50",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Text",
+   "type": "STRING",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HObject",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HTrack",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HKnob",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HLabel",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HPen",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HBrush",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HTrackPen",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HFont",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HString",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HText",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "msg",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "xPos",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "yPos",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "fwKeys",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "ret",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "drag",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "k",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [],
+ "links": []
+}

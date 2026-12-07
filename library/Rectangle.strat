@@ -1,0 +1,23 @@
+HANDLE HSpace
+FLOAT x
+FLOAT y
+FLOAT Width
+FLOAT Height
+COLORREF PenColor
+COLORREF BrushColor
+HANDLE local HObject,HPen,HBrush
+FLOAT local ret
+
+if (~HSpace == 0)
+ HSpace := GetVarH("..", "HSpace")
+endif
+if ((~HSpace != 0) && (~HObject == 0))
+ HPen := CreatePen2d(~HSpace, 0, 1, ~PenColor, 13)
+ HBrush := CreateBrush2d(~HSpace, 0, 0, ~BrushColor, 0, 13)
+ HObject := CreatePolyLine2d(~HSpace, ~HPen, ~HBrush, ~x, ~y, ~x + ~Width, ~y, ~x + ~Width, ~y + ~Height, ~x, ~y + ~Height, ~x, ~y)
+endif
+if (~HObject != 0)
+ ret := SetObjectOrg2d(~HSpace, ~HObject, ~x, ~y)
+ ret := SetObjectSize2d(~HSpace, ~HObject, ~Width, ~Height)
+ ret := SetBrushColor2d(~HSpace, ~HBrush, ~BrushColor)
+endif

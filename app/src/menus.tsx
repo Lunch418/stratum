@@ -59,6 +59,7 @@ export function buildMenus(ctx: MenuContext): Menu[] {
         { label: 'Векторный рисунок', run: () => s.setTab('picture'), disabled: noProject },
       ] },
       { label: 'Открыть...', hint: 'Ctrl+O', run: () => ctx.open('open') },
+      { label: 'Начало и примеры...', run: () => ctx.open('welcome') },
       { sep: true },
       { label: 'Сохранить всё', hint: 'Ctrl+S', run: ctx.save, disabled: noProject },
       { label: 'Сохранить проект как...', run: () => ctx.open('saveAs'), disabled: noProject },

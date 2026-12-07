@@ -1,0 +1,48 @@
+HANDLE HSpace
+FLOAT x
+FLOAT y
+FLOAT Width
+FLOAT Height
+FLOAT min
+FLOAT max
+FLOAT Value
+STRING Text
+COLORREF Color
+HANDLE local HObject,HFrame,HPen,HLine,HBrush,HFont,HString,HText,HLabel
+FLOAT local ret,n,i,k,yy
+
+if (~HSpace == 0)
+ HSpace := GetVarH("..", "HSpace")
+endif
+if ((~HSpace != 0) && (~HFrame == 0))
+ HPen := CreatePen2d(~HSpace, 0, 1, rgb(120,130,150), 13)
+ HLine := CreatePen2d(~HSpace, 0, 2, ~Color, 13)
+ HBrush := CreateBrush2d(~HSpace, 0, 0, rgb(248,250,253), 0, 13)
+ HFrame := CreatePolyLine2d(~HSpace, ~HPen, ~HBrush, ~x, ~y, ~x + ~Width, ~y, ~x + ~Width, ~y + ~Height, ~x, ~y + ~Height, ~x, ~y)
+ HFont := CreateFont2dpt(~HSpace, "Arial", 9, 0)
+ HString := CreateString2d(~HSpace, ~Text)
+ HText := CreateText2d(~HSpace, ~HFont, ~HString, rgb(30,30,30), rgb(255,255,255))
+ HLabel := CreateRasterText2d(~HSpace, ~HText, ~x + 6, ~y + 4, 0)
+endif
+if (~HFrame != 0)
+ k := (~Value - ~min) / (~max - ~min)
+ if (~k < 0); k := 0; endif
+ if (~k > 1); k := 1; endif
+ yy := ~y + ~Height - ~k * ~Height
+ if (~HObject == 0)
+  HObject := CreatePolyLine2d(~HSpace, ~HLine, 0, ~x, ~yy, ~x + ~Width / 100, ~yy)
+  n := 2
+ else
+  if (~n < 101)
+   ret := AddPoint2d(~HSpace, ~HObject, ~n, ~x + ~n * ~Width / 100, ~yy)
+   n := ~n + 1
+  else
+   i := 0
+   while (~i < 100)
+    ret := SetVectorPoint2d(~HSpace, ~HObject, ~i, ~x + ~i * ~Width / 100, GetVectorPoint2dy(~HSpace, ~HObject, ~i + 1))
+    i := ~i + 1
+   endwhile
+   ret := SetVectorPoint2d(~HSpace, ~HObject, 100, ~x + ~Width, ~yy)
+  endif
+ endif
+endif

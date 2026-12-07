@@ -1,0 +1,8 @@
+HANDLE HSpace
+FLOAT prey
+FLOAT pred
+FLOAT birth
+FLOAT dt
+
+prey := prey + (~birth * prey - 0.01 * prey * pred) * ~dt
+pred := pred + (0.002 * prey * pred - 0.1 * pred) * ~dt

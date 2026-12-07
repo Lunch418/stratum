@@ -1,0 +1,43 @@
+{
+ "name": "LGSpace",
+ "description": "Окно модели: открывает окно и передает HSpace схеме",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "WindowName",
+   "type": "STRING",
+   "default": "Модель",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Width",
+   "type": "FLOAT",
+   "default": "640",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Height",
+   "type": "FLOAT",
+   "default": "420",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "ret",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [],
+ "links": []
+}

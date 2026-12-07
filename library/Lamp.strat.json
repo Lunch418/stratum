@@ -1,0 +1,85 @@
+{
+ "name": "Lamp",
+ "description": "Лампа: горит цветом Color, когда Light > 0",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "x",
+   "type": "FLOAT",
+   "default": "40",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "y",
+   "type": "FLOAT",
+   "default": "40",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "r",
+   "type": "FLOAT",
+   "default": "16",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Light",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Color",
+   "type": "COLORREF",
+   "default": "rgb(250,190,20)",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HObject",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HPen",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HBrush",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "ret",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "i",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [],
+ "links": []
+}

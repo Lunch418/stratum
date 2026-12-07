@@ -1,0 +1,78 @@
+{
+ "name": "NumberView",
+ "description": "Показывает число Value с подписью Text",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "x",
+   "type": "FLOAT",
+   "default": "20",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "y",
+   "type": "FLOAT",
+   "default": "20",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Text",
+   "type": "STRING",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Value",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HObject",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HFont",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HString",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HText",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "ret",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [],
+ "links": []
+}

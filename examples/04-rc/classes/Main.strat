@@ -1,0 +1,12 @@
+HANDLE HSpace
+FLOAT on
+FLOAT E
+FLOAT R
+FLOAT C
+FLOAT U
+FLOAT I
+
+if (~R < 1); R := 1; endif
+if (~C < 1); C := 1; endif
+I := (~E * ~on - U) / ~R
+U := U + ~I / ~C

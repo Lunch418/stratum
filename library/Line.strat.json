@@ -1,0 +1,78 @@
+{
+ "name": "Line",
+ "description": "Отрезок от (x1, y1) до (x2, y2)",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "x1",
+   "type": "FLOAT",
+   "default": "20",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "y1",
+   "type": "FLOAT",
+   "default": "20",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "x2",
+   "type": "FLOAT",
+   "default": "120",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "y2",
+   "type": "FLOAT",
+   "default": "20",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "PenColor",
+   "type": "COLORREF",
+   "default": "rgb(40,40,50)",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Width",
+   "type": "FLOAT",
+   "default": "2",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HObject",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HPen",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "ret",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [],
+ "links": []
+}

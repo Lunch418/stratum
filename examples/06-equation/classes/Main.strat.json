@@ -1,0 +1,114 @@
+{
+ "name": "Main",
+ "description": "Решение уравнения",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "a",
+   "type": "FLOAT",
+   "default": "5",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "x",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "check",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [
+  {
+   "handle": 2,
+   "class": "LGSpace",
+   "name": "win",
+   "x": 0,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 3,
+   "class": "Text",
+   "name": "title",
+   "x": 90,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 4,
+   "class": "HSlider",
+   "name": "a",
+   "x": 180,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 5,
+   "class": "NumberView",
+   "name": "x",
+   "x": 270,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 6,
+   "class": "NumberView",
+   "name": "check",
+   "x": 0,
+   "y": 80,
+   "flags": 0
+  }
+ ],
+ "links": [
+  {
+   "handle": 100,
+   "source": 4,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "a"
+    ]
+   ]
+  },
+  {
+   "handle": 101,
+   "source": 5,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "x"
+    ]
+   ]
+  },
+  {
+   "handle": 102,
+   "source": 6,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "check"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+HANDLE HSpace
+FLOAT g
+FLOAT bx
+FLOAT by
+FLOAT vx
+FLOAT vy
+FLOAT kick
+FLOAT height
+
+vy := vy + ~g
+bx := bx + vx
+by := by + ~vy
+if (~by > 370)
+ by := 370
+ vy := -(~vy) * 0.92
+endif
+if ((~bx > 610) && (vx > 0)); vx := -vx; endif
+if ((~bx < 30) && (vx < 0)); vx := -vx; endif
+if (~kick != 0)
+ by := 80
+ vy := 0
+endif
+height := 390 - ~by - 20

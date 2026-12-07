@@ -1,0 +1,49 @@
+HANDLE HSpace
+FLOAT x
+FLOAT y
+FLOAT Width
+FLOAT min
+FLOAT max
+FLOAT Value
+STRING Text
+HANDLE local HObject,HTrack,HKnob,HLabel,HPen,HBrush,HTrackPen,HFont,HString,HText
+FLOAT local msg,xPos,yPos,fwKeys,ret,drag,k
+
+if (~HSpace == 0)
+ HSpace := GetVarH("..", "HSpace")
+endif
+if ((~HSpace != 0) && (~HObject == 0))
+ HTrackPen := CreatePen2d(~HSpace, 0, 4, rgb(150,160,175), 13)
+ HPen := CreatePen2d(~HSpace, 0, 1, rgb(40,70,130), 13)
+ HBrush := CreateBrush2d(~HSpace, 0, 0, rgb(80,125,210), 0, 13)
+ HTrack := CreatePolyLine2d(~HSpace, ~HTrackPen, 0, ~x, ~y + 10, ~x + ~Width, ~y + 10)
+ HKnob := CreatePolyLine2d(~HSpace, ~HPen, ~HBrush, ~x, ~y, ~x + 12, ~y, ~x + 12, ~y + 20, ~x, ~y + 20, ~x, ~y)
+ HFont := CreateFont2dpt(~HSpace, "Arial", 10, 0)
+ HString := CreateString2d(~HSpace, ~Text + " " + String(~Value))
+ HText := CreateText2d(~HSpace, ~HFont, ~HString, rgb(30,30,30), rgb(255,255,255))
+ HLabel := CreateRasterText2d(~HSpace, ~HText, ~x + ~Width + 16, ~y + 3, 0)
+ HObject := CreateGroup2d(~HSpace, ~HTrack, ~HKnob)
+ ret := RegisterObject(~HSpace, ~HObject, "", WM_LBUTTONDOWN, 1)
+endif
+if (~msg == WM_LBUTTONDOWN)
+ drag := 1
+ ret := SetCapture(~HSpace, "", 0)
+endif
+if ((~drag != 0) && ((~msg == WM_LBUTTONDOWN) || (~msg == WM_MOUSEMOVE)))
+ k := (~xPos - ~x) / ~Width
+ if (~k < 0); k := 0; endif
+ if (~k > 1); k := 1; endif
+ Value := ~min + ~k * (~max - ~min)
+endif
+if ((~drag != 0) && (~msg == WM_LBUTTONUP))
+ drag := 0
+ ret := ReleaseCapture()
+endif
+msg := 0
+if (~HObject != 0)
+ k := (~Value - ~min) / (~max - ~min)
+ if (~k < 0); k := 0; endif
+ if (~k > 1); k := 1; endif
+ ret := SetObjectOrg2d(~HSpace, ~HKnob, ~x + ~k * ~Width - 6, ~y)
+ ret := SetString2d(~HSpace, ~HString, ~Text + " " + String(~Value))
+endif

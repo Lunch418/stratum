@@ -1,0 +1,176 @@
+{
+ "name": "Oscilloscope",
+ "description": "Осциллограф: график Value в пределах min..max",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "x",
+   "type": "FLOAT",
+   "default": "20",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "y",
+   "type": "FLOAT",
+   "default": "20",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Width",
+   "type": "FLOAT",
+   "default": "400",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Height",
+   "type": "FLOAT",
+   "default": "160",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "min",
+   "type": "FLOAT",
+   "default": "-1",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "max",
+   "type": "FLOAT",
+   "default": "1",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Value",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Text",
+   "type": "STRING",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Color",
+   "type": "COLORREF",
+   "default": "rgb(20,110,200)",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HObject",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HFrame",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HPen",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HLine",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HBrush",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HFont",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HString",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HText",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HLabel",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "ret",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "n",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "i",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "k",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "yy",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [],
+ "links": []
+}

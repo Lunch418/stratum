@@ -1,0 +1,18 @@
+{
+ "format": "stratum-modern/1",
+ "root": "Main",
+ "properties": [
+  {
+   "key": "modern_library",
+   "int": 1
+  }
+ ],
+ "variables": [],
+ "classes": [
+  {
+   "name": "Main",
+   "file": "Main"
+  }
+ ],
+ "libraries": []
+}

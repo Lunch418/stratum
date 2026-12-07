@@ -1,0 +1,167 @@
+{
+ "name": "Main",
+ "description": "Заряд конденсатора",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "on",
+   "type": "FLOAT",
+   "default": "1",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "E",
+   "type": "FLOAT",
+   "default": "10",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "R",
+   "type": "FLOAT",
+   "default": "10",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "C",
+   "type": "FLOAT",
+   "default": "2",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "U",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "I",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [
+  {
+   "handle": 2,
+   "class": "LGSpace",
+   "name": "win",
+   "x": 0,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 3,
+   "class": "CheckBox",
+   "name": "on",
+   "x": 90,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 4,
+   "class": "NumberIn",
+   "name": "r",
+   "x": 180,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 5,
+   "class": "NumberIn",
+   "name": "c",
+   "x": 270,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 6,
+   "class": "NumberView",
+   "name": "u",
+   "x": 0,
+   "y": 80,
+   "flags": 0
+  },
+  {
+   "handle": 7,
+   "class": "Oscilloscope",
+   "name": "scope",
+   "x": 90,
+   "y": 80,
+   "flags": 0
+  }
+ ],
+ "links": [
+  {
+   "handle": 100,
+   "source": 3,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "State",
+     "on"
+    ]
+   ]
+  },
+  {
+   "handle": 101,
+   "source": 4,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "R"
+    ]
+   ]
+  },
+  {
+   "handle": 102,
+   "source": 5,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "C"
+    ]
+   ]
+  },
+  {
+   "handle": 103,
+   "source": 6,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "U"
+    ]
+   ]
+  },
+  {
+   "handle": 104,
+   "source": 7,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "U"
+    ]
+   ]
+  }
+ ]
+}

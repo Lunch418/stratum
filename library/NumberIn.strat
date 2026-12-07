@@ -1,0 +1,41 @@
+HANDLE HSpace
+FLOAT x
+FLOAT y
+STRING Text
+FLOAT Value
+FLOAT Step
+HANDLE local HObject,HMinus,HPlus,HBox,HSign1,HSign2,HLabel,HPen,HBrush,HWhite,HFont,HString,HText,HString1,HText1,HString2,HText2
+FLOAT local msg,xPos,yPos,fwKeys,ret
+
+if (~HSpace == 0)
+ HSpace := GetVarH("..", "HSpace")
+endif
+if ((~HSpace != 0) && (~HObject == 0))
+ HPen := CreatePen2d(~HSpace, 0, 1, rgb(90,100,120), 13)
+ HBrush := CreateBrush2d(~HSpace, 0, 0, rgb(226,232,242), 0, 13)
+ HWhite := CreateBrush2d(~HSpace, 0, 0, rgb(255,255,255), 0, 13)
+ HMinus := CreatePolyLine2d(~HSpace, ~HPen, ~HBrush, ~x, ~y, ~x + 24, ~y, ~x + 24, ~y + 24, ~x, ~y + 24, ~x, ~y)
+ HBox := CreatePolyLine2d(~HSpace, ~HPen, ~HWhite, ~x + 24, ~y, ~x + 24 + 70, ~y, ~x + 24 + 70, ~y + 24, ~x + 24, ~y + 24, ~x + 24, ~y)
+ HPlus := CreatePolyLine2d(~HSpace, ~HPen, ~HBrush, ~x + 94, ~y, ~x + 94 + 24, ~y, ~x + 94 + 24, ~y + 24, ~x + 94, ~y + 24, ~x + 94, ~y)
+ HFont := CreateFont2dpt(~HSpace, "Arial", 10, 0)
+ HString1 := CreateString2d(~HSpace, "-")
+ HText1 := CreateText2d(~HSpace, ~HFont, ~HString1, rgb(30,30,30), rgb(255,255,255))
+ HSign1 := CreateRasterText2d(~HSpace, ~HText1, ~x + 9, ~y + 4, 0)
+ HString2 := CreateString2d(~HSpace, "+")
+ HText2 := CreateText2d(~HSpace, ~HFont, ~HString2, rgb(30,30,30), rgb(255,255,255))
+ HSign2 := CreateRasterText2d(~HSpace, ~HText2, ~x + 102, ~y + 4, 0)
+ HString := CreateString2d(~HSpace, String(~Value))
+ HText := CreateText2d(~HSpace, ~HFont, ~HString, rgb(30,30,30), rgb(255,255,255))
+ HLabel := CreateRasterText2d(~HSpace, ~HText, ~x + 32, ~y + 5, 0)
+ ret := CreateRasterText2d(~HSpace, CreateText2d(~HSpace, ~HFont, CreateString2d(~HSpace, ~Text), rgb(30,30,30), rgb(255,255,255)), ~x + 126, ~y + 5, 0)
+ HObject := CreateGroup2d(~HSpace, ~HMinus, ~HBox, ~HPlus, ~HSign1, ~HSign2, ~HLabel)
+ ret := RegisterObject(~HSpace, ~HObject, "", WM_LBUTTONDOWN, 1)
+endif
+if (~msg == WM_LBUTTONDOWN)
+ if (~xPos < ~x + 24); Value := ~Value - ~Step; endif
+ if (~xPos > ~x + 94); Value := ~Value + ~Step; endif
+endif
+msg := 0
+if (~HObject != 0)
+ ret := SetString2d(~HSpace, ~HString, String(~Value))
+endif

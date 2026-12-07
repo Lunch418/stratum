@@ -1,0 +1,29 @@
+HANDLE HSpace
+FLOAT x
+FLOAT y
+FLOAT r
+FLOAT Light
+COLORREF Color
+HANDLE local HObject,HPen,HBrush
+FLOAT local ret,i
+
+if (~HSpace == 0)
+ HSpace := GetVarH("..", "HSpace")
+endif
+if ((~HSpace != 0) && (~HObject == 0))
+ HPen := CreatePen2d(~HSpace, 0, 2, rgb(60,60,70), 13)
+ HBrush := CreateBrush2d(~HSpace, 0, 0, rgb(200,200,205), 0, 13)
+ HObject := CreatePolyLine2d(~HSpace, ~HPen, ~HBrush, ~x + ~r, ~y, ~x + ~r, ~y)
+ i := 1
+ while (~i <= 24)
+  ret := AddPoint2d(~HSpace, ~HObject, ~i + 1, ~x + ~r * cos(~i * PI / 12), ~y + ~r * sin(~i * PI / 12))
+  i := ~i + 1
+ endwhile
+endif
+if (~HObject != 0)
+ if (~Light > 0)
+  ret := SetBrushColor2d(~HSpace, ~HBrush, ~Color)
+ else
+  ret := SetBrushColor2d(~HSpace, ~HBrush, rgb(200,200,205))
+ endif
+endif

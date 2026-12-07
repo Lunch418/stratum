@@ -1,0 +1,92 @@
+{
+ "name": "Ellipse",
+ "description": "Эллипс с центром x, y и полуосями r1, r2",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "x",
+   "type": "FLOAT",
+   "default": "60",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "y",
+   "type": "FLOAT",
+   "default": "60",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "r1",
+   "type": "FLOAT",
+   "default": "20",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "r2",
+   "type": "FLOAT",
+   "default": "20",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "PenColor",
+   "type": "COLORREF",
+   "default": "rgb(40,40,50)",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "BrushColor",
+   "type": "COLORREF",
+   "default": "rgb(240,140,90)",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HObject",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HPen",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HBrush",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "ret",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "i",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [],
+ "links": []
+}

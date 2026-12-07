@@ -1,0 +1,85 @@
+{
+ "name": "Rectangle",
+ "description": "Прямоугольник",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "x",
+   "type": "FLOAT",
+   "default": "20",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "y",
+   "type": "FLOAT",
+   "default": "20",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Width",
+   "type": "FLOAT",
+   "default": "80",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "Height",
+   "type": "FLOAT",
+   "default": "50",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "PenColor",
+   "type": "COLORREF",
+   "default": "rgb(40,40,50)",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "BrushColor",
+   "type": "COLORREF",
+   "default": "rgb(180,205,240)",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HObject",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HPen",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "HBrush",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "ret",
+   "type": "FLOAT",
+   "default": "",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [],
+ "links": []
+}

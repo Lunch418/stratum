@@ -342,18 +342,35 @@ pub fn load(dir: &Path) -> std::io::Result<Result<LoadedProject, FormatError>> {
 
 fn load_class(dir: &Path, stem: &str) -> std::io::Result<Result<Class, FormatError>> {
     let meta_path = dir.join(format!("{stem}.strat.json"));
-    let text = std::fs::read_to_string(&meta_path)?;
-    let j = match json::parse(&text) {
-        Ok(j) => j,
+    let meta = std::fs::read_to_string(&meta_path)?;
+    let source_path = dir.join(format!("{stem}.strat"));
+    let source = if source_path.is_file() { std::fs::read_to_string(&source_path)? } else { String::new() };
+    let mut cls = match class_from_text(&meta, &source) {
+        Ok(c) => c,
         Err(e) => return Ok(Err(FormatError { path: meta_path.display().to_string(), offset: 0, message: e })),
     };
     let read_opt = |suffix: &str| -> std::io::Result<Option<Vec<u8>>> {
         let p = dir.join(format!("{stem}.{suffix}"));
         if p.is_file() { std::fs::read(p).map(Some) } else { Ok(None) }
     };
-    let source_path = dir.join(format!("{stem}.strat"));
-    let source = if source_path.is_file() { std::fs::read_to_string(&source_path)? } else { String::new() };
+    if cls.name.is_empty() {
+        cls.name = stem.to_string();
+    }
+    cls.source = meta_path.display().to_string();
+    cls.icon = read_opt("icon.vdr")?;
+    cls.image = read_opt("image.vdr")?;
+    cls.scheme = read_opt("scheme.vdr")?;
+    cls.equations = read_opt("eq.bin")?;
+    // проекты, сконвертированные до появления площадок: найти их по графике
+    if json::parse(&meta).is_ok_and(|j| j.get("pads").is_none()) {
+        cls.detect_pads();
+    }
+    Ok(Ok(cls))
+}
 
+/// Имидж из описания `.strat.json` и текста `.strat`, без графики.
+pub fn class_from_text(meta: &str, text: &str) -> Result<Class, String> {
+    let j = json::parse(meta)?;
     let vars = j
         .get("vars")
         .and_then(Json::as_array)
@@ -403,35 +420,29 @@ fn load_class(dir: &Path, stem: &str) -> std::io::Result<Result<Class, FormatErr
         .flatten()
         .map(|p| Pad { id: p.num_or("id", 0.0) as u16, x: p.num_or("x", 0.0), y: p.num_or("y", 0.0) })
         .collect();
-    let has_pads = j.get("pads").is_some();
-
-    let mut cls = Class {
-        name: j.str_or("name", stem),
-        source: meta_path.display().to_string(),
+    let cls = Class {
+        name: j.str_or("name", ""),
+        source: String::new(),
         version: 0x3003,
         description: j.str_or("description", ""),
         vars,
-        text: source,
+        text: text.to_string(),
         children,
         links,
         icon_file: j.get("iconFile").and_then(Json::as_str).map(str::to_string),
         icon_index: j.get("iconIndex").and_then(Json::as_f64).map(|i| i as u16),
-        icon: read_opt("icon.vdr")?,
-        image: read_opt("image.vdr")?,
-        scheme: read_opt("scheme.vdr")?,
+        icon: None,
+        image: None,
+        scheme: None,
         bytecode: None,
         bytecode_text: None,
         sheet: j.get("sheet").map(sheet_from),
-        equations: read_opt("eq.bin")?,
+        equations: None,
         timestamp: j.get("timestamp").and_then(Json::as_f64).map(|t| t as u32),
         flags: j.get("flags").and_then(Json::as_f64).map(|f| f as u32),
         pads,
     };
-    // проекты, сконвертированные до появления площадок: найти их по графике
-    if !has_pads {
-        cls.detect_pads();
-    }
-    Ok(Ok(cls))
+    Ok(cls)
 }
 
 /// Экспорт в формат Stratum 2000: `project.spj` и `.cls` рядом.

@@ -38,6 +38,7 @@ jobs:
             out: |
               app/src-tauri/target/release/bundle/msi/*.msi
               app/src-tauri/target/release/bundle/nsis/*.exe
+              app/src-tauri/target/release/bundle/*-portable.exe
           - name: macos
             os: macos-latest
             targets: aarch64-apple-darwin,x86_64-apple-darwin
@@ -87,6 +88,15 @@ jobs:
           dir=$(mktemp -d)
           dpkg-deb -x app/src-tauri/target/release/bundle/deb/*.deb "$dir"
           WEBKIT_DISABLE_DMABUF_RENDERER=1 xvfb-run -a tools/smoke_desktop.sh "$dir/usr/bin/stratum-modern"
+      # переносной вариант: тот же exe без установщика (IDE, библиотека и
+      # примеры вшиты в него)
+      - name: переносной exe
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          version=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
+          cp app/src-tauri/target/release/stratum-modern.exe \
+             "app/src-tauri/target/release/bundle/Stratum.Modern_${version}_x64-portable.exe"
       - uses: actions/upload-artifact@v6
         with:
           name: stratum-modern-${{ matrix.name }}

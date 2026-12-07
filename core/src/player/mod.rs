@@ -408,14 +408,16 @@ fn load(project: &PathBuf, libraries: &[PathBuf]) -> Result<LoadedProject, Strin
 /// Пустой проект — IDE без открытого файла: один корневой имидж без текста.
 fn empty_project() -> LoadedProject {
     let root = Class { name: "Main".into(), version: 0x3003, ..Default::default() };
-    LoadedProject {
+    let mut project = LoadedProject {
         dir: PathBuf::new(),
         project: formats::Project { root: "Main".into(), ..Default::default() },
         classes: vec![root],
         own_classes: 1,
         state: None,
         library_dirs: Vec::new(),
-    }
+    };
+    formats::attach_builtin(&mut project);
+    project
 }
 
 /// Запускает плеер и не возвращается, пока сервер жив.

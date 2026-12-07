@@ -1159,6 +1159,36 @@ pub fn handle(method: &str, path: &str, query: &str, body: &str, shared: &Arc<Mu
                 Err(e) => error("400 Bad Request", &e),
             }
         }
+        // новый проект с экрана приветствия: сразу в папке и с окном модели
+        ("POST", ["starter"]) => {
+            use crate::formats::builtin;
+            let mut s = shared.lock().unwrap();
+            match builtin::create_starter(&builtin::projects_dir()).map_err(|e| e.to_string()).and_then(|d| s.open(d)) {
+                Ok(()) => json(format!("{{\"ok\":true,\"dir\":{}}}", json_string(&s.project.dir.display().to_string()))),
+                Err(e) => error("400 Bad Request", &e),
+            }
+        }
+        // свои примеры: список и открытие (распаковываются в папку пользователя)
+        ("GET", ["examples"]) => {
+            let items: Vec<String> = crate::formats::builtin::examples()
+                .iter()
+                .map(|e| format!("{{\"id\":{},\"title\":{},\"description\":{}}}", json_string(e.id), json_string(e.title), json_string(e.description)))
+                .collect();
+            json(format!("[{}]", items.join(",")))
+        }
+        ("POST", ["example"]) => {
+            use crate::formats::builtin;
+            let id = super::param(query, "id").map(super::url_decode).unwrap_or_default();
+            let dir = match builtin::extract_example(&id, &builtin::projects_dir().join("examples")) {
+                Ok(d) => d,
+                Err(e) => return error("400 Bad Request", &e.to_string()),
+            };
+            let mut s = shared.lock().unwrap();
+            match s.open(dir) {
+                Ok(()) => json(format!("{{\"ok\":true,\"dir\":{}}}", json_string(&s.project.dir.display().to_string()))),
+                Err(e) => error("400 Bad Request", &e),
+            }
+        }
         // новый проект: пустой в памяти или сразу в папке ?dir= с корнем ?root=
         ("POST", ["new"]) => {
             let dir = super::param(query, "dir").map(super::url_decode).filter(|d| !d.trim().is_empty());

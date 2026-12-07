@@ -1,0 +1,113 @@
+{
+ "name": "Main",
+ "description": "Хищники и жертвы",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "prey",
+   "type": "FLOAT",
+   "default": "40",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "pred",
+   "type": "FLOAT",
+   "default": "9",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "birth",
+   "type": "FLOAT",
+   "default": "0.1",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "dt",
+   "type": "FLOAT",
+   "default": "0.5",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [
+  {
+   "handle": 2,
+   "class": "LGSpace",
+   "name": "win",
+   "x": 0,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 3,
+   "class": "HSlider",
+   "name": "birth",
+   "x": 90,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 4,
+   "class": "Oscilloscope",
+   "name": "a",
+   "x": 180,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 5,
+   "class": "Oscilloscope",
+   "name": "b",
+   "x": 270,
+   "y": 0,
+   "flags": 0
+  }
+ ],
+ "links": [
+  {
+   "handle": 100,
+   "source": 3,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "birth"
+    ]
+   ]
+  },
+  {
+   "handle": 101,
+   "source": 4,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "prey"
+    ]
+   ]
+  },
+  {
+   "handle": 102,
+   "source": 5,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "pred"
+    ]
+   ]
+  }
+ ]
+}

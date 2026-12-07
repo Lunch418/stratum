@@ -1,0 +1,16 @@
+HANDLE HSpace
+FLOAT t
+FLOAT night
+FLOAT red
+FLOAT yellow
+FLOAT green
+FLOAT step
+
+t := t + ~step
+if (~t >= 120); t := 0; endif
+red := (~night == 0) && (~t < 60)
+yellow := (~night == 0) && (((~t >= 50) && (~t < 60)) || (~t >= 110))
+green := (~night == 0) && (~t >= 60) && (~t < 110)
+if (~night != 0)
+ yellow := (~t % 20) < 10
+endif

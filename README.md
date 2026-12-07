@@ -10,6 +10,24 @@
 ход работы - [`PROGRESS.md`](PROGRESS.md)). «Солнечная система», Pinball и
 другие примеры выглядят как в оригинале и крутятся живьём.
 
+## Скачать и запустить
+
+Это неофициальный проект: он не связан с авторами и правообладателями
+Stratum 2000. Из оригинала в нем ничего нет - библиотека и примеры свои.
+
+Windows 10/11: скачайте `Stratum.Modern_<версия>_x64-portable.exe` со
+страницы Releases и запустите - установка и настройка не нужны. Файл не
+подписан, поэтому SmartScreen один раз спросит ("Подробнее" -> "Выполнить в
+любом случае").
+
+Единственное требование - Microsoft Edge WebView2 Runtime. В Windows 11 и
+обновленной Windows 10 он уже есть. Если его нет, программа скажет об этом и
+предложит открыть страницу загрузки (установщики `setup.exe` и `.msi`
+докачивают его сами).
+
+При запуске открывается экран "Начало работы": новый проект с окном модели
+или один из примеров. Проекты и копии примеров лежат в `Документы/Stratum`.
+
 ## Что уже есть
 
 | Результат | Где |
@@ -58,7 +76,8 @@ cargo test --release                                 # юнит-тесты + к�
 клавиатурой, которые доходят до имиджей через `RegisterObject`.
 
 Библиотечные имиджи (`LGSpace`, `NumberView`…) ищутся в `--lib`, затем в
-`$STRATUM_LIBRARY`, затем в `fixtures/library` и в установленном Stratum.
+`$STRATUM_LIBRARY`, затем в `fixtures/library` и в установленном Stratum;
+чего там нет, берется из своей библиотеки.
 
 Модули: `formats` (`.cls`, `.spj`, `.stt`, `.vdr`, CP1251), `lang` (лексер,
 парсер, AST), `runtime` (значения, 414 констант, встроенные функции), `gfx`
@@ -113,6 +132,7 @@ cd ../core && ./target/release/stratum play ../fixtures/user/solar_system
 | --- | --- | --- |
 | Debian, Ubuntu | `Stratum Modern_…_amd64.deb` | `sudo apt install ./Stratum*.deb` |
 | Другие Linux | `Stratum Modern_…_amd64.AppImage` | `chmod +x Stratum*.AppImage` и запустить |
+| Windows 10/11 | `…_x64-portable.exe` | просто запустить |
 | Windows 10/11 | `…_x64_en-US.msi` или `…_x64-setup.exe` | запустить установщик |
 | macOS 10.15+ (Intel и Apple Silicon) | `…_universal.dmg` | перетащить в «Программы» |
 
@@ -126,11 +146,20 @@ stratum-modern                                  # пустая IDE, диалог
 stratum-modern ~/stratum/solar_system           # сразу открыть проект
 ```
 
-Библиотека и примеры оригинала в пакет не входят. Библиотечные имиджи
-(`LGSpace`, `NumberView`…) ищутся в `$STRATUM_LIBRARY` (несколько папок через
-`:`, на Windows через `;`), затем в `fixtures/library` рядом с текущей папкой и
-в установленном Stratum: `~/.wine32/drive_c/Program Files/Stratum` или
-`Program Files (x86)\Stratum`, `Program Files\Stratum` на Windows.
+### Библиотека имиджей
+
+В программу вшита своя базовая библиотека (папка [`library/`](library/)):
+`LGSpace` (окно модели), `Button`, `CheckBox`, `HSlider`, `NumberIn`,
+`NumberView`, `Lamp`, `Oscilloscope`, `Rectangle`, `Ellipse`, `Line`, `Text` -
+и примеры ([`examples/`](examples/)). Имена местами совпадают с оригинальными,
+код и графика написаны заново; полной совместимости переменных нет.
+
+Для каждого имиджа берется первый найденный: из `$STRATUM_LIBRARY` (несколько
+папок через `:`, на Windows через `;`) или, если переменная не задана, из
+`fixtures/library` рядом с текущей папкой и установленного Stratum
+(`~/.wine32/drive_c/Program Files/Stratum`, `Program Files\Stratum`), затем из
+своей библиотеки. Примеры и проекты, созданные с экрана приветствия, берут
+свою библиотеку первой (свойство проекта `modern_library`).
 
 ### Сборка из исходников
 

@@ -1,0 +1,174 @@
+{
+ "name": "Main",
+ "description": "Прыгающий мяч",
+ "vars": [
+  {
+   "name": "HSpace",
+   "type": "HANDLE",
+   "default": "",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "g",
+   "type": "FLOAT",
+   "default": "0.6",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "bx",
+   "type": "FLOAT",
+   "default": "60",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "by",
+   "type": "FLOAT",
+   "default": "80",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "vx",
+   "type": "FLOAT",
+   "default": "4",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "vy",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "kick",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  },
+  {
+   "name": "height",
+   "type": "FLOAT",
+   "default": "0",
+   "description": "",
+   "flags": 0
+  }
+ ],
+ "children": [
+  {
+   "handle": 2,
+   "class": "LGSpace",
+   "name": "win",
+   "x": 0,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 3,
+   "class": "Line",
+   "name": "floor",
+   "x": 90,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 4,
+   "class": "Ellipse",
+   "name": "ball",
+   "x": 180,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 5,
+   "class": "HSlider",
+   "name": "g",
+   "x": 270,
+   "y": 0,
+   "flags": 0
+  },
+  {
+   "handle": 6,
+   "class": "Button",
+   "name": "again",
+   "x": 0,
+   "y": 80,
+   "flags": 0
+  },
+  {
+   "handle": 7,
+   "class": "NumberView",
+   "name": "h",
+   "x": 90,
+   "y": 80,
+   "flags": 0
+  }
+ ],
+ "links": [
+  {
+   "handle": 100,
+   "source": 4,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "x",
+     "bx"
+    ]
+   ]
+  },
+  {
+   "handle": 101,
+   "source": 4,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "y",
+     "by"
+    ]
+   ]
+  },
+  {
+   "handle": 102,
+   "source": 5,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "g"
+    ]
+   ]
+  },
+  {
+   "handle": 103,
+   "source": 6,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "State",
+     "kick"
+    ]
+   ]
+  },
+  {
+   "handle": 104,
+   "source": 7,
+   "target": 0,
+   "flags": 0,
+   "vars": [
+    [
+     "Value",
+     "height"
+    ]
+   ]
+  }
+ ]
+}

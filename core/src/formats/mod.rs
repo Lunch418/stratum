@@ -3,6 +3,7 @@
 //! Все форматы восстановлены по корпусу; спецификации - в `docs/formats/`.
 
 pub mod avi;
+pub mod builtin;
 pub mod cls;
 pub mod cp1251;
 pub mod dbf;
@@ -68,10 +69,8 @@ pub fn load_project(
             .collect();
         dirs.extend(libraries.iter().cloned());
         loaded.library_dirs = dirs.clone();
-        for lib in &dirs {
-            if let Err(e) = attach_library(lib, &mut loaded)? {
-                return Ok(Err(e));
-            }
+        if let Err(e) = attach_libraries(&dirs, &mut loaded)? {
+            return Ok(Err(e));
         }
         return Ok(Ok(loaded));
     }
@@ -107,10 +106,8 @@ pub fn load_project(
         return Ok(Err(e));
     }
     loaded.own_classes = loaded.classes.len();
-    for lib in libraries {
-        if let Err(e) = attach_library(lib, &mut loaded)? {
-            return Ok(Err(e));
-        }
+    if let Err(e) = attach_libraries(libraries, &mut loaded)? {
+        return Ok(Err(e));
     }
 
     // стартовые значения: _preload.stt, а если его нет или он не читается -
@@ -126,6 +123,32 @@ pub fn load_project(
         }
     }
     Ok(Ok(loaded))
+}
+
+/// Сначала папки библиотек, затем своя вшитая библиотека - она даёт только
+/// то, чего нигде не нашлось. Проект со свойством `modern_library` (наши
+/// примеры) берёт свою раньше.
+fn attach_libraries(dirs: &[PathBuf], loaded: &mut LoadedProject) -> std::io::Result<std::result::Result<(), FormatError>> {
+    let prefer = loaded.project.properties.iter().any(|p| p.key == builtin::PREFER_PROPERTY);
+    if prefer {
+        attach_builtin(loaded);
+    }
+    for lib in dirs {
+        if let Err(e) = attach_library(lib, loaded)? {
+            return Ok(Err(e));
+        }
+    }
+    attach_builtin(loaded);
+    Ok(Ok(()))
+}
+
+/// Добавляет имиджи своей библиотеки, которых в проекте ещё нет.
+pub fn attach_builtin(loaded: &mut LoadedProject) {
+    for c in builtin::library() {
+        if loaded.class(&c.name).is_none() {
+            loaded.classes.push(c.clone());
+        }
+    }
 }
 
 /// Подключает имиджи библиотеки; одноимённые с уже загруженными пропускаются.
