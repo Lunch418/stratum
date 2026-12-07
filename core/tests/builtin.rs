@@ -96,3 +96,18 @@ fn starter_project_opens_a_window() {
     assert_eq!(sim.effects.gfx.windows.len(), 1);
     std::fs::remove_dir_all(base).unwrap();
 }
+
+#[test]
+fn interrupted_extraction_is_repeated() {
+    let base = std::env::temp_dir().join(format!("stratum-partial-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    let id = builtin::examples()[0].id;
+    // папка на месте state.json обрывает распаковку посередине
+    std::fs::create_dir_all(base.join(id).join("state.json")).unwrap();
+    assert!(builtin::extract_example(id, &base).is_err());
+    assert!(!base.join(id).join("project.json").exists());
+    std::fs::remove_dir(base.join(id).join("state.json")).unwrap();
+    let dir = builtin::extract_example(id, &base).unwrap();
+    assert!(dir.join("project.json").is_file() && dir.join("state.json").is_file());
+    std::fs::remove_dir_all(&base).unwrap();
+}

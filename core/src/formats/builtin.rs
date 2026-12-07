@@ -71,11 +71,20 @@ pub fn extract_example(id: &str, base: &Path) -> std::io::Result<PathBuf> {
         return Ok(dir);
     }
     let prefix = format!("{id}/");
-    for (name, text) in EXAMPLES {
-        let Some(rest) = name.strip_prefix(&prefix) else { continue };
-        let path = dir.join(rest);
+    // project.json - признак готового примера, поэтому пишется последним и
+    // переименованием: прерванная распаковка в следующий раз повторится
+    let mut files: Vec<_> = EXAMPLES.iter().filter_map(|(name, text)| Some((name.strip_prefix(&prefix)?, text))).collect();
+    files.sort_by_key(|(name, _)| *name == native::PROJECT_FILE);
+    for (name, text) in files {
+        let path = dir.join(name);
         std::fs::create_dir_all(path.parent().unwrap_or(&dir))?;
-        std::fs::write(path, text)?;
+        if name == native::PROJECT_FILE {
+            let part = path.with_extension("part");
+            std::fs::write(&part, text)?;
+            std::fs::rename(part, path)?;
+        } else {
+            std::fs::write(path, text)?;
+        }
     }
     Ok(dir)
 }
