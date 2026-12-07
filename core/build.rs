@@ -11,13 +11,14 @@ fn walk(dir: &Path, rel: &str, out: &mut Vec<(String, String)>) {
         if path.is_dir() {
             walk(&path, &format!("{name}/"), out);
         } else {
-            out.push((name, path.canonicalize().unwrap().display().to_string()));
+            out.push((name, path.display().to_string()));
         }
     }
 }
 
 fn main() {
-    let root = Path::new(&std::env::var("CARGO_MANIFEST_DIR").unwrap()).join("..");
+    // CARGO_MANIFEST_DIR абсолютен, canonicalize не нужен (на Windows он даёт \\?\)
+    let root = Path::new(&std::env::var("CARGO_MANIFEST_DIR").unwrap()).parent().unwrap().to_path_buf();
     let mut code = String::new();
     for (constant, dir) in [("LIBRARY", "library"), ("EXAMPLES", "examples")] {
         println!("cargo:rerun-if-changed=../{dir}");

@@ -30,7 +30,7 @@ export function Welcome({ onClose, onOpen }: { onClose: () => void; onOpen: () =
       useStore.getState().setTab(run ? 'model' : 'scheme');
       if (run) await api.event('type=run');
       onClose();
-    } catch (e) { setError(String(e)); }
+    } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   }
 

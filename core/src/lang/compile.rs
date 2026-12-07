@@ -403,7 +403,7 @@ impl Compiler<'_> {
                 let ta = self.expr(a)?;
                 let tb = self.expr(b)?;
                 let Some((code, ty)) = binary(*op, ta, tb) else {
-                    return self.err(format!("операция {op:?} для {} и {}", ta.name(), tb.name()));
+                    return self.err(format!("операция не применима к типам {} и {}", ta.name(), tb.name()));
                 };
                 self.emit(code);
                 Ok(ty)
