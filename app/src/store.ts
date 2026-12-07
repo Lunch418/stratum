@@ -55,6 +55,8 @@ interface State {
   traceCount: number;
   setTraceCount: (n: number) => void;
   openProject: (path: string) => Promise<void>;
+  /// показать проект, уже открытый ядром
+  showOpened: () => Promise<void>;
   /// выбранный графический объект окна модели
   pickedObject: { win: string; handle: number } | null;
   pickObject: (p: { win: string; handle: number } | null) => void;
@@ -129,6 +131,9 @@ export const useStore = create<State>((set, get) => ({
   setTraceCount: traceCount => set({ traceCount }),
   openProject: async path => {
     await api.open(path);
+    await get().showOpened();
+  },
+  showOpened: async () => {
     const project = await api.project();
     set({ project, schemePath: [project.root], selectedClass: project.root, selectedInstance: null, unsaved: false, messages: [] });
     await get().refreshInstances();

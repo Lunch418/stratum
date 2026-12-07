@@ -9,7 +9,7 @@ import { Icon } from './Icon';
 interface Example { id: string; title: string; description: string }
 
 export function Welcome({ onClose, onOpen }: { onClose: () => void; onOpen: () => void }) {
-  const openProject = useStore(s => s.openProject);
+  const showOpened = useStore(s => s.showOpened);
   const unsaved = useStore(s => s.unsaved);
   const [examples, setExamples] = useState<Example[]>([]);
   const [busy, setBusy] = useState(false);
@@ -26,7 +26,7 @@ export function Welcome({ onClose, onOpen }: { onClose: () => void; onOpen: () =
       const r = await fetch(url, { method: 'POST' });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? r.statusText);
-      await openProject(j.dir);
+      await showOpened();
       useStore.getState().setTab(run ? 'model' : 'scheme');
       if (run) await api.event('type=run');
       onClose();

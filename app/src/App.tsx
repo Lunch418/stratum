@@ -97,6 +97,13 @@ export default function App() {
   // oxlint-disable-next-line react-hooks/exhaustive-deps -- intentional
   }, []);
   useEffect(() => { document.documentElement.dataset.theme = s.theme; }, [s.theme]);
+  // модель открыла первое окно - показать его, как оригинал
+  const windowCount = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    const n = frame?.windows.length;
+    if (windowCount.current === 0 && n && frame?.running) useStore.getState().setTab('model');
+    windowCount.current = n;
+  }, [frame]);
 
   // опрос кадра
   useEffect(() => {
