@@ -167,7 +167,7 @@ export default function App() {
     const parent = s.project?.classes.find(c => c.name === scheme);
     const x = parent ? Math.max(0, ...parent.children.map(c => c.x + 140)) : 0;
     await api.addChild(scheme, name, x, 0);
-    s.markUnsaved(); await s.reload(); s.select(name); s.setTab('scheme'); s.showToast(`${name} создан и поставлен на схему ${scheme}`);
+    s.markUnsaved(); await s.reload(); s.select(name); s.setTab('scheme'); s.showToast(`${name} создан и добавлен на схему ${scheme}`);
   };
   const menus = buildMenus({ running, canBack: !!frame?.canBack, save, open: setDialog, newClass, newClassOnScheme, view, toggleView });
   const commands: Command[] = [
@@ -268,7 +268,7 @@ export default function App() {
       {(dialog === 'stateSave' || dialog === 'stateLoad') && s.project && (
         <PathDialog title={dialog === 'stateSave' ? 'Сохранить состояние' : 'Загрузить состояние'} action={dialog === 'stateSave' ? 'Сохранить' : 'Загрузить'}
           initial={(s.project.dir || '.').replace(/[\\/]+$/, '') + '/state.stt'}
-          hint="Файл .stt в новой редакции (переменные по именам), как _preload.stt."
+          hint="Файл .stt: значения переменных по именам, в том же формате, что и _preload.stt."
           onClose={() => setDialog(null)}
           onSubmit={p => { setDialog(null); api.stateAction(dialog === 'stateSave' ? 'save' : 'load', p).then(r => s.showToast(`${dialog === 'stateSave' ? 'Сохранено' : 'Загружено'}: ${r.images} имиджей`)).catch(e => s.say({ level: 'error', where: 'состояние', text: String(e) })); }} />
       )}
@@ -299,8 +299,8 @@ export default function App() {
               {frame.halt.class && <button className="small" onClick={() => { s.select(frame.halt!.class, frame.halt!.instance); s.setTab('code'); }}>К коду</button>}
               {frame.halt.kind === 'error' && <button className="small" onClick={() => api.event('type=back')} disabled={!frame.canBack}>Такт назад</button>}
               {frame.halt.kind === 'math' && <>
-                <button className="small" onClick={() => api.event('type=run')} title="Модель продолжит с подставленным значением, как Пропустить в оригинале">Продолжить</button>
-                <button className="small" onClick={() => api.event('type=ignoremath')}>Больше не замечать</button>
+                <button className="small" onClick={() => api.event('type=run')} title="Продолжить расчёт с подставленным значением (в Stratum 2000 - кнопка Пропустить)">Продолжить</button>
+                <button className="small" onClick={() => api.event('type=ignoremath')}>Игнорировать такие ошибки</button>
               </>}
             </div>
           )}

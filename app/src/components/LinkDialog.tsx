@@ -54,7 +54,7 @@ export function LinkDialog({ source, target, pairs: initial, style: initialStyle
               <label className="prop"><span>Слой</span><input type="number" min={0} max={31} value={style.layer} onChange={e => st({ layer: Math.min(31, Math.max(0, Number(e.target.value))) })} /></label>
             </fieldset>
             <fieldset><legend>Поведение</legend>
-              <label className="check"><input type="checkbox" checked={style.disabled} onChange={e => st({ disabled: e.target.checked })} />Связь не работает</label>
+              <label className="check"><input type="checkbox" checked={style.disabled} onChange={e => st({ disabled: e.target.checked })} />Отключить связь</label>
               <label className="check"><input type="checkbox" checked={style.arrows} onChange={e => st({ arrows: e.target.checked })} />Показывать стрелки</label>
               <div className="muted small">Выключенная связь остаётся на схеме, но переменные не объединяются.</div>
             </fieldset>
@@ -75,7 +75,7 @@ export function LinkDialog({ source, target, pairs: initial, style: initialStyle
             </tbody>
           </table>
           <button type="button" className="small" style={{ marginTop: 8 }} onClick={() => setPairs(ps => [...ps, ['', '']])}>+ пара</button>
-          <div className="muted small" style={{ marginTop: 6 }}>Связанные переменные становятся одной ячейкой: запись с любой стороны видна с другой.</div>
+          <div className="muted small" style={{ marginTop: 6 }}>Связанные переменные получают общее значение: изменение с одной стороны сразу видно с другой.</div>
         </div>
         <div className="modal-actions">
           <button type="button" className="ghost" onClick={onClose}>Отмена</button>

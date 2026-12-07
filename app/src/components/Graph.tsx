@@ -176,7 +176,7 @@ export function Graph() {
         </label>
         <button className="small" onClick={fit} title="Показать весь граф">Показать всё</button>
         <span className="muted small graph-count" title={hidden ? `${hidden} подписей скрыто, чтобы не наезжали друг на друга - наведите на точку или приблизьте колесом` : undefined}>
-          {shown.nodes.length} перем. | {shown.edges.length} дуг{hidden ? ` | ${hidden} подп. скрыто` : ''}
+          {shown.nodes.length} переменных | {shown.edges.length} связей{hidden ? ` | ${hidden} подписей скрыто` : ''}
         </span>
       </div>
       {!data && <div className="empty"><Icon name="graph" size={32} />Выберите имидж со схемой - здесь появится граф связей его переменных.</div>}

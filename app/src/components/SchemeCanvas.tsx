@@ -505,7 +505,7 @@ export function SchemeCanvas() {
           {menu.handle !== SELF && <button onClick={() => { const c = klass.children.find(n => n.handle === menu.handle); setMenu(null); if (c) { setClipboard([{ class: c.class, name: c.name, x: c.x, y: c.y }]); showToast('Скопировано'); } }}>Копировать <span className="muted">Ctrl+C</span></button>}
           {menu.handle !== SELF && <button onClick={() => { const c = klass.children.find(n => n.handle === menu.handle); setMenu(null); if (c) pasteBlocks([{ class: c.class, name: c.name, x: c.x, y: c.y }]); }}>Дублировать <span className="muted">Ctrl+D</span></button>}
           {menu.handle !== SELF && <button onClick={() => { const c = klass.children.find(n => n.handle === menu.handle); setMenu(null); setReplacing({ handle: menu.handle, value: c?.class ?? '' }); }}>Заменить другим...</button>}
-          {menu.handle !== SELF && <button onClick={() => { setMenu(null); let n = 1; while (project?.classes.some(c => c.name.toLowerCase() === `блок${n}`)) n++; setMerging({ picked: new Set(selSet.size ? [...selSet, menu.handle] : [menu.handle]), name: `Блок${n}` }); }}>Конвертировать в один имидж...</button>}
+          {menu.handle !== SELF && <button onClick={() => { setMenu(null); let n = 1; while (project?.classes.some(c => c.name.toLowerCase() === `блок${n}`)) n++; setMerging({ picked: new Set(selSet.size ? [...selSet, menu.handle] : [menu.handle]), name: `Блок${n}` }); }}>Объединить в один имидж...</button>}
           {menu.handle !== SELF && <button onClick={() => { setMenu(null); removeChild(menu.handle); }}>Удалить <span className="muted">Del</span></button>}
         </div>
       )}
@@ -578,8 +578,8 @@ export function SchemeCanvas() {
               const nx = Math.round((c.x - ox) / sx) * sx + ox, ny = Math.round((c.y - oy) / sy) * sy + oy;
               if (nx !== c.x || ny !== c.y) await api.moveChild(klass.name, c.handle, nx, ny);
             }
-            useStore.getState().markUnsaved(); await useStore.getState().reload(); showToast('Выстроено по сетке');
-          }} disabled={!editable}>Выстроить имиджи по узлам сетки</button>
+            useStore.getState().markUnsaved(); await useStore.getState().reload(); showToast('Выровнено по сетке');
+          }} disabled={!editable}>Выровнять блоки по сетке</button>
           <button onClick={() => { setSheetMenu(null); if (clipboard.length) pasteBlocks(clipboard); }} disabled={!clipboard.length}>Вставить <span className="muted">Ctrl+V</span></button>
           <button onClick={() => { const at = toScene({ clientX: sheetMenu.x, clientY: sheetMenu.y }); setSheetMenu(null); addPad(at.x - PAD / 2, at.y - PAD / 2); }}>Контактная площадка</button>
         </div>
@@ -593,10 +593,10 @@ export function SchemeCanvas() {
               setMerging(null); useStore.getState().markUnsaved(); await useStore.getState().reload(); setSelNode(r.handle); showToast(`Создан имидж ${merging.name}`);
             } catch (err) { useStore.getState().say({ level: 'error', where: 'схема', text: String(err) }); }
           }}>
-            <div className="panel-title">Конвертировать в один имидж</div>
+            <div className="panel-title">Объединить в один имидж</div>
             <div className="modal-body">
               <label className="prop"><span>Имя нового имиджа</span><input autoFocus type="text" value={merging.name} onChange={e => setMerging({ ...merging, name: e.target.value })} /></label>
-              <div className="muted small" style={{ margin: '8px 0 4px' }}>Блоки, которые уйдут внутрь (внешние связи станут переменными нового имиджа):</div>
+              <div className="muted small" style={{ margin: '8px 0 4px' }}>Блоки, которые переедут внутрь (внешние связи станут переменными нового имиджа):</div>
               <div className="scroll list" style={{ maxHeight: 240, border: '1px solid var(--border)', borderRadius: 6 }}>
                 {klass.children.map(c => (
                   <label key={c.handle} className="row check" style={{ cursor: 'pointer' }}>
@@ -608,7 +608,7 @@ export function SchemeCanvas() {
             </div>
             <div className="modal-actions">
               <button type="button" className="ghost" onClick={() => setMerging(null)}>Отмена</button>
-              <button type="submit" className="primary" disabled={!merging.picked.size || !merging.name.trim()}>Конвертировать ({merging.picked.size})</button>
+              <button type="submit" className="primary" disabled={!merging.picked.size || !merging.name.trim()}>Объединить ({merging.picked.size})</button>
             </div>
           </form>
         </div>
@@ -627,7 +627,7 @@ export function SchemeCanvas() {
               <select autoFocus value={replacing.value} onChange={e => setReplacing({ ...replacing, value: e.target.value })} style={{ width: '100%' }}>
                 {(project?.classes ?? []).map(c => <option key={c.name} value={c.name}>{c.name}{c.library ? ' | библиотека' : ''}</option>)}
               </select>
-              <div className="muted small" style={{ marginTop: 6 }}>Положение, имя и связи сохраняются; пары с переменными, которых нет в новом имидже, снимаются.</div>
+              <div className="muted small" style={{ marginTop: 6 }}>Положение, имя и связи сохраняются; связи с переменными, которых нет в новом имидже, будут удалены.</div>
             </div>
             <div className="modal-actions">
               <button type="button" className="ghost" onClick={() => setReplacing(null)}>Отмена</button>

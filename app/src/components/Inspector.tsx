@@ -105,7 +105,7 @@ export function Inspector() {
       <div className="scroll">
         <div style={{ padding: '8px 10px', fontSize: 12 }}>
           {klass.description && <div className="muted" style={{ marginBottom: 6 }}>{klass.description}</div>}
-          <div className="muted">Детей на схеме: {klass.children.length} | связей: {klass.links.length}{klass.library ? ' | библиотечный, только чтение' : ''}</div>
+          <div className="muted">Блоков на схеме: {klass.children.length} | связей: {klass.links.length}{klass.library ? ' | библиотечный, только чтение' : ''}</div>
           {!klass.library && (
             <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
               <button className="small" onClick={() => setRenaming(klass.name)}>Переименовать...</button>
@@ -115,7 +115,7 @@ export function Inspector() {
           {renaming !== null && (
             <form style={{ display: 'flex', gap: 6, marginTop: 8 }} onSubmit={e => { e.preventDefault(); doRename(); }}>
               <input autoFocus type="text" value={renaming} onChange={e => setRenaming(e.target.value)} style={{ flex: 1 }} onKeyDown={e => e.key === 'Escape' && setRenaming(null)} />
-              <button type="submit" className="small primary" style={{ minWidth: 0 }}>Ок</button>
+              <button type="submit" className="small primary" style={{ minWidth: 0 }}>OK</button>
             </form>
           )}
           {confirmDelete && (

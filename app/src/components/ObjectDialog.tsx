@@ -23,7 +23,7 @@ function VarsTab({ text, vars, onChange }: { text: string; vars: string[]; onCha
     onChange(pairs.map(p => p[0] + ',' + p[1].trim()).join(';'));
   };
   return <>
-    <div className="muted small">Напротив переменных этого имиджа введите переменные (или псевдонимы) другого имиджа: связь, начатая и законченная на этом объекте, соединит их сама.</div>
+    <div className="muted small">Укажите рядом с переменными этого имиджа переменные (или псевдонимы) другого. Когда вы проведёте связь через этот объект, они соединятся автоматически.</div>
     {vars.length === 0 && <div className="muted">У имиджа нет переменных.</div>}
     <table className="vars"><tbody>
       {vars.map(v => (
@@ -52,7 +52,7 @@ export function HyperFields({ o, set }: { o: ObjectProps; set: SetField }) {
   );
   return (
     <>
-      <label className="check"><input type="checkbox" checked={used} onChange={e => set('hyper.mode', e.target.checked ? 0 : -1)} />Используется - объект открывает страницу по щелчку в окне модели</label>
+      <label className="check"><input type="checkbox" checked={used} onChange={e => set('hyper.mode', e.target.checked ? 0 : -1)} />Включено: щелчок по объекту в окне модели открывает страницу</label>
       <label className="prop"><span>Стиль</span>
         <select disabled={!used} value={h?.mode ?? 0} onChange={e => set('hyper.mode', Number(e.target.value))}>
           {MODES.map(([v, t]) => <option key={v} value={v}>{t}</option>)}

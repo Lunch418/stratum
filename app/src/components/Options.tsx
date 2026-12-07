@@ -155,7 +155,7 @@ export function ProjectOptionsDialog({ onClose }: { onClose: () => void }) {
       <div className="modal-body dialog-page">
         {tab === 'calc' && <div className="dialog-cols">
           <fieldset><legend>Вычисления</legend>
-            <Radio label="Параметры определяются настройками среды" on={p.run_mode === undefined} onChange={() => { set('run_mode', undefined); set('runtimer', undefined); }} />
+            <Radio label="Как в параметрах среды" on={p.run_mode === undefined} onChange={() => { set('run_mode', undefined); set('runtimer', undefined); }} />
             <Radio label="В свободное время" on={runMode === 0 && p.run_mode !== undefined} onChange={() => set('run_mode', 0)} />
             <Radio label="По таймеру" on={runMode === 1} onChange={() => { set('run_mode', 1); if (!n('runtimer')) set('runtimer', 40); }} />
             {runMode === 1 && <Num label="Через, мс" value={n('runtimer', 40)} onChange={v => set('runtimer', Math.max(1, v))} />}
@@ -163,7 +163,7 @@ export function ProjectOptionsDialog({ onClose }: { onClose: () => void }) {
             <Num label="Тактов за один цикл" value={n('PerIdle', 1)} onChange={v => set('PerIdle', Math.max(1, v))} />
           </fieldset>
           <fieldset><legend>Обработка математических ошибок</legend>
-            <Radio label="Определяется настройками среды" on={mathMode === -1} onChange={() => set('MathMode', undefined)} />
+            <Radio label="Как в параметрах среды" on={mathMode === -1} onChange={() => set('MathMode', undefined)} />
             <Radio label="Остановка вычислений после ошибки" on={mathMode === 0} onChange={() => set('MathMode', 0)} />
             <Radio label="Выдача предупреждений" on={mathMode === 1} onChange={() => set('MathMode', 1)} />
             <Radio label="Занесение в протокол" on={mathMode === 2} onChange={() => set('MathMode', 2)} />
@@ -233,10 +233,10 @@ export function EnvOptionsDialog({ onClose }: { onClose: () => void }) {
       <Tabs tabs={[['calc', 'Вычисления'], ['2d', '2D-редактор'], ['editor', 'Редактор'], ['libs', 'Библиотеки'], ['method', 'Методы'], ['vars', 'Переменные'], ['user', 'Пользователь'], ['view', 'Вид']]} value={tab} onChange={setTab} />
       <div className="modal-body dialog-page">
         {tab === 'calc' && <fieldset><legend>Вычисления</legend>
-          <Num label="Опрос окна модели, мс" value={env.pollMs} onChange={v => set({ pollMs: Math.max(10, v) })} />
+          <Num label="Обновлять окно модели каждые, мс" value={env.pollMs} onChange={v => set({ pollMs: Math.max(10, v) })} />
           <Num label="Автосохранение проекта, с (0 - выключено)" value={env.autosave} onChange={v => set({ autosave: Math.max(0, v) })} />
-          <Check label="Пройденные шаги в строке статуса" value={env.statusTicks} onChange={v => set({ statusTicks: v })} />
-          <Check label="Индикатор производительности (тактов в секунду) в строке статуса" value={env.statusPerf} onChange={v => set({ statusPerf: v })} />
+          <Check label="Показывать номер такта в строке состояния" value={env.statusTicks} onChange={v => set({ statusTicks: v })} />
+          <Check label="Показывать скорость (тактов в секунду) в строке состояния" value={env.statusPerf} onChange={v => set({ statusPerf: v })} />
           <div className="muted small">Режим вычислений и обработка ошибок задаются на проект: "Параметры {'->'} Параметры проекта...".</div>
         </fieldset>}
         {tab === '2d' && <fieldset><legend>Двумерный редактор</legend>
@@ -248,7 +248,7 @@ export function EnvOptionsDialog({ onClose }: { onClose: () => void }) {
           {tplField('Схема', 'scheme')}
         </fieldset>}
         {tab === 'editor' && <fieldset><legend>Редактор текста</legend>
-          <Check label="Использовать редактор с выделением синтаксиса" value={env.syntax} onChange={v => set({ syntax: v })} />
+          <Check label="Подсвечивать синтаксис в редакторе" value={env.syntax} onChange={v => set({ syntax: v })} />
           <Num label="Кегль текста" value={env.editorFontSize} onChange={v => set({ editorFontSize: Math.min(28, Math.max(9, v)) })} />
           <Check label="Переносить длинные строки" value={env.wordWrap} onChange={v => set({ wordWrap: v })} />
           <Check label="Мини-карта текста" value={env.minimap} onChange={v => set({ minimap: v })} />
@@ -296,7 +296,7 @@ export function EnvOptionsDialog({ onClose }: { onClose: () => void }) {
 const CLASS_FLAGS: [number, string][] = [
   [0x40, 'Имидж нельзя менять'],
   [0x200, 'Системный имидж'],
-  [0x1000, 'Имидж является структурированной переменной'],
+  [0x1000, 'Имидж - это структурная переменная'],
   [0x10, 'Не записывать переменные'],
   [0x400, 'Автоматически создавать связь при перемещении'],
   [0x800, 'Автоматически удалять связь при перемещении'],
@@ -483,7 +483,7 @@ export function DeleteClassesDialog({ onClose }: { onClose: () => void }) {
     finally { setBusy(false); }
   }
   return (
-    <Frame title="Удаление имиджей" width={520} onClose={onClose} onSubmit={picked.size && !busy ? submit : undefined} action={`Удалить (${picked.size})`}>
+    <Frame title="Удалить имиджи" width={520} onClose={onClose} onSubmit={picked.size && !busy ? submit : undefined} action={`Удалить (${picked.size})`}>
       <div className="modal-body">
         <div className="muted small" style={{ marginBottom: 6 }}>Отмечены имиджи, у которых нет экземпляров в модели. Корневой имидж удалить нельзя.</div>
         <div className="scroll list" style={{ maxHeight: 340, border: '1px solid var(--border)', borderRadius: 6 }}>

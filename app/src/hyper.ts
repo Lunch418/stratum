@@ -18,7 +18,7 @@ export function handleHyper(events: Frame['hyper']) {
         div.classList.add(fx);
       });
     } else if (h.mode === 1) {
-      s.say({ level: 'info', where: 'гипербаза', text: `ссылка запускает приложение "${h.target}" - из среды в браузере приложения не запускаются` });
+      s.say({ level: 'info', where: 'гипербаза', text: `ссылка запускает приложение "${h.target}" - запускать приложения из браузера нельзя` });
       s.showToast('Запуск приложений из гиперссылки недоступен');
     } else if (h.mode === 2) {
       const dir = (s.project?.dir ?? '').replace(/[\\/]+$/, '');

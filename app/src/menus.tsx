@@ -21,7 +21,7 @@ export interface MenuContext {
   toggleView: (k: 'toolbar' | 'statusbar') => void;
 }
 
-const MDI = 'В новой среде вместо окон MDI - панели с разделителями';
+const MDI = 'Здесь вместо отдельных окон - панели с разделителями';
 
 /// Пункты "Правка" работают через те же горячие клавиши, что и панели:
 /// событие уходит в document.body, и его ловит активная вкладка.
@@ -82,7 +82,7 @@ export function buildMenus(ctx: MenuContext): Menu[] {
       { label: 'Дублировать', hint: 'Ctrl+D', run: key('d', true) },
       { sep: true },
       { label: 'Удалить', hint: 'Delete', run: key('Delete') },
-      { label: 'Удаление имиджей...', run: () => ctx.open('deleteClasses'), disabled: noProject },
+      { label: 'Удалить имиджи...', run: () => ctx.open('deleteClasses'), disabled: noProject },
       { sep: true },
       { label: 'Поиск', hint: 'Ctrl+F', run: () => { s.setTab('code'); s.showToast('Ctrl+F в редакторе кода'); } },
       { label: 'Замена', hint: 'Ctrl+H', run: () => { s.setTab('code'); s.showToast('Ctrl+H в редакторе кода'); } },
@@ -153,10 +153,10 @@ export function buildMenus(ctx: MenuContext): Menu[] {
       { label: 'Редактировать изображение...', run: () => s.setTab('picture'), disabled: !cls },
       { sep: true },
       { label: 'Z-порядок', sub: [
-        { label: 'На верх', hint: 'Ctrl+PgUp', run: () => window.dispatchEvent(new CustomEvent('zorder', { detail: 'top' })) },
-        { label: 'Поместить назад', hint: 'Ctrl+PgDn', run: () => window.dispatchEvent(new CustomEvent('zorder', { detail: 'bottom' })) },
-        { label: 'Приблизить на одну', hint: 'PgUp', run: () => window.dispatchEvent(new CustomEvent('zorder', { detail: 'up' })) },
-        { label: 'Отодвинуть на одну', hint: 'PgDn', run: () => window.dispatchEvent(new CustomEvent('zorder', { detail: 'down' })) },
+        { label: 'На передний план', hint: 'Ctrl+PgUp', run: () => window.dispatchEvent(new CustomEvent('zorder', { detail: 'top' })) },
+        { label: 'На задний план', hint: 'Ctrl+PgDn', run: () => window.dispatchEvent(new CustomEvent('zorder', { detail: 'bottom' })) },
+        { label: 'На уровень вперёд', hint: 'PgUp', run: () => window.dispatchEvent(new CustomEvent('zorder', { detail: 'up' })) },
+        { label: 'На уровень назад', hint: 'PgDn', run: () => window.dispatchEvent(new CustomEvent('zorder', { detail: 'down' })) },
       ] },
       { label: 'Слои', sub: [
         { label: 'Сетка', hint: 'Alt+1', checked: s.layers.grid, run: () => s.toggleLayer('grid') },
@@ -177,7 +177,7 @@ export function buildMenus(ctx: MenuContext): Menu[] {
       { label: 'Стоп (сброс)', hint: 'Ctrl+F2 | Shift+F5', run: () => api.event('type=reset').then(() => s.refreshInstances()) },
       { sep: true },
       { label: 'Очистить', sub: [
-        { label: 'Всё очистить и остановить', hint: 'Ctrl+F2', run: () => api.event('type=reset').then(() => s.refreshInstances()) },
+        { label: 'Остановить и очистить всё', hint: 'Ctrl+F2', run: () => api.event('type=reset').then(() => s.refreshInstances()) },
         { sep: true },
         { label: 'Обнулить переменные', run: () => st('default') },
         { label: 'Закрыть потоки', run: () => api.event('type=closestreams').then(() => s.showToast('Потоки модели закрыты')) },
