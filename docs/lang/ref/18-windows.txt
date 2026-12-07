@@ -1,0 +1,53 @@
+## Окна и диалоги
+LoadSpacewindow: Открывает окно модели с рисунком из файла VDR: LoadSpaceWindow(окно, файл, стиль). Возвращает графическое пространство.
+    hs := LoadSpaceWindow("Вид", "", "")
+OpenSchemeWindow: Открывает окно с рисунком схемы класса: OpenSchemeWindow(окно, класс, стиль).
+CreateWindowEx: Открывает окно: CreateWindowEx(окно, родитель, источник, x, y, ширина, высота, стиль).
+CloseWindow: Закрывает окно по имени.
+GetWindowSpace: Графическое пространство окна по имени.
+GetWindowName: Имя окна по пространству.
+IswindowExist: 1, если окно открыто.
+IswindowVisible: 1, если окно видимо.
+IsIconic: Всегда 0: окна не сворачиваются.
+ShowWindow: Скрывает (0) или показывает окно.
+SetWindowTitle: Задаёт заголовок окна.
+GetWindowTitle: Заголовок окна.
+SetWindowPos: Положение и размер всего окна: x, y, ширина, высота.
+SetWindowOrg: Положение окна.
+SetWindowSize: Размер окна.
+SetClientSize: Размер рабочей области окна.
+GetClientWidth: Ширина рабочей области.
+GetClientHeight: Высота рабочей области.
+GetWindowOrgX: X окна.
+GetWindowOrgY: Y окна.
+GetWindowWidth: Ширина окна вместе с рамкой.
+GetWindowHeight: Высота окна вместе с рамкой.
+BringWindowToTop: Принимается; порядок окон задаётся в интерфейсе.
+CascadeWindows: Принимается без действия.
+Tile: Принимается без действия.
+ArrangeIcons: Принимается без действия.
+SetScrollRange: Принимается без действия.
+GetWindowProp: Свойство окна по имени.
+SetWindowTransparent: Прозрачность окна (в интерфейсе может не отображаться).
+SetWindowTransparentColor: Прозрачный цвет окна (в интерфейсе может не отображаться).
+SetWindowRegion: Принимается без действия.
+SetWindowOwner: Принимается без действия.
+SetWindowParent: Принимается без действия.
+WindowInTaskBar: Принимается без действия.
+ScreenShot: Не поддерживается, возвращает 0.
+DbBrowse: Показывает окно просмотра таблицы базы данных.
+MessageBox: Диалог с сообщением: MessageBox(текст, заголовок, стиль). Возвращает код нажатой кнопки.
+    r := MessageBox("Продолжить?", "Вопрос", 4)
+InputBox: Диалог ввода строки: InputBox(заголовок, текст, значение по умолчанию).
+FileLoadDialog: Диалог выбора файла для чтения.
+FileSaveDialog: Диалог выбора файла для записи.
+ChoseFolderDialog: Диалог выбора папки.
+ChooseFolderDialog: Диалог выбора папки.
+ChoseColorDialog: Диалог выбора цвета.
+Dialog: Пользовательские диалоги не открываются, возвращает 1.
+DialogEx: Пользовательские диалоги не открываются, возвращает 1.
+DialogBox: Пользовательские диалоги не открываются, возвращает 1.
+LoadMenu: Меню окна не создаётся, вызов принимается.
+DeleteMenu: Принимается без действия.
+CheckMenuItem: Принимается без действия.
+EnableMenuItem: Принимается без действия.

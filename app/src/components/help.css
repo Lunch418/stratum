@@ -1,0 +1,2 @@
+.help-body pre { margin: 0 0 8px; padding: var(--sp-3); background: var(--bg-sunken); border-radius: var(--r-xs); overflow-x: auto; }
+.help-body pre code { padding: 0; background: none; white-space: pre; }

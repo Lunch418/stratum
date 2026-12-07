@@ -91,7 +91,7 @@ def main():
                 desc = fn["description"].split("\n")[0].replace("|", "\\|")
                 name = fn["name"]
                 if fn["help_topic"]:
-                    name = "[%s](../help/topics/%s.md)" % (name, fn["help_topic"])
+                    name = "[%s](topics/%s.md)" % (name, fn["help_topic"])
                 f.write("| %s | %s | %s | %s |\n" % (name, sigs, ops, desc))
             f.write("\n")
     print("functions: %d (tpl+help %d, tpl only %d, help only %d)" % (

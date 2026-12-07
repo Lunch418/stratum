@@ -53,4 +53,4 @@ print("images:", len(wanted))
 PY
 
 python3 "$ROOT/tools/merge_functions.py" \
-    "$ROOT/docs/lang/builtins.json" "$ROOT/docs/help/functions.json" "$ROOT/docs/lang"
+    "$ROOT/docs/lang/builtins.json" "$ROOT/docs/help/functions.json" "$ROOT/docs/help"

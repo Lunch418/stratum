@@ -1,0 +1,43 @@
+## Звук и видео
+SndPlaySound: Проигрывает звуковой файл: SndPlaySound(файл, флаги). Флаг 8 - по кругу; пустое имя останавливает звук.
+    SndPlaySound("click.wav", 0)
+AudioOpenSound: Открывает WAV, MIDI или MOD и возвращает дескриптор (0, если файла нет).
+AudioPlay: Запускает проигрывание.
+AudioStop: Останавливает проигрывание.
+AudioReset: Возвращает звук в начало.
+AudioIsPlaying: 1, пока звук играет.
+AudioSetRepeat: Включает повтор.
+AudioGetRepeat: Включён ли повтор.
+AudioSetVolume: Устанавливает громкость.
+AudioGetVolume: Текущая громкость.
+AudioSetBalance: Устанавливает баланс каналов.
+AudioGetBalance: Текущий баланс.
+AudioSetTone: Устанавливает тон.
+AudioGetTone: Текущий тон.
+AudioIsSeekable: Можно ли перематывать (1 для открытого звука).
+AudioSetPosition: Позиция в отсчётах.
+AudioGetPosition: Текущая позиция.
+AudioGetLength: Длина звука в отсчётах.
+MCISENDSTRING: Понимает команды open, play (с repeat), stop и close для звуковых файлов.
+MCISENDSTRINGstr: Не поддерживается, возвращает пустую строку.
+MCISENDSTRINGEX: Не поддерживается, возвращает пустую строку.
+GETMCIERRORSTR: Возвращает пустую строку.
+GETLASTMCIERROR: Всегда 0.
+GetLastMCIEerror: Всегда 0.
+OpenVideo: Открывает AVI-файл.
+CloseVideo: Закрывает видео.
+CreateVideoFrame2d: Создаёт объект видеокадра в графическом пространстве.
+VideoPlay2d: Запускает проигрывание видеокадра.
+VideoPause2d: Ставит видео на паузу.
+VideoResume2d: Продолжает после паузы.
+VideoStop2d: Останавливает видео.
+VideoSetPos2d: Устанавливает номер кадра видео.
+VideoGetPos2d: Номер текущего кадра.
+FrameSetPos2d: Устанавливает кадр у видеообъекта.
+FrameGetPos2d: Кадр видеообъекта.
+FrameSetSrcRect2d: Область исходного кадра, показываемая в объекте.
+FrameGetVideo2d: Дескриптор видео у объекта.
+BeginWriteVideo2d: Начинает "запись видео"; файл AVI не создаётся.
+WriteVideoFrame2d: Считает кадр записи (файл не пишется).
+VideoDialog: Принимается без действия.
+GetVideoMarker: Не поддерживается, возвращает 0.

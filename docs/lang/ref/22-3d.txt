@@ -1,0 +1,53 @@
+## 3D
+CreateSpace3d: Создаёт трёхмерное пространство.
+DeleteSpace3d: Удаляет трёхмерное пространство.
+GetSpace3d: Пространство 3D у проекции.
+Create3dView2d: Размещает на листе проекцию трёхмерного пространства.
+CreateObject3d: Создаёт пустой объект.
+CreateObjectFromFile3d: Загружает объект из файла.
+CreateSurface3d: Создаёт поверхность по матрице высот.
+SweepAndExtrude3d: Строит тело вращением или вытягиванием контура.
+DuplicateObject3d: Копия объекта.
+AddPoint3d: Добавляет вершину.
+DelPoint3d: Удаляет вершину.
+GetPoint3d: Координаты вершины.
+SetPoint3d: Перемещает вершину.
+GetNumPoints3d: Число вершин.
+GetObjectPoints3d: Все вершины объекта в матрицу.
+SetObjectPoints3d: Задаёт вершины из матрицы.
+AddPrimitive3d: Добавляет грань из вершин.
+DelPrimitive3d: Удаляет грань.
+SetPrimitive3d: Изменяет грань.
+GetNumPrimitives3d: Число граней.
+GetColors3d: Цвета граней.
+SetColors3d: Задаёт цвета граней.
+SetObjectColor3d: Цвет всего объекта.
+GetObjectColor3d: Цвет объекта.
+GetObjectBase3d: Базовая точка объекта в три переменные.
+GetObjectBase3dM: Базовая точка в матрицу.
+SetObjectBase3d: Задаёт базовую точку.
+GetObjectDimension3d: Габариты объекта в матрицу.
+SetObjectMatrix3d: Задаёт матрицу преобразования.
+GetObjectMatrix3d: Читает матрицу преобразования.
+TransformObject3d: Умножает объект на матрицу преобразования.
+RotateObject3d: Поворачивает объект.
+RotateObjectPoints3d: Поворачивает вершины объекта.
+TransformObjectPoints3d: Преобразует вершины матрицей.
+CreateDefCamera3d: Создаёт камеру с параметрами по умолчанию.
+GetActiveCamera3d: Текущая камера.
+SwitchToCamera3d: Переключает камеру.
+TransformCamera3d: Перемещает или поворачивает камеру.
+FitToCamera3d: Подгоняет камеру под объект.
+SetCameraPoint3d: Задаёт одну из опорных точек камеры.
+_CameraProc3d: Служебная: переносит параметры камеры в переменные имиджа и обратно.
+SelectViewCrd3d: Система координат вида.
+SelectLocalCrd3d: Локальная система координат объекта.
+SelectWorldCrd3d: Мировая система координат.
+PushCrdSystem3d: Запоминает систему координат.
+PopCrdSystem3d: Восстанавливает систему координат.
+CreateMaterial3d: Создаёт материал.
+GetMaterialByName3d: Материал по имени.
+ApplyTexture3d: Накладывает текстуру на объект.
+RemoveTexture3d: Снимает текстуру.
+RemoveTexture: Старое имя снятия текстуры.
+GetObject3dFromPoint2d: Объект 3D под точкой проекции.

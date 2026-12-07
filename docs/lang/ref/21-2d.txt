@@ -1,0 +1,191 @@
+## 2D: пространство и объекты
+EmptySpace2d: Удаляет всё из графического пространства.
+LockSpace2d: Принимается без действия: кадр и так выводится целиком после такта.
+SetCrdSystem2d: Принимается без действия.
+SetSpaceRenderEngine2d: Принимается без действия.
+SetSpaceOrg2d: Сдвигает начало видимой области.
+GetSpaceOrg2dx: X начала видимой области.
+GetSpaceOrg2dy: Y начала видимой области.
+SetScaleSpace2d: Масштаб пространства (1 - без изменения).
+GetScaleSpace2d: Текущий масштаб.
+SetSpaceLayers2d: Маска слоёв пространства.
+GetSpaceLayers2d: Текущая маска слоёв.
+CreateLine2d: Создаёт отрезок или первую точку ломаной: CreateLine2d(пространство, перо, кисть, x, y).
+CreatePolyLine2d: Создаёт ломаную по точкам: пространство, перо, кисть, x1, y1, x2, y2... Замкнутая ломаная с кистью заливается.
+    line := CreatePolyLine2d(~hs, ~pen, 0, 10, 10, 100, 80)
+AddPoint2d: Добавляет точку в ломаную перед указанным номером.
+DelPoint2d: Удаляет точку ломаной.
+SetVectorPoint2d: Перемещает точку ломаной: пространство, объект, номер, x, y.
+SetPoints2d: Принимается без действия.
+GetVectorNumPoints2d: Число точек ломаной.
+GetVectorPoint2dx: X точки ломаной.
+GetVectorPoint2dy: Y точки ломаной.
+SetLineArrows2d: Принимается без действия.
+GetRGNCreateMode: Всегда 0.
+SetRGNCreateMode: Принимается без действия.
+SetObjectOrg2d: Перемещает объект: пространство, объект, x, y.
+    SetObjectOrg2d(~hs, ~obj, ~x, ~y)
+GetObjectOrg2dx: X левого верхнего угла объекта.
+GetObjectOrg2dy: Y левого верхнего угла объекта.
+SetObjectSize2d: Изменяет размер объекта.
+GetObjectWidth2d: Ширина объекта.
+GetObjectHeight2d: Высота объекта.
+GetActualWidth2d: Фактическая ширина объекта.
+GetActualHeight2d: Фактическая высота объекта.
+GetActualSize2d: Ширина и высота объекта в две переменные.
+RotateObject2d: Поворачивает объект вокруг точки: пространство, объект, x, y, угол в радианах.
+GetObjectAngle2d: Угол поворота объекта.
+SetShowObject2d: Показывает или скрывает объект.
+ShowObject2d: Показывает объект.
+HideObject2d: Скрывает объект.
+SetObjectAlpha2d: Непрозрачность объекта от 0 до 1.
+GetObjectAlpha2d: Непрозрачность объекта.
+DeleteObject2d: Удаляет объект.
+GetObjectType2d: Числовой код типа объекта.
+GetObjectName2d: Имя объекта.
+SetObjectName2d: Задаёт имя объекта.
+GetObject2dByName: Ищет объект по имени внутри группы (0 - во всём пространстве).
+SetObjectAttribute2d: Принимается без действия.
+GetObjectAttribute2d: Всегда 0.
+LockObject2d: Принимается без действия.
+SetCurrentObject2d: Принимается без действия.
+GetCurrentObject2d: Всегда 0.
+GetNextObject2d: Следующий объект пространства после данного.
+GetObjectFromPoint2d: Верхний объект в точке (x, y), 0 если там пусто.
+GetObjectFromPoint2dEx: То же с дополнительным параметром.
+GetLastPrimary2d: Объект под мышью при последнем сообщении.
+IsObjectsIntersect2d: 1, если пересекаются габаритные прямоугольники двух объектов.
+CreateObjectFromFile2d: Вставляет рисунок VDR: пространство, файл, x, y, флаги.
+CopyToClipboard2d: Копирует объект в буфер модели.
+PasteFromClipboard2d: Вставляет объект из буфера.
+SaveRectArea2d: Принимается без действия.
+GetTopObject2d: Самый верхний объект.
+GetBottomObject2d: Самый нижний объект.
+GetUpperObject2d: Объект над данным.
+GetLowerObject2d: Объект под данным.
+GetObjectFromZOrder2d: Объект по месту в порядке отрисовки.
+GetZOrder2d: Место объекта в порядке отрисовки.
+SetZOrder2d: Задаёт место объекта в порядке отрисовки.
+ObjectToTop2d: Переносит объект наверх.
+ObjectToBottom2d: Переносит объект вниз.
+SwapObject2d: Меняет два объекта местами в порядке отрисовки.
+CreateGroup2d: Объединяет объекты в группу.
+DeleteGroup2d: Разбирает группу.
+AddGroupItem2d: Добавляет объект в группу.
+DelGroupItem2d: Убирает объект из группы.
+SetGroupItem2d: Заменяет элемент группы с данным номером.
+SetGroupItems2d: Задаёт состав группы.
+GetGroupItem2d: Элемент группы по номеру.
+GetGroupItemsNum2d: Число элементов группы.
+IsGroupContainObject2d: 1, если объект входит в группу.
+GetObjectParent2d: Группа, в которую входит объект.
+SetHyperJump2d: Назначает объекту гиперссылку: пространство, объект, режим, цель, окно, объект-получатель, эффект. Режим < 0 снимает ссылку.
+## 2D: перья, кисти, инструменты
+CreatePen2d: Создаёт перо: пространство, стиль, толщина, цвет, режим смешивания.
+    pen := CreatePen2d(~hs, 0, 2, RGB(0, 0, 255), 13)
+SetPenColor2d: Меняет цвет пера.
+SetPenWidth2d: Меняет толщину пера.
+SetPenStyle2d: Меняет стиль линии.
+SetPenROP2d: Меняет режим смешивания пера.
+GetPenColor2d: Цвет пера.
+GetPenWidth2d: Толщина пера.
+GetPenStyle2d: Стиль пера.
+GetPenRop2d: Режим смешивания пера.
+CreateBrush2d: Создаёт кисть: пространство, стиль, штриховка, цвет, растр, режим смешивания.
+    brush := CreateBrush2d(~hs, 0, 0, RGB(255, 200, 0), 0, 13)
+SetBrushColor2d: Меняет цвет кисти.
+SetBrushStyle2d: Меняет стиль заливки.
+SetBrushHatch2d: Меняет вид штриховки.
+SetBrushRop2d: Меняет режим смешивания кисти.
+SetBrushDib2d: Задаёт растровый узор кисти.
+GetBrushColor2d: Цвет кисти.
+GetBrushStyle2d: Стиль кисти.
+GetBrushHatch2d: Штриховка кисти.
+GetBrushRop2d: Режим смешивания кисти.
+GetBrushDib2d: Растр кисти.
+SetBrushPoints2d: Точки градиента: принимается без действия.
+SetBrushColors2d: Цвета градиента: принимается без действия.
+SetBkBrush2d: Принимается без действия.
+GetBkBrush2d: Возвращает признак существования пространства.
+GetPenObject2d: Перо объекта.
+GetBrushObject2d: Кисть объекта.
+SetPenObject2d: Назначает перо объекту.
+SetBrushObject2d: Назначает кисть объекту.
+DeleteTool2d: Удаляет инструмент: пространство, тип, дескриптор.
+GetNextTool2d: Следующий инструмент данного типа.
+GetToolRef2d: Всегда 1.
+## 2D: тексты и шрифты
+CreateFont2d: Создаёт шрифт: пространство, гарнитура, высота, флаги (1 курсив, 2 подчёркнутый, 8 жирный).
+    font := CreateFont2d(~hs, "Arial", 16, 0)
+CreateFont2dpt: Создаёт шрифт с размером в пунктах.
+GetFontName2d: Гарнитура шрифта.
+GetFontSize2d: Размер шрифта в пунктах.
+GetFontStyle2d: Флаги начертания.
+SetFontName2d: Меняет гарнитуру.
+SetFontSize2d: Меняет размер.
+SetFontStyle2d: Меняет начертание.
+GetFontList: Не поддерживается, 0.
+CreateString2d: Создаёт строку-инструмент.
+    str := CreateString2d(~hs, "Привет")
+GetString2d: Содержимое строки.
+SetString2d: Меняет содержимое строки.
+CreateText2d: Создаёт текст из шрифта и строки: пространство, шрифт, строка, цвет букв, цвет фона.
+    text := CreateText2d(~hs, ~font, ~str, RGB(0, 0, 0), RGB(255, 255, 255))
+CreateRasterText2d: Размещает текст на листе: пространство, текст, x, y, угол.
+    obj := CreateRasterText2d(~hs, ~text, 20, 20, 0)
+AddText2d: Добавляет к тексту фрагмент.
+RemoveText2d: Удаляет фрагмент текста.
+SetText2d: Заменяет фрагмент текста.
+GetTextObject2d: Текст текстового объекта.
+GetTextCount2d: Число фрагментов текста.
+GetTextString2d: Строка фрагмента.
+GetTextFont2d: Шрифт фрагмента.
+GetTextFgColor2d: Цвет букв.
+GetTextBkColor2d: Цвет фона.
+SetTextString2d: Меняет строку фрагмента.
+SetTextFont2d: Меняет шрифт фрагмента.
+SetTextFgColor2d: Меняет цвет букв фрагмента.
+SetTextBkColor2d: Меняет цвет фона фрагмента.
+GetTextFgColor: Старое имя функции цвета букв; возвращает 0.
+GetTextBkColor: Старое имя функции цвета фона; возвращает 0.
+## 2D: растры
+CreateDIB2d: Загружает растр из файла как инструмент.
+CreateDoubleDIB2d: Загружает растр с маской прозрачности.
+CreateRDIB2d: Растр по ссылке на файл.
+CreateRDoubleDIB2d: Растр с маской по ссылке на файл.
+SetRDib2d: Меняет файл растра.
+SetRDoubleDib2d: Меняет файл растра с маской.
+GetRDib2d: Имя файла растра.
+GetRDoubleDib2d: Имя файла растра с маской.
+CreateBitmap2d: Помещает растр на лист: пространство, растр, x, y.
+CreateDoubleBitmap2d: Помещает растр с маской.
+GetDibObject2d: Растр объекта.
+GetDDibObject2d: Растр с маской у объекта.
+SetDibObject2d: Меняет растр объекта.
+SetDDibObject2d: Меняет растр с маской у объекта.
+GetDibPixel2d: Цвет точки растра.
+SetDibPixel2d: Меняет цвет точки растра.
+SetBitmapSrcRect2d: Показываемая часть растра: x, y, ширина, высота.
+GetBitmapSrcRect2d: Читает показываемую часть растра.
+## Элементы управления
+CreateControlObject2d: Создаёт элемент управления: пространство, класс ("BUTTON", "EDIT", "LISTBOX", "COMBOBOX"), текст, стиль, x, y, ширина, высота.
+    ok := CreateControlObject2d(~hs, "BUTTON", "Пуск", 0, 10, 10, 80, 24)
+GetControlText2d: Текст элемента.
+SetControlText2d: Меняет текст элемента.
+GetControlTextLength2d: Длина текста.
+CheckDlgButton2d: Ставит или снимает флажок.
+IsDlgButtonChecked2d: Отмечен ли флажок.
+EnableControl2d: Разрешает или запрещает элемент.
+SetControlFocus2d: Принимается без действия.
+GetControlStyle2d: Стиль элемента.
+SetControlStyle2d: Принимается без действия.
+SetControlFont2d: Принимается без действия.
+LBAddString: Добавляет строку в список.
+LBClearList: Очищает список.
+LBDeleteString: Удаляет строку по номеру.
+LBGetString: Строка списка по номеру.
+LBFindString: Ищет строку, начиная с номера.
+LBFindStringExact: Ищет строку по точному совпадению.
+LBGetCaretIndex: Номер текущей строки.
+LBSetCaretIndex: Задаёт текущую строку.
+LBSetSelIndex: Выбирает строку.

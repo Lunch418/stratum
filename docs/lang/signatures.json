@@ -1,0 +1,3842 @@
+[
+[
+"CreateStream",
+"HANDLE CreateStream(STRING, STRING, STRING)"
+],
+[
+"CloseStream",
+"FLOAT CloseStream(HANDLE)"
+],
+[
+"Seek",
+"FLOAT Seek(HANDLE, FLOAT)"
+],
+[
+"StreamStatus",
+"FLOAT StreamStatus(HANDLE)"
+],
+[
+"Eof",
+"FLOAT Eof(HANDLE)"
+],
+[
+"Getpos",
+"FLOAT Getpos(HANDLE)"
+],
+[
+"GetSize",
+"FLOAT GetSize(HANDLE)"
+],
+[
+"SetWidth",
+"FLOAT SetWidth(HANDLE, FLOAT)"
+],
+[
+"Read",
+"FLOAT Read(HANDLE)"
+],
+[
+"ReadLn",
+"STRING ReadLn(HANDLE)"
+],
+[
+"Write",
+"FLOAT Write(HANDLE, FLOAT)"
+],
+[
+"WriteLn",
+"FLOAT WriteLn(HANDLE, STRING)"
+],
+[
+"GetLine",
+"STRING GetLine(HANDLE, FLOAT, STRING)"
+],
+[
+"CopyBlock",
+"FLOAT CopyBlock(HANDLE, HANDLE, FLOAT, FLOAT)"
+],
+[
+"Truncate",
+"FLOAT Truncate(HANDLE)"
+],
+[
+"CreateDir",
+"FLOAT CreateDir(STRING)"
+],
+[
+"DeleteDir",
+"FLOAT DeleteDir(STRING)"
+],
+[
+"FileRename",
+"FLOAT FileRename(STRING, STRING)"
+],
+[
+"FileCopy",
+"FLOAT FileCopy(STRING, STRING)"
+],
+[
+"FileExist",
+"FLOAT FileExist(STRING)"
+],
+[
+"FileDelete",
+"FLOAT FileDelete(STRING)"
+],
+[
+"GetFileList",
+"HANDLE GetFileList(STRING, FLOAT)"
+],
+[
+"DbOpenBase",
+"HANDLE DbOpenBase(STRING, STRING, STRING, STRING)"
+],
+[
+"DbOpenTable",
+"HANDLE DbOpenTable(HANDLE, STRING, STRING, STRING, STRING, FLOAT, STRING)"
+],
+[
+"DbCloseBase",
+"FLOAT DbCloseBase(HANDLE)"
+],
+[
+"DbCloseTable",
+"FLOAT DbCloseTable(HANDLE)"
+],
+[
+"DbGetError",
+"FLOAT DbGetError()"
+],
+[
+"DbGetErrorStr",
+"STRING DbGetErrorStr(FLOAT)"
+],
+[
+"DbSetDir",
+"FLOAT DbSetDir(HANDLE, STRING)"
+],
+[
+"DbCloseAll",
+"DbCloseAll()"
+],
+[
+"DbGoTop",
+"FLOAT DbGoTop(HANDLE)"
+],
+[
+"DbGoBottom",
+"FLOAT DbGoBottom(HANDLE)"
+],
+[
+"DbSkip",
+"FLOAT DbSkip(HANDLE, FLOAT)"
+],
+[
+"DbFieldId",
+"FLOAT DbFieldId(HANDLE, STRING)"
+],
+[
+"DbGetField",
+"STRING DbGetField(HANDLE, FLOAT)"
+],
+[
+"DbSQL",
+"HANDLE DbSQL(HANDLE, STRING, FLOAT)"
+],
+[
+"DbGetCount",
+"FLOAT DbGetCount(HANDLE)"
+],
+[
+"DbBrowse",
+"FLOAT DbBrowse(STRING, HANDLE, STRING)"
+],
+[
+"DBGetFieldN",
+"FLOAT DBGetFieldN(HANDLE, FLOAT)"
+],
+[
+"DBGetFieldName",
+"STRING DBGetFieldName(HANDLE, FLOAT)"
+],
+[
+"DBGetFieldType",
+"FLOAT DBGetFieldType(HANDLE, FLOAT)"
+],
+[
+"DbInsertRecord",
+"FLOAT DbInsertRecord(HANDLE)"
+],
+[
+"DbAppendRecord",
+"FLOAT DbAppendRecord(HANDLE)"
+],
+[
+"DbDeleteRecord",
+"FLOAT DbDeleteRecord(HANDLE)"
+],
+[
+"DbSetField",
+"FLOAT DbSetField(HANDLE, FLOAT, STRING)"
+],
+[
+"DbGetFieldCount",
+"FLOAT DbGetFieldCount(HANDLE)"
+],
+[
+"DbCreateTable",
+"FLOAT DbCreateTable(HANDLE, STRING, STRING, STRING, FLOAT)"
+],
+[
+"DbZap",
+"FLOAT DbZap(HANDLE)"
+],
+[
+"DbSortTable",
+"FLOAT DbSortTable(HANDLE, FLOAT, [STRING])"
+],
+[
+"DbAddIndex",
+"FLOAT DbAddIndex(HANDLE, STRING, FLOAT, STRING, FLOAT, FLOAT, STRING, STRING, [STRING])"
+],
+[
+"DbDeleteIndex",
+"FLOAT DbDeleteIndex(HANDLE, STRING, FLOAT, STRING)"
+],
+[
+"DbOpenIndex",
+"FLOAT DbOpenIndex(HANDLE, STRING, FLOAT)"
+],
+[
+"DbSwitchToIndex",
+"FLOAT DbSwitchToIndex(HANDLE, STRING, FLOAT, STRING, FLOAT)"
+],
+[
+"DbCloseIndex",
+"FLOAT DbCloseIndex(HANDLE, STRING)"
+],
+[
+"DbRegenIndex",
+"FLOAT DbRegenIndex(HANDLE, STRING, FLOAT, STRING)"
+],
+[
+"DbPackFile",
+"FLOAT DbPackFile(HANDLE)"
+],
+[
+"DbSetTable",
+"FLOAT DbSetTable(STRING, HANDLE, STRING)"
+],
+[
+"DbSetControlTable",
+"FLOAT DbSetControlTable(HANDLE, HANDLE, HANDLE, STRING)"
+],
+[
+"DbGetBlob",
+"FLOAT DbGetBlob(HANDLE, FLOAT, HANDLE)"
+],
+[
+"DbPutBlob",
+"FLOAT DbPutBlob(HANDLE, FLOAT, HANDLE)"
+],
+[
+"DbFreeBlob",
+"FLOAT DbFreeBlob(HANDLE, FLOAT)"
+],
+[
+"DbGetDelMode",
+"FLOAT DbGetDelMode(HANDLE)"
+],
+[
+"DbSetDelMode",
+"FLOAT DbSetDelMode(HANDLE, FLOAT)"
+],
+[
+"DbSetCodePage",
+"FLOAT DbSetCodePage(HANDLE, FLOAT)"
+],
+[
+"DbGetCodePage",
+"FLOAT DbGetCodePage(HANDLE)"
+],
+[
+"DbLock",
+"FLOAT DbLock(HANDLE, FLOAT)"
+],
+[
+"DbUnlock",
+"FLOAT DbUnlock(HANDLE, FLOAT)"
+],
+[
+"DbUndeleteRecord",
+"FLOAT DbUndeleteRecord(HANDLE)"
+],
+[
+"DbCopyTo",
+"FLOAT DbCopyTo(HANDLE, STRING, STRING)"
+],
+[
+"DbSetToKey",
+"FLOAT DbSetToKey(HANDLE, STRING)"
+],
+[
+"DbGetPos",
+"FLOAT DbGetPos(HANDLE)"
+],
+[
+"Left",
+"STRING Left(STRING, FLOAT)"
+],
+[
+"Right",
+"STRING Right(STRING, FLOAT)"
+],
+[
+"Substr",
+"STRING Substr(STRING, FLOAT, FLOAT)"
+],
+[
+"Pos",
+"FLOAT Pos(STRING, STRING, FLOAT)"
+],
+[
+"Replicate",
+"STRING Replicate(STRING, FLOAT)"
+],
+[
+"Lower",
+"STRING Lower(STRING)"
+],
+[
+"Upper",
+"STRING Upper(STRING)"
+],
+[
+"Ansi_To_Oem",
+"STRING Ansi_To_Oem(STRING)"
+],
+[
+"Oem_To_Ansi",
+"STRING Oem_To_Ansi(STRING)"
+],
+[
+"Compare",
+"FLOAT Compare(STRING, STRING)"
+],
+[
+"Comparei",
+"FLOAT Comparei(STRING, STRING, FLOAT)"
+],
+[
+"Length",
+"FLOAT Length(STRING)"
+],
+[
+"Ltrim",
+"STRING Ltrim(STRING)"
+],
+[
+"Rtrim",
+"STRING Rtrim(STRING)"
+],
+[
+"Alltrim",
+"STRING Alltrim(STRING)"
+],
+[
+"ASCII",
+"FLOAT ASCII(STRING)"
+],
+[
+"Chr",
+"STRING Chr(FLOAT)"
+],
+[
+"String",
+"STRING String(FLOAT)"
+],
+[
+"Float",
+"FLOAT Float(STRING)"
+],
+[
+"Change",
+"STRING Change(STRING, STRING, STRING)"
+],
+[
+"MCreate",
+"FLOAT MCreate(FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MDelete",
+"FLOAT MDelete(FLOAT, FLOAT)"
+],
+[
+"MFill",
+"FLOAT MFill(FLOAT, FLOAT, FLOAT)"
+],
+[
+"MGet",
+"FLOAT MGet(FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MPut",
+"FLOAT MPut(FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MEditor",
+"MEditor(FLOAT, FLOAT)"
+],
+[
+"MDiag",
+"FLOAT MDiag(FLOAT, FLOAT, FLOAT)"
+],
+[
+"MAddX",
+"FLOAT MAddX(FLOAT, FLOAT, FLOAT)"
+],
+[
+"MSubX",
+"FLOAT MSubX(FLOAT, FLOAT, FLOAT)"
+],
+[
+"MDivX",
+"FLOAT MDivX(FLOAT, FLOAT, FLOAT)"
+],
+[
+"MMulX",
+"FLOAT MMulX(FLOAT, FLOAT, FLOAT)"
+],
+[
+"MDet",
+"FLOAT MDet(FLOAT, FLOAT)"
+],
+[
+"MDelta",
+"FLOAT MDelta(FLOAT, FLOAT)"
+],
+[
+"MEd",
+"FLOAT MEd(FLOAT, FLOAT)"
+],
+[
+"MTransp",
+"FLOAT MTransp(FLOAT, FLOAT, FLOAT)"
+],
+[
+"MNot",
+"FLOAT MNot(FLOAT, FLOAT)"
+],
+[
+"MSum",
+"FLOAT MSum(FLOAT, FLOAT)"
+],
+[
+"MAddC",
+"FLOAT MAddC(FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MSubC",
+"FLOAT MSubC(FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MMulC",
+"FLOAT MMulC(FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MDivC",
+"FLOAT MDivC(FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MMul",
+"FLOAT MMul(FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MGlue",
+"FLOAT MGlue(FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MCut",
+"FLOAT MCut(FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MMove",
+"FLOAT MMove(FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MObr",
+"FLOAT MObr(FLOAT, FLOAT, FLOAT)"
+],
+[
+"MSaveAs",
+"FLOAT MSaveAs(FLOAT, STRING, FLOAT)"
+],
+[
+"MLoad",
+"FLOAT MLoad(FLOAT, STRING, FLOAT)"
+],
+[
+"MAddColumn",
+"FLOAT MAddColumn(FLOAT, FLOAT)"
+],
+[
+"MAddRow",
+"FLOAT MAddRow(FLOAT, FLOAT)"
+],
+[
+"MDim",
+"FLOAT MDim(FLOAT, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"MSort",
+"FLOAT MSort(FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"LoadSpacewindow",
+"HANDLE LoadSpacewindow(STRING, STRING, STRING)"
+],
+[
+"OpenSchemeWindow",
+"HANDLE OpenSchemeWindow(STRING, STRING, STRING)"
+],
+[
+"CreateWindowEx",
+"HANDLE CreateWindowEx(STRING, STRING, STRING, FLOAT, FLOAT, FLOAT, FLOAT, STRING)"
+],
+[
+"CloseWindow",
+"FLOAT CloseWindow(STRING)"
+],
+[
+"GetWindowName",
+"STRING GetWindowName(HANDLE)"
+],
+[
+"GetWindowSpace",
+"HANDLE GetWindowSpace(STRING)"
+],
+[
+"SetWindowTitle",
+"FLOAT SetWindowTitle(STRING, STRING)"
+],
+[
+"GetWindowTitle",
+"STRING GetWindowTitle(STRING)"
+],
+[
+"ShowWindow",
+"FLOAT ShowWindow(STRING, FLOAT)"
+],
+[
+"SetWindowPos",
+"FLOAT SetWindowPos(STRING, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"SetWindowOrg",
+"FLOAT SetWindowOrg(STRING, FLOAT, FLOAT)"
+],
+[
+"SetWindowSize",
+"FLOAT SetWindowSize(STRING, FLOAT, FLOAT)"
+],
+[
+"SetClientSize",
+"FLOAT SetClientSize(STRING, FLOAT, FLOAT)"
+],
+[
+"GetClientWidth",
+"FLOAT GetClientWidth(STRING)"
+],
+[
+"GetClientHeight",
+"FLOAT GetClientHeight(STRING)"
+],
+[
+"IswindowVisible",
+"FLOAT IswindowVisible(STRING)"
+],
+[
+"IsIconic",
+"FLOAT IsIconic(STRING)"
+],
+[
+"IsWindowExist",
+"FLOAT IsWindowExist(STRING)"
+],
+[
+"BringWindowToTop",
+"FLOAT BringWindowToTop(STRING)"
+],
+[
+"CascadeWindows",
+"CascadeWindows()"
+],
+[
+"Tile",
+"Tile(FLOAT)"
+],
+[
+"ArrangeIcons",
+"ArrangeIcons()"
+],
+[
+"GetWindowOrgX",
+"FLOAT GetWindowOrgX(STRING)"
+],
+[
+"GetWindowOrgY",
+"FLOAT GetWindowOrgY(STRING)"
+],
+[
+"GetWindowWidth",
+"FLOAT GetWindowWidth(STRING)"
+],
+[
+"GetWindowHeight",
+"FLOAT GetWindowHeight(STRING)"
+],
+[
+"SetScrollRange",
+"FLOAT SetScrollRange(STRING, FLOAT, FLOAT, FLOAT)"
+],
+[
+"GetWindowProp",
+"STRING GetWindowProp(STRING, STRING)"
+],
+[
+"RegisterObject",
+"RegisterObject(HANDLE, HANDLE, STRING, FLOAT, FLOAT)"
+],
+[
+"UnregisterObject",
+"UnregisterObject(HANDLE, STRING, FLOAT)"
+],
+[
+"SetCapture",
+"SetCapture(HANDLE, STRING, FLOAT)"
+],
+[
+"ReleaseCapture",
+"ReleaseCapture()"
+],
+[
+"StdHyperJump",
+"StdHyperJump(HANDLE, FLOAT, FLOAT, HANDLE, FLOAT)"
+],
+[
+"Dialog",
+"FLOAT Dialog(STRING, STRING, STRING)"
+],
+[
+"DialogEx",
+"FLOAT DialogEx(STRING, [STRING, STRING, STRING])"
+],
+[
+"DialogBox",
+"FLOAT DialogBox(STRING, HANDLE)"
+],
+[
+"LoadMenu",
+"FLOAT LoadMenu(STRING, STRING, FLOAT)"
+],
+[
+"DeleteMenu",
+"FLOAT DeleteMenu(STRING)"
+],
+[
+"CheckMenuItem",
+"FLOAT CheckMenuItem(STRING, FLOAT, FLOAT)"
+],
+[
+"EnableMenuItem",
+"FLOAT EnableMenuItem(STRING, FLOAT, FLOAT)"
+],
+[
+"GetMousePos",
+"FLOAT GetMousePos(STRING, &FLOAT, &FLOAT)"
+],
+[
+"GetScreenWidth",
+"FLOAT GetScreenWidth()"
+],
+[
+"GetScreenHeight",
+"FLOAT GetScreenHeight()"
+],
+[
+"GetWorkAreaX",
+"FLOAT GetWorkAreaX()"
+],
+[
+"GetWorkAreaY",
+"FLOAT GetWorkAreaY()"
+],
+[
+"GetWorkAreaWidth",
+"FLOAT GetWorkAreaWidth()"
+],
+[
+"GetWorkAreaHeight",
+"FLOAT GetWorkAreaHeight()"
+],
+[
+"GetKeyboardLayout",
+"FLOAT GetKeyboardLayout()"
+],
+[
+"SetWindowTransparent",
+"FLOAT SetWindowTransparent(STRING, FLOAT)"
+],
+[
+"SetWindowTransparentColor",
+"FLOAT SetWindowTransparentColor(STRING, COLORREF)"
+],
+[
+"SetWindowRegion",
+"FLOAT SetWindowRegion(STRING, HANDLE)"
+],
+[
+"GetTitleHeight",
+"FLOAT GetTitleHeight()"
+],
+[
+"GetSmallTitleHeight",
+"FLOAT GetSmallTitleHeight()"
+],
+[
+"GetFixedFrameWidth",
+"FLOAT GetFixedFrameWidth()"
+],
+[
+"GetFixedFrameHeight",
+"FLOAT GetFixedFrameHeight()"
+],
+[
+"GetSizeFrameWidth",
+"FLOAT GetSizeFrameWidth()"
+],
+[
+"GetSizeFrameHeight",
+"FLOAT GetSizeFrameHeight()"
+],
+[
+"WindowInTaskBar",
+"FLOAT WindowInTaskBar(HANDLE, FLOAT)"
+],
+[
+"ShowCursor",
+"ShowCursor(FLOAT)"
+],
+[
+"SetStandartCursor",
+"SetStandartCursor(HANDLE, FLOAT)"
+],
+[
+"LoadCursor",
+"LoadCursor(HANDLE, STRING)"
+],
+[
+"ScreenShot",
+"HANDLE ScreenShot(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"SetWindowOwner",
+"FLOAT SetWindowOwner(HANDLE, HANDLE)"
+],
+[
+"SetWindowParent",
+"FLOAT SetWindowParent(HANDLE, HANDLE)"
+],
+[
+"GetRValue",
+"FLOAT GetRValue(COLORREF)"
+],
+[
+"GetGValue",
+"FLOAT GetGValue(COLORREF)"
+],
+[
+"GetBValue",
+"FLOAT GetBValue(COLORREF)"
+],
+[
+"EmptySpace2d",
+"FLOAT EmptySpace2d(HANDLE)"
+],
+[
+"LockSpace2d",
+"FLOAT LockSpace2d(HANDLE, FLOAT)"
+],
+[
+"SetCrdSystem2d",
+"FLOAT SetCrdSystem2d(HANDLE, FLOAT, FLOAT)"
+],
+[
+"DeleteTool2d",
+"FLOAT DeleteTool2d(HANDLE, FLOAT, HANDLE)"
+],
+[
+"GetToolRef2d",
+"FLOAT GetToolRef2d(HANDLE, FLOAT, HANDLE)"
+],
+[
+"GetNextTool2d",
+"HANDLE GetNextTool2d(HANDLE, FLOAT, HANDLE)"
+],
+[
+"CreatePen2d",
+"HANDLE CreatePen2d(HANDLE, FLOAT, FLOAT, COLORREF, FLOAT)"
+],
+[
+"GetPenColor2d",
+"COLORREF GetPenColor2d(HANDLE, HANDLE)"
+],
+[
+"GetPenRop2d",
+"FLOAT GetPenRop2d(HANDLE, HANDLE)"
+],
+[
+"GetPenStyle2d",
+"FLOAT GetPenStyle2d(HANDLE, HANDLE)"
+],
+[
+"GetPenWidth2d",
+"FLOAT GetPenWidth2d(HANDLE, HANDLE)"
+],
+[
+"SetPenColor2d",
+"FLOAT SetPenColor2d(HANDLE, HANDLE, COLORREF)"
+],
+[
+"SetPenROP2d",
+"FLOAT SetPenROP2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetPenStyle2d",
+"FLOAT SetPenStyle2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetPenWidth2d",
+"FLOAT SetPenWidth2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"CreateBrush2d",
+"HANDLE CreateBrush2d(HANDLE, FLOAT, FLOAT, COLORREF, HANDLE, FLOAT)"
+],
+[
+"GetBrushColor2d",
+"COLORREF GetBrushColor2d(HANDLE, HANDLE)"
+],
+[
+"GetBrushRop2d",
+"FLOAT GetBrushRop2d(HANDLE, HANDLE)"
+],
+[
+"GetBrushStyle2d",
+"FLOAT GetBrushStyle2d(HANDLE, HANDLE)"
+],
+[
+"GetBrushHatch2d",
+"FLOAT GetBrushHatch2d(HANDLE, HANDLE)"
+],
+[
+"GetBrushDib2d",
+"HANDLE GetBrushDib2d(HANDLE, HANDLE)"
+],
+[
+"SetBrushColor2d",
+"FLOAT SetBrushColor2d(HANDLE, HANDLE, COLORREF)"
+],
+[
+"SetBrushRop2d",
+"FLOAT SetBrushRop2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetBrushStyle2d",
+"FLOAT SetBrushStyle2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetBrushHatch2d",
+"FLOAT SetBrushHatch2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetBrushDib2d",
+"FLOAT SetBrushDib2d(HANDLE, HANDLE, HANDLE)"
+],
+[
+"SetSpaceRenderEngine2d",
+"FLOAT SetSpaceRenderEngine2d(HANDLE, FLOAT)"
+],
+[
+"SetBkBrush2d",
+"FLOAT SetBkBrush2d(HANDLE, HANDLE)"
+],
+[
+"GetBkBrush2d",
+"HANDLE GetBkBrush2d(HANDLE)"
+],
+[
+"SetBrushPoints2d",
+"FLOAT SetBrushPoints2d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"SetBrushColors2d",
+"FLOAT SetBrushColors2d(HANDLE, HANDLE, HANDLE)"
+],
+[
+"CreateFont2d",
+"HANDLE CreateFont2d(HANDLE, STRING, FLOAT, FLOAT)"
+],
+[
+"CreateFont2dpt",
+"HANDLE CreateFont2dpt(HANDLE, STRING, FLOAT, FLOAT)"
+],
+[
+"GetFontName2d",
+"STRING GetFontName2d(HANDLE, HANDLE)"
+],
+[
+"GetFontSize2d",
+"FLOAT GetFontSize2d(HANDLE, HANDLE)"
+],
+[
+"GetFontStyle2d",
+"FLOAT GetFontStyle2d(HANDLE, HANDLE)"
+],
+[
+"GetFontList",
+"HANDLE GetFontList()"
+],
+[
+"SetFontSize2d",
+"FLOAT SetFontSize2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetFontStyle2d",
+"FLOAT SetFontStyle2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetFontName2d",
+"FLOAT SetFontName2d(HANDLE, HANDLE, STRING)"
+],
+[
+"CreateString2d",
+"HANDLE CreateString2d(HANDLE, STRING)"
+],
+[
+"GetString2d",
+"STRING GetString2d(HANDLE, HANDLE)"
+],
+[
+"SetString2d",
+"FLOAT SetString2d(HANDLE, HANDLE, STRING)"
+],
+[
+"CreateRasterText2d",
+"HANDLE CreateRasterText2d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"CreateText2d",
+"HANDLE CreateText2d(HANDLE, HANDLE, HANDLE, COLORREF, COLORREF)"
+],
+[
+"GetTextObject2d",
+"HANDLE GetTextObject2d(HANDLE, HANDLE)"
+],
+[
+"GetTextCount2d",
+"FLOAT GetTextCount2d(HANDLE, HANDLE)"
+],
+[
+"GetTextString2d",
+"HANDLE GetTextString2d(HANDLE, HANDLE)"
+],
+[
+"GetTextFont2d",
+"HANDLE GetTextFont2d(HANDLE, HANDLE)"
+],
+[
+"GetTextFgColor2d",
+"COLORREF GetTextFgColor2d(HANDLE, HANDLE)"
+],
+[
+"GetTextBkColor2d",
+"COLORREF GetTextBkColor2d(HANDLE, HANDLE)"
+],
+[
+"SetText2d",
+"FLOAT SetText2d(HANDLE, HANDLE, HANDLE, HANDLE, COLORREF, COLORREF)"
+],
+[
+"SetTextString2d",
+"FLOAT SetTextString2d(HANDLE, HANDLE, FLOAT, HANDLE)"
+],
+[
+"SetTextFont2d",
+"FLOAT SetTextFont2d(HANDLE, HANDLE, FLOAT, HANDLE)"
+],
+[
+"SetTextFgColor2d",
+"FLOAT SetTextFgColor2d(HANDLE, HANDLE, FLOAT, COLORREF)"
+],
+[
+"SetTextBkColor2d",
+"FLOAT SetTextBkColor2d(HANDLE, HANDLE, FLOAT, COLORREF)"
+],
+[
+"AddText2d",
+"FLOAT AddText2d(HANDLE, HANDLE, FLOAT, HANDLE, HANDLE, COLORREF, COLORREF)"
+],
+[
+"RemoveText2d",
+"FLOAT RemoveText2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"CreateDIB2d",
+"HANDLE CreateDIB2d(HANDLE, STRING)"
+],
+[
+"CreateRDIB2d",
+"HANDLE CreateRDIB2d(HANDLE, STRING)"
+],
+[
+"CreateDoubleDIB2d",
+"HANDLE CreateDoubleDIB2d(HANDLE, STRING)"
+],
+[
+"CreateRDoubleDIB2d",
+"HANDLE CreateRDoubleDIB2d(HANDLE, STRING)"
+],
+[
+"GetDibPixel2d",
+"COLORREF GetDibPixel2d(HANDLE, HANDLE, FLOAT, FLOAT)"
+],
+[
+"SetDibPixel2d",
+"FLOAT SetDibPixel2d(HANDLE, HANDLE, FLOAT, FLOAT, COLORREF)"
+],
+[
+"GetDibObject2d",
+"HANDLE GetDibObject2d(HANDLE, HANDLE)"
+],
+[
+"SetDibObject2d",
+"FLOAT SetDibObject2d(HANDLE, HANDLE, HANDLE)"
+],
+[
+"GetDDibObject2d",
+"HANDLE GetDDibObject2d(HANDLE, HANDLE)"
+],
+[
+"SetDDibObject2d",
+"FLOAT SetDDibObject2d(HANDLE, HANDLE, HANDLE)"
+],
+[
+"SetRDib2d",
+"FLOAT SetRDib2d(HANDLE, HANDLE, STRING)"
+],
+[
+"SetRDoubleDib2d",
+"FLOAT SetRDoubleDib2d(HANDLE, HANDLE, STRING)"
+],
+[
+"GetRDib2d",
+"STRING GetRDib2d(HANDLE, HANDLE)"
+],
+[
+"GetRDoubleDib2d",
+"STRING GetRDoubleDib2d(HANDLE, HANDLE)"
+],
+[
+"IsObjectsIntersect2d",
+"FLOAT IsObjectsIntersect2d(HANDLE, HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetCurrentObject2d",
+"FLOAT SetCurrentObject2d(HANDLE, HANDLE)"
+],
+[
+"GetCurrentObject2d",
+"HANDLE GetCurrentObject2d(HANDLE)"
+],
+[
+"GetNextObject2d",
+"HANDLE GetNextObject2d(HANDLE, HANDLE)"
+],
+[
+"CreateObjectFromFile2d",
+"HANDLE CreateObjectFromFile2d(HANDLE, STRING, FLOAT, FLOAT, FLOAT)"
+],
+[
+"DeleteObject2d",
+"FLOAT DeleteObject2d(HANDLE, HANDLE)"
+],
+[
+"GetObjectType2d",
+"FLOAT GetObjectType2d(HANDLE, HANDLE)"
+],
+[
+"GetObjectName2d",
+"STRING GetObjectName2d(HANDLE, HANDLE)"
+],
+[
+"SetObjectName2d",
+"FLOAT SetObjectName2d(HANDLE, HANDLE, STRING)"
+],
+[
+"GetObject2dByName",
+"HANDLE GetObject2dByName(HANDLE, HANDLE, STRING)"
+],
+[
+"SetObjectOrg2d",
+"FLOAT SetObjectOrg2d(HANDLE, HANDLE, FLOAT, FLOAT)"
+],
+[
+"GetObjectOrg2dx",
+"FLOAT GetObjectOrg2dx(HANDLE, HANDLE)"
+],
+[
+"GetObjectOrg2dy",
+"FLOAT GetObjectOrg2dy(HANDLE, HANDLE)"
+],
+[
+"SetObjectSize2d",
+"FLOAT SetObjectSize2d(HANDLE, HANDLE, FLOAT, FLOAT)"
+],
+[
+"GetObjectWidth2d",
+"FLOAT GetObjectWidth2d(HANDLE, HANDLE)"
+],
+[
+"GetObjectHeight2d",
+"FLOAT GetObjectHeight2d(HANDLE, HANDLE)"
+],
+[
+"GetActualWidth2d",
+"FLOAT GetActualWidth2d(HANDLE, HANDLE)"
+],
+[
+"GetActualHeight2d",
+"FLOAT GetActualHeight2d(HANDLE, HANDLE)"
+],
+[
+"SaveRectArea2d",
+"FLOAT SaveRectArea2d(HANDLE, STRING, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"GetObjectAngle2d",
+"FLOAT GetObjectAngle2d(HANDLE, HANDLE)"
+],
+[
+"RotateObject2d",
+"FLOAT RotateObject2d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"SetObjectAlpha2d",
+"FLOAT SetObjectAlpha2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"GetObjectAlpha2d",
+"FLOAT GetObjectAlpha2d(HANDLE, HANDLE)"
+],
+[
+"SetShowObject2d",
+"FLOAT SetShowObject2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"ShowObject2d",
+"ShowObject2d(HANDLE, HANDLE)"
+],
+[
+"HideObject2d",
+"HideObject2d(HANDLE, HANDLE)"
+],
+[
+"GetObjectAttribute2d",
+"FLOAT GetObjectAttribute2d(HANDLE, HANDLE)"
+],
+[
+"SetObjectAttribute2d",
+"FLOAT SetObjectAttribute2d(HANDLE, HANDLE, FLOAT, FLOAT)"
+],
+[
+"LockObject2d",
+"FLOAT LockObject2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"GetObjectFromPoint2d",
+"HANDLE GetObjectFromPoint2d(HANDLE, FLOAT, FLOAT)"
+],
+[
+"GetObjectFromPoint2dEx",
+"HANDLE GetObjectFromPoint2dEx(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"GetLastPrimary2d",
+"HANDLE GetLastPrimary2d()"
+],
+[
+"CopyToClipboard2d",
+"FLOAT CopyToClipboard2d(HANDLE, HANDLE)"
+],
+[
+"PasteFromClipboard2d",
+"HANDLE PasteFromClipboard2d(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"GetBottomObject2d",
+"HANDLE GetBottomObject2d(HANDLE)"
+],
+[
+"GetUpperObject2d",
+"HANDLE GetUpperObject2d(HANDLE, HANDLE)"
+],
+[
+"GetObjectFromZOrder2d",
+"HANDLE GetObjectFromZOrder2d(HANDLE, FLOAT)"
+],
+[
+"GetLowerObject2d",
+"HANDLE GetLowerObject2d(HANDLE, HANDLE)"
+],
+[
+"GetTopObject2d",
+"HANDLE GetTopObject2d(HANDLE)"
+],
+[
+"GetZOrder2d",
+"FLOAT GetZOrder2d(HANDLE, HANDLE)"
+],
+[
+"ObjectToBottom2d",
+"FLOAT ObjectToBottom2d(HANDLE, HANDLE)"
+],
+[
+"ObjectToTop2d",
+"FLOAT ObjectToTop2d(HANDLE, HANDLE)"
+],
+[
+"SetZOrder2d",
+"FLOAT SetZOrder2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SwapObject2d",
+"FLOAT SwapObject2d(HANDLE, HANDLE, HANDLE)"
+],
+[
+"CreateLine2d",
+"HANDLE CreateLine2d(HANDLE, HANDLE, HANDLE, FLOAT, FLOAT)"
+],
+[
+"CreatePolyLine2d",
+"HANDLE CreatePolyLine2d(HANDLE, HANDLE, HANDLE, [FLOAT, FLOAT])"
+],
+[
+"AddPoint2d",
+"FLOAT AddPoint2d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"DelPoint2d",
+"FLOAT DelPoint2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"GetBrushObject2d",
+"HANDLE GetBrushObject2d(HANDLE, HANDLE)"
+],
+[
+"GetPenObject2d",
+"HANDLE GetPenObject2d(HANDLE, HANDLE)"
+],
+[
+"GetRGNCreateMode",
+"FLOAT GetRGNCreateMode(HANDLE, HANDLE)"
+],
+[
+"GetVectorNumPoints2d",
+"FLOAT GetVectorNumPoints2d(HANDLE, HANDLE)"
+],
+[
+"GetVectorPoint2dx",
+"FLOAT GetVectorPoint2dx(HANDLE, HANDLE, FLOAT)"
+],
+[
+"GetVectorPoint2dy",
+"FLOAT GetVectorPoint2dy(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetBrushObject2d",
+"HANDLE SetBrushObject2d(HANDLE, HANDLE, HANDLE)"
+],
+[
+"SetPenObject2d",
+"HANDLE SetPenObject2d(HANDLE, HANDLE, HANDLE)"
+],
+[
+"SetRGNCreateMode",
+"FLOAT SetRGNCreateMode(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetVectorPoint2d",
+"FLOAT SetVectorPoint2d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"SetPoints2d",
+"FLOAT SetPoints2d(HANDLE, HANDLE, FLOAT, FLOAT)"
+],
+[
+"SetLineArrows2d",
+"FLOAT SetLineArrows2d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"SetBitmapSrcRect2d",
+"FLOAT SetBitmapSrcRect2d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"GetBitmapSrcRect2d",
+"FLOAT GetBitmapSrcRect2d(HANDLE, HANDLE, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"CreateBitmap2d",
+"HANDLE CreateBitmap2d(HANDLE, HANDLE, FLOAT, FLOAT)"
+],
+[
+"CreateDoubleBitmap2d",
+"HANDLE CreateDoubleBitmap2d(HANDLE, HANDLE, FLOAT, FLOAT)"
+],
+[
+"CreateControlObject2d",
+"CreateControlObject2d(HANDLE, STRING, STRING, FLOAT)"
+],
+[
+"GetControlTextLength2d",
+"FLOAT GetControlTextLength2d(HANDLE, HANDLE)"
+],
+[
+"GetControlText2d",
+"STRING GetControlText2d(HANDLE, HANDLE)"
+],
+[
+"SetControlText2d",
+"FLOAT SetControlText2d(HANDLE, HANDLE, STRING)"
+],
+[
+"AddGroupItem2d",
+"FLOAT AddGroupItem2d(HANDLE, HANDLE, HANDLE)"
+],
+[
+"CreateGroup2d",
+"HANDLE CreateGroup2d(HANDLE, [HANDLE])"
+],
+[
+"DeleteGroup2d",
+"FLOAT DeleteGroup2d(HANDLE, HANDLE)"
+],
+[
+"DelGroupItem2d",
+"FLOAT DelGroupItem2d(HANDLE, HANDLE, HANDLE)"
+],
+[
+"GetGroupItem2d",
+"HANDLE GetGroupItem2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"GetGroupItemsNum2d",
+"FLOAT GetGroupItemsNum2d(HANDLE, HANDLE)"
+],
+[
+"IsGroupContainObject2d",
+"FLOAT IsGroupContainObject2d(HANDLE, HANDLE, HANDLE)"
+],
+[
+"SetGroupItem2d",
+"FLOAT SetGroupItem2d(HANDLE, HANDLE, FLOAT, HANDLE)"
+],
+[
+"SetGroupItems2d",
+"FLOAT SetGroupItems2d(HANDLE, HANDLE, [HANDLE])"
+],
+[
+"GetObjectParent2d",
+"HANDLE GetObjectParent2d(HANDLE, HANDLE)"
+],
+[
+"GetSpaceOrg2dy",
+"FLOAT GetSpaceOrg2dy(HANDLE)"
+],
+[
+"GetSpaceOrg2dx",
+"FLOAT GetSpaceOrg2dx(HANDLE)"
+],
+[
+"SetSpaceOrg2d",
+"FLOAT SetSpaceOrg2d(HANDLE, FLOAT, FLOAT)"
+],
+[
+"SetScaleSpace2d",
+"FLOAT SetScaleSpace2d(HANDLE, FLOAT)"
+],
+[
+"GetScaleSpace2d",
+"FLOAT GetScaleSpace2d(HANDLE)"
+],
+[
+"SetSpaceLayers2d",
+"FLOAT SetSpaceLayers2d(HANDLE, FLOAT)"
+],
+[
+"GetSpaceLayers2d",
+"FLOAT GetSpaceLayers2d(HANDLE)"
+],
+[
+"GetAngleByXY",
+"FLOAT GetAngleByXY(FLOAT, FLOAT)"
+],
+[
+"GetActualSize2d",
+"FLOAT GetActualSize2d(HANDLE, HANDLE, &FLOAT, &FLOAT)"
+],
+[
+"SetHyperJump2d",
+"FLOAT SetHyperJump2d(HANDLE, HANDLE, FLOAT, [STRING])"
+],
+[
+"ChoseFolderDialog",
+"STRING ChoseFolderDialog(STRING, STRING, FLOAT)"
+],
+[
+"ChooseFolderDialog",
+"STRING ChooseFolderDialog(STRING, STRING, FLOAT)"
+],
+[
+"FileLoadDialog",
+"STRING FileLoadDialog(STRING, STRING, STRING)"
+],
+[
+"FileSaveDialog",
+"STRING FileSaveDialog(STRING, STRING, STRING)"
+],
+[
+"InputBox",
+"STRING InputBox(STRING, STRING, STRING)"
+],
+[
+"MessageBox",
+"FLOAT MessageBox(STRING, STRING, FLOAT)"
+],
+[
+"ChoseColorDialog",
+"COLORREF ChoseColorDialog(STRING, COLORREF)"
+],
+[
+"ln",
+"FLOAT ln(FLOAT)"
+],
+[
+"lg",
+"FLOAT lg(FLOAT)"
+],
+[
+"log",
+"FLOAT log(FLOAT, FLOAT)"
+],
+[
+"exp",
+"FLOAT exp(FLOAT)"
+],
+[
+"sqrt",
+"FLOAT sqrt(FLOAT)"
+],
+[
+"sqr",
+"FLOAT sqr(FLOAT)"
+],
+[
+"ed",
+"FLOAT ed(FLOAT)"
+],
+[
+"delta",
+"FLOAT delta(FLOAT)"
+],
+[
+"max",
+"FLOAT max(FLOAT, FLOAT)"
+],
+[
+"min",
+"FLOAT min(FLOAT, FLOAT)"
+],
+[
+"average",
+"FLOAT average(FLOAT, FLOAT)"
+],
+[
+"round",
+"FLOAT round(FLOAT, FLOAT)"
+],
+[
+"roundt",
+"FLOAT roundt(FLOAT, FLOAT)"
+],
+[
+"inc",
+"inc(&FLOAT)"
+],
+[
+"dec",
+"dec(&FLOAT)"
+],
+[
+"limit",
+"FLOAT limit(FLOAT, FLOAT, FLOAT)"
+],
+[
+"trunc",
+"FLOAT trunc(FLOAT)"
+],
+[
+"rnd",
+"FLOAT rnd(FLOAT)"
+],
+[
+"and",
+"FLOAT and(FLOAT, FLOAT)"
+],
+[
+"or",
+"FLOAT or(FLOAT, FLOAT)"
+],
+[
+"not",
+"FLOAT not(FLOAT)"
+],
+[
+"abs",
+"FLOAT abs(FLOAT)"
+],
+[
+"sgn",
+"FLOAT sgn(FLOAT)"
+],
+[
+"rad",
+"FLOAT rad(FLOAT)"
+],
+[
+"deg",
+"FLOAT deg(FLOAT)"
+],
+[
+"randomize",
+"randomize(FLOAT)"
+],
+[
+"sin",
+"FLOAT sin(FLOAT)"
+],
+[
+"arcsin",
+"FLOAT arcsin(FLOAT)"
+],
+[
+"cos",
+"FLOAT cos(FLOAT)"
+],
+[
+"arccos",
+"FLOAT arccos(FLOAT)"
+],
+[
+"tan",
+"FLOAT tan(FLOAT)"
+],
+[
+"arctan",
+"FLOAT arctan(FLOAT)"
+],
+[
+"GetObjectBase3dM",
+"FLOAT GetObjectBase3dM(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetObjectBase3d",
+"FLOAT SetObjectBase3d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"GetObjectBase3d",
+"FLOAT GetObjectBase3d(HANDLE, HANDLE, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"GetObjectDimension3d",
+"FLOAT GetObjectDimension3d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetObjectMatrix3d",
+"FLOAT SetObjectMatrix3d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"GetObjectMatrix3d",
+"FLOAT GetObjectMatrix3d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"RotateObject3d",
+"FLOAT RotateObject3d(HANDLE, HANDLE, FLOAT, FLOAT)"
+],
+[
+"TransformObject3d",
+"FLOAT TransformObject3d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SweepAndExtrude3d",
+"HANDLE SweepAndExtrude3d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, COLORREF, FLOAT)"
+],
+[
+"CreateSurface3d",
+"HANDLE CreateSurface3d(HANDLE, HANDLE, FLOAT, FLOAT, COLORREF, FLOAT)"
+],
+[
+"CreateObjectFromFile3d",
+"HANDLE CreateObjectFromFile3d(HANDLE, STRING)"
+],
+[
+"CreateObject3d",
+"HANDLE CreateObject3d(HANDLE)"
+],
+[
+"GetSpace3d",
+"HANDLE GetSpace3d()"
+],
+[
+"Create3dView2d",
+"HANDLE Create3dView2d()"
+],
+[
+"CreateSpace3d",
+"HANDLE CreateSpace3d(HANDLE)"
+],
+[
+"DeleteSpace3d",
+"FLOAT DeleteSpace3d(HANDLE)"
+],
+[
+"SetObjectColor3d",
+"FLOAT SetObjectColor3d(HANDLE, HANDLE, COLORREF)"
+],
+[
+"GetObjectColor3d",
+"COLORREF GetObjectColor3d(HANDLE, HANDLE)"
+],
+[
+"DelPrimitive3d",
+"FLOAT DelPrimitive3d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"GetNumPrimitives3d",
+"FLOAT GetNumPrimitives3d(HANDLE, HANDLE)"
+],
+[
+"AddPrimitive3d",
+"FLOAT AddPrimitive3d(HANDLE, HANDLE, FLOAT, COLORREF, [FLOAT])"
+],
+[
+"SetPrimitive3d",
+"FLOAT SetPrimitive3d(HANDLE, HANDLE, FLOAT, FLOAT, COLORREF, [FLOAT])"
+],
+[
+"GetColors3d",
+"FLOAT GetColors3d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"SetColors3d",
+"FLOAT SetColors3d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"GetObjectPoints3d",
+"FLOAT GetObjectPoints3d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetObjectPoints3d",
+"FLOAT SetObjectPoints3d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"DelPoint3d",
+"FLOAT DelPoint3d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"GetNumPoints3d",
+"FLOAT GetNumPoints3d(HANDLE, HANDLE)"
+],
+[
+"AddPoint3d",
+"FLOAT AddPoint3d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"SetPoint3d",
+"FLOAT SetPoint3d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"GetPoint3d",
+"FLOAT GetPoint3d(HANDLE, HANDLE, FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"RotateObjectPoints3d",
+"FLOAT RotateObjectPoints3d(HANDLE, HANDLE, FLOAT, FLOAT)"
+],
+[
+"TransformObjectPoints3d",
+"FLOAT TransformObjectPoints3d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"FitToCamera3d",
+"FLOAT FitToCamera3d(HANDLE, HANDLE, HANDLE, FLOAT)"
+],
+[
+"TransformCamera3d",
+"FLOAT TransformCamera3d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"CreateDefCamera3d",
+"HANDLE CreateDefCamera3d(HANDLE, FLOAT)"
+],
+[
+"SwitchToCamera3d",
+"FLOAT SwitchToCamera3d()"
+],
+[
+"_CameraProc3d",
+"FLOAT _CameraProc3d(STRING, HANDLE, HANDLE, FLOAT)"
+],
+[
+"GetActiveCamera3d",
+"HANDLE GetActiveCamera3d()"
+],
+[
+"PushCrdSystem3d",
+"FLOAT PushCrdSystem3d(HANDLE)"
+],
+[
+"PopCrdSystem3d",
+"FLOAT PopCrdSystem3d(HANDLE)"
+],
+[
+"SelectLocalCrd3d",
+"FLOAT SelectLocalCrd3d(HANDLE, HANDLE)"
+],
+[
+"SelectWorldCrd3d",
+"FLOAT SelectWorldCrd3d(HANDLE)"
+],
+[
+"SelectViewCrd3d",
+"FLOAT SelectViewCrd3d(HANDLE, HANDLE)"
+],
+[
+"CreateMaterial3d",
+"HANDLE CreateMaterial3d(HANDLE, STRING, STRING, COLORREF, COLORREF, COLORREF, COLORREF, FLOAT, FLOAT, FLOAT)"
+],
+[
+"ApplyTexture3d",
+"FLOAT ApplyTexture3d(HANDLE, HANDLE, HANDLE, HANDLE, [FLOAT])"
+],
+[
+"RemoveTexture3d",
+"FLOAT RemoveTexture3d(HANDLE, HANDLE)"
+],
+[
+"GetMaterialByName3d",
+"HANDLE GetMaterialByName3d(HANDLE, STRING)"
+],
+[
+"GetObject3dFromPoint2d",
+"HANDLE GetObject3dFromPoint2d(HANDLE, HANDLE, FLOAT, FLOAT, &HANDLE, &FLOAT)"
+],
+[
+"DuplicateObject3d",
+"HANDLE DuplicateObject3d(HANDLE, HANDLE)"
+],
+[
+"new",
+"HANDLE new()"
+],
+[
+"delete",
+"delete(HANDLE)"
+],
+[
+"vClearAll",
+"vClearAll()"
+],
+[
+"vInsert",
+"FLOAT vInsert(HANDLE, STRING)"
+],
+[
+"vDelete",
+"FLOAT vDelete(HANDLE, FLOAT)"
+],
+[
+"vGetCount",
+"FLOAT vGetCount(HANDLE)"
+],
+[
+"vGetType",
+"STRING vGetType(HANDLE, FLOAT)"
+],
+[
+"vGetF",
+"FLOAT vGetF(HANDLE, FLOAT, STRING)"
+],
+[
+"vGetS",
+"STRING vGetS(HANDLE, FLOAT, STRING)"
+],
+[
+"vGetH",
+"HANDLE vGetH(HANDLE, FLOAT, STRING)"
+],
+[
+"vSet",
+"vSet(HANDLE, FLOAT, STRING, FLOAT)"
+],
+[
+"vSort",
+"FLOAT vSort(HANDLE, FLOAT, [STRING])"
+],
+[
+"vSave",
+"FLOAT vSave(HANDLE, HANDLE)"
+],
+[
+"vLoad",
+"HANDLE vLoad(HANDLE)"
+],
+[
+"OpenVideo",
+"HANDLE OpenVideo(STRING, FLOAT)"
+],
+[
+"CloseVideo",
+"FLOAT CloseVideo(HANDLE)"
+],
+[
+"CreateVideoFrame2d",
+"HANDLE CreateVideoFrame2d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"VideoSetPos2d",
+"FLOAT VideoSetPos2d(HANDLE, FLOAT)"
+],
+[
+"FrameSetPos2d",
+"FLOAT FrameSetPos2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"VideoPlay2d",
+"FLOAT VideoPlay2d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"VideoPause2d",
+"FLOAT VideoPause2d(HANDLE, HANDLE)"
+],
+[
+"VideoResume2d",
+"FLOAT VideoResume2d(HANDLE, HANDLE)"
+],
+[
+"VideoStop2d",
+"FLOAT VideoStop2d(HANDLE, HANDLE)"
+],
+[
+"FrameSetSrcRect2d",
+"FLOAT FrameSetSrcRect2d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"VideoGetPos2d",
+"FLOAT VideoGetPos2d(HANDLE)"
+],
+[
+"FrameGetPos2d",
+"FLOAT FrameGetPos2d(HANDLE, HANDLE)"
+],
+[
+"FrameGetVideo2d",
+"HANDLE FrameGetVideo2d(HANDLE, HANDLE)"
+],
+[
+"BeginWriteVideo2d",
+"HANDLE BeginWriteVideo2d(HANDLE, STRING, FLOAT, FLOAT, FLOAT, FLOAT, STRING)"
+],
+[
+"WriteVideoFrame2d",
+"FLOAT WriteVideoFrame2d(HANDLE)"
+],
+[
+"VideoDialog",
+"FLOAT VideoDialog(HANDLE)"
+],
+[
+"GetVideoMarker",
+"FLOAT GetVideoMarker(HANDLE, COLORREF, COLORREF, COLORREF, &FLOAT, &FLOAT)"
+],
+[
+"AudioOpenSound",
+"HANDLE AudioOpenSound(STRING)"
+],
+[
+"AudioPlay",
+"AudioPlay(HANDLE)"
+],
+[
+"AudioStop",
+"AudioStop(HANDLE)"
+],
+[
+"AudioIsPlaying",
+"FLOAT AudioIsPlaying(HANDLE)"
+],
+[
+"AudioReset",
+"AudioReset(HANDLE)"
+],
+[
+"AudioSetRepeat",
+"AudioSetRepeat(HANDLE, FLOAT)"
+],
+[
+"AudioGetRepeat",
+"FLOAT AudioGetRepeat(HANDLE)"
+],
+[
+"AudioSetVolume",
+"AudioSetVolume(HANDLE, FLOAT)"
+],
+[
+"AudioGetVolume",
+"FLOAT AudioGetVolume(HANDLE)"
+],
+[
+"AudioSetBalance",
+"AudioSetBalance(HANDLE, FLOAT)"
+],
+[
+"AudioGetBalance",
+"FLOAT AudioGetBalance(HANDLE)"
+],
+[
+"AudioSetTone",
+"AudioSetTone(HANDLE, FLOAT)"
+],
+[
+"AudioGetTone",
+"FLOAT AudioGetTone(HANDLE)"
+],
+[
+"AudioIsSeekable",
+"FLOAT AudioIsSeekable(HANDLE)"
+],
+[
+"AudioSetPosition",
+"AudioSetPosition(HANDLE, FLOAT)"
+],
+[
+"AudioGetPosition",
+"FLOAT AudioGetPosition(HANDLE)"
+],
+[
+"AudioGetLength",
+"FLOAT AudioGetLength(HANDLE)"
+],
+[
+"GetWordInfo",
+"STRING GetWordInfo(STRING)"
+],
+[
+"GetAnswer",
+"STRING GetAnswer(STRING, STRING)"
+],
+[
+"GetSentanceTree",
+"STRING GetSentanceTree(STRING)"
+],
+[
+"GetWordProperty",
+"STRING GetWordProperty(STRING, STRING, STRING)"
+],
+[
+"GetWordPropertyInSent",
+"STRING GetWordPropertyInSent(STRING, STRING, FLOAT, STRING)"
+],
+[
+"GetWordInSentByRole",
+"STRING GetWordInSentByRole(STRING, STRING)"
+],
+[
+"GetWordFormCount",
+"FLOAT GetWordFormCount(STRING)"
+],
+[
+"GetWordForm",
+"STRING GetWordForm(STRING, FLOAT, STRING)"
+],
+[
+"SearchWords",
+"HANDLE SearchWords(STRING)"
+],
+[
+"FindNextWord",
+"STRING FindNextWord(STRING)"
+],
+[
+"FindPrevWord",
+"STRING FindPrevWord(STRING)"
+],
+[
+"AnalyseWord",
+"STRING AnalyseWord(STRING)"
+],
+[
+"InitAnalyzer",
+"FLOAT InitAnalyzer(STRING, STRING, STRING)"
+],
+[
+"MorphDivide",
+"STRING MorphDivide(STRING)"
+],
+[
+"SetMorphDivide",
+"FLOAT SetMorphDivide(STRING, STRING)"
+],
+[
+"WordDivide",
+"STRING WordDivide(STRING, STRING)"
+],
+[
+"AnimationState_GetTimePosition",
+"FLOAT AnimationState_GetTimePosition(HANDLE)"
+],
+[
+"AnimationState_SetTimePosition",
+"AnimationState_SetTimePosition(HANDLE, FLOAT)"
+],
+[
+"AnimationState_GetLength",
+"FLOAT AnimationState_GetLength(HANDLE)"
+],
+[
+"AnimationState_SetLength",
+"AnimationState_SetLength(HANDLE, FLOAT)"
+],
+[
+"AnimationState_GetWeight",
+"FLOAT AnimationState_GetWeight(HANDLE)"
+],
+[
+"AnimationState_SetWeight",
+"AnimationState_SetWeight(HANDLE, FLOAT)"
+],
+[
+"AnimationState_AddTime",
+"AnimationState_AddTime(HANDLE, FLOAT)"
+],
+[
+"AnimationState_GetEnabled",
+"FLOAT AnimationState_GetEnabled(HANDLE)"
+],
+[
+"AnimationState_SetEnabled",
+"AnimationState_SetEnabled(HANDLE, FLOAT)"
+],
+[
+"AnimationState_SetLoop",
+"AnimationState_SetLoop(HANDLE, FLOAT)"
+],
+[
+"AnimationState_GetLoop",
+"FLOAT AnimationState_GetLoop(HANDLE)"
+],
+[
+"Bone_SetManuallyControlled",
+"Bone_SetManuallyControlled(HANDLE, FLOAT)"
+],
+[
+"Bone_GetManuallyControlled",
+"FLOAT Bone_GetManuallyControlled(HANDLE)"
+],
+[
+"Bone_Reset",
+"Bone_Reset(HANDLE)"
+],
+[
+"Camera_Create",
+"HANDLE Camera_Create(HANDLE, STRING)"
+],
+[
+"Camera_Destroy",
+"Camera_Destroy(HANDLE)"
+],
+[
+"Camera_SetFOV",
+"Camera_SetFOV(HANDLE, FLOAT)"
+],
+[
+"Camera_GetFOV",
+"FLOAT Camera_GetFOV(HANDLE)"
+],
+[
+"Camera_SetAspectRatio",
+"Camera_SetAspectRatio(HANDLE, FLOAT)"
+],
+[
+"Camera_GetAspectRatio",
+"FLOAT Camera_GetAspectRatio(HANDLE)"
+],
+[
+"Camera_SetNearClipDistance",
+"Camera_SetNearClipDistance(HANDLE, FLOAT)"
+],
+[
+"Camera_GetNearClipDistance",
+"FLOAT Camera_GetNearClipDistance(HANDLE)"
+],
+[
+"Camera_SetFarClipDistance",
+"Camera_SetFarClipDistance(HANDLE, FLOAT)"
+],
+[
+"Camera_GetFarClipDistance",
+"FLOAT Camera_GetFarClipDistance(HANDLE)"
+],
+[
+"Camera_SetProjectionType",
+"Camera_SetProjectionType(HANDLE, FLOAT)"
+],
+[
+"Camera_GetProjectionType",
+"FLOAT Camera_GetProjectionType(HANDLE)"
+],
+[
+"Camera_SetPolygonMode",
+"Camera_SetPolygonMode(HANDLE, FLOAT)"
+],
+[
+"Camera_GetPolygonMode",
+"FLOAT Camera_GetPolygonMode(HANDLE)"
+],
+[
+"Camera_SetFrustumOffset",
+"Camera_SetFrustumOffset(HANDLE, FLOAT, FLOAT)"
+],
+[
+"Camera_SetFocalLength",
+"Camera_SetFocalLength(HANDLE, FLOAT)"
+],
+[
+"Collision_RayCast",
+"Collision_RayCast(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Collision_Sort",
+"Collision_Sort()"
+],
+[
+"Collision_GetResultCount",
+"FLOAT Collision_GetResultCount()"
+],
+[
+"Collision_GetDistance",
+"FLOAT Collision_GetDistance(FLOAT)"
+],
+[
+"Collision_GetObject",
+"HANDLE Collision_GetObject(FLOAT)"
+],
+[
+"Entity_Create",
+"HANDLE Entity_Create(HANDLE, STRING, STRING)"
+],
+[
+"Entity_Destroy",
+"Entity_Destroy(HANDLE)"
+],
+[
+"Entity_SetMaterial",
+"Entity_SetMaterial(HANDLE, FLOAT, STRING)"
+],
+[
+"Entity_GetAnimationState",
+"HANDLE Entity_GetAnimationState(HANDLE, STRING)"
+],
+[
+"Entity_GetBone",
+"HANDLE Entity_GetBone(HANDLE, STRING)"
+],
+[
+"Light_Create",
+"HANDLE Light_Create(HANDLE, STRING)"
+],
+[
+"Light_Destroy",
+"Light_Destroy(HANDLE)"
+],
+[
+"Light_SetAttenuation",
+"Light_SetAttenuation(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Light_SetSpotlightRange",
+"Light_SetSpotlightRange(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Light_SetDiffuseColour",
+"Light_SetDiffuseColour(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Light_SetSpecularColour",
+"Light_SetSpecularColour(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Light_SetType",
+"Light_SetType(HANDLE, FLOAT)"
+],
+[
+"Light_SetPowerScale",
+"Light_SetPowerScale(HANDLE, FLOAT)"
+],
+[
+"Light_GetPowerScale",
+"FLOAT Light_GetPowerScale(HANDLE)"
+],
+[
+"ManualObject_Create",
+"HANDLE ManualObject_Create(HANDLE, STRING)"
+],
+[
+"ManualObject_Destroy",
+"ManualObject_Destroy(HANDLE)"
+],
+[
+"ManualObject_Clear",
+"ManualObject_Clear(HANDLE)"
+],
+[
+"ManualObject_EstimateVertexCount",
+"ManualObject_EstimateVertexCount(HANDLE, FLOAT)"
+],
+[
+"ManualObject_EstimateIndexCount",
+"ManualObject_EstimateIndexCount(HANDLE, FLOAT)"
+],
+[
+"ManualObject_SetDynamic",
+"ManualObject_SetDynamic(HANDLE, FLOAT)"
+],
+[
+"ManualObject_GetDynamic",
+"FLOAT ManualObject_GetDynamic(HANDLE)"
+],
+[
+"ManualObject_Begin",
+"ManualObject_Begin(HANDLE, STRING, FLOAT)"
+],
+[
+"ManualObject_End",
+"ManualObject_End(HANDLE)"
+],
+[
+"ManualObject_Position",
+"ManualObject_Position(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"ManualObject_Normal",
+"ManualObject_Normal(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"ManualObject_Colour",
+"ManualObject_Colour(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"ManualObject_TextureCoord",
+"ManualObject_TextureCoord(HANDLE, FLOAT, FLOAT)"
+],
+[
+"ManualObject_Index",
+"ManualObject_Index(HANDLE, FLOAT)"
+],
+[
+"ManualObject_ConvertToMesh",
+"ManualObject_ConvertToMesh(HANDLE, STRING)"
+],
+[
+"Material_Create",
+"HANDLE Material_Create(STRING)"
+],
+[
+"Material_Get",
+"HANDLE Material_Get(STRING)"
+],
+[
+"Material_GetBestTechnique",
+"HANDLE Material_GetBestTechnique(HANDLE)"
+],
+[
+"Material_GetTechniqueByName",
+"HANDLE Material_GetTechniqueByName(HANDLE, STRING)"
+],
+[
+"Material_GetTechniqueByIndex",
+"HANDLE Material_GetTechniqueByIndex(HANDLE, FLOAT)"
+],
+[
+"Movable_SetParent",
+"Movable_SetParent(HANDLE, HANDLE)"
+],
+[
+"Movable_GetParent",
+"HANDLE Movable_GetParent(HANDLE)"
+],
+[
+"Movable_SetCastShadows",
+"Movable_SetCastShadows(HANDLE, FLOAT)"
+],
+[
+"Movable_GetCastShadows",
+"FLOAT Movable_GetCastShadows(HANDLE)"
+],
+[
+"Movable_SetVisible",
+"Movable_SetVisible(HANDLE, FLOAT)"
+],
+[
+"Movable_GetVisible",
+"FLOAT Movable_GetVisible(HANDLE)"
+],
+[
+"Node_SetPosition",
+"Node_SetPosition(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Node_SetRotationEulerXYZ",
+"Node_SetRotationEulerXYZ(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Node_SetRotationEulerXZY",
+"Node_SetRotationEulerXZY(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Node_SetRotationEulerYXZ",
+"Node_SetRotationEulerYXZ(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Node_SetRotationEulerYZX",
+"Node_SetRotationEulerYZX(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Node_SetRotationEulerZXY",
+"Node_SetRotationEulerZXY(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Node_SetRotationEulerZYX",
+"Node_SetRotationEulerZYX(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Node_SetRotationAxis",
+"Node_SetRotationAxis(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Node_SetRotationQuaternion",
+"Node_SetRotationQuaternion(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Node_SetScale",
+"Node_SetScale(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Node_SetParent",
+"Node_SetParent(HANDLE, HANDLE)"
+],
+[
+"Node_GetParent",
+"HANDLE Node_GetParent(HANDLE)"
+],
+[
+"Node_AddChild",
+"Node_AddChild(HANDLE, HANDLE)"
+],
+[
+"Node_RemoveChild",
+"Node_RemoveChild(HANDLE, HANDLE)"
+],
+[
+"Overlay_Get",
+"HANDLE Overlay_Get(STRING)"
+],
+[
+"Overlay_SetVisible",
+"Overlay_SetVisible(HANDLE, FLOAT)"
+],
+[
+"Overlay_GetVisible",
+"FLOAT Overlay_GetVisible(HANDLE)"
+],
+[
+"OverlayElement_Get",
+"HANDLE OverlayElement_Get(STRING)"
+],
+[
+"OverlayElement_SetVisible",
+"OverlayElement_SetVisible(HANDLE, FLOAT)"
+],
+[
+"OverlayElement_GetVisible",
+"FLOAT OverlayElement_GetVisible(HANDLE)"
+],
+[
+"OverlayElement_SetPosition",
+"OverlayElement_SetPosition(HANDLE, FLOAT, FLOAT)"
+],
+[
+"OverlayElement_SetSize",
+"OverlayElement_SetSize(HANDLE, FLOAT, FLOAT)"
+],
+[
+"OverlayElement_SetColour",
+"OverlayElement_SetColour(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"OverlayElement_SetCaption",
+"OverlayElement_SetCaption(HANDLE, STRING)"
+],
+[
+"OverlayElement_SetMaterialName",
+"OverlayElement_SetMaterialName(HANDLE, STRING)"
+],
+[
+"ParticleSystem_Create",
+"HANDLE ParticleSystem_Create(HANDLE, STRING, STRING)"
+],
+[
+"ParticleSystem_Destroy",
+"ParticleSystem_Destroy(HANDLE)"
+],
+[
+"Pass_Create",
+"HANDLE Pass_Create(HANDLE, STRING)"
+],
+[
+"Pass_SetAmbient",
+"Pass_SetAmbient(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Pass_SetDiffuse",
+"Pass_SetDiffuse(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Pass_SetSpecular",
+"Pass_SetSpecular(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Pass_SetShininess",
+"Pass_SetShininess(HANDLE, FLOAT)"
+],
+[
+"Pass_SetSelfIllumination",
+"Pass_SetSelfIllumination(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Pass_SetSceneBlending",
+"Pass_SetSceneBlending(HANDLE, FLOAT, FLOAT)"
+],
+[
+"Pass_SetDepthCheckEnabled",
+"Pass_SetDepthCheckEnabled(HANDLE, FLOAT)"
+],
+[
+"Pass_SetDepthWriteEnabled",
+"Pass_SetDepthWriteEnabled(HANDLE, FLOAT)"
+],
+[
+"Pass_SetDepthFunction",
+"Pass_SetDepthFunction(HANDLE, FLOAT)"
+],
+[
+"Pass_SetColourWriteEnabled",
+"Pass_SetColourWriteEnabled(HANDLE, FLOAT)"
+],
+[
+"Pass_SetCullingMode",
+"Pass_SetCullingMode(HANDLE, FLOAT)"
+],
+[
+"Pass_SetLightingEnabled",
+"Pass_SetLightingEnabled(HANDLE, FLOAT)"
+],
+[
+"Pass_SetShadingMode",
+"Pass_SetShadingMode(HANDLE, FLOAT)"
+],
+[
+"Pass_SetPolygonMode",
+"Pass_SetPolygonMode(HANDLE, FLOAT)"
+],
+[
+"Pass_SetAlphaRejectSettings",
+"Pass_SetAlphaRejectSettings(HANDLE, FLOAT, FLOAT)"
+],
+[
+"Pass_GetTextureUnitStateByName",
+"HANDLE Pass_GetTextureUnitStateByName(HANDLE, STRING)"
+],
+[
+"Pass_GetTextureUnitStateByIndex",
+"HANDLE Pass_GetTextureUnitStateByIndex(HANDLE, FLOAT)"
+],
+[
+"RenderTexture_Create",
+"HANDLE RenderTexture_Create(STRING, FLOAT, FLOAT)"
+],
+[
+"RenderTexture_Destroy",
+"RenderTexture_Destroy(HANDLE)"
+],
+[
+"RenderWindow_Create",
+"HANDLE RenderWindow_Create(HANDLE, FLOAT, FLOAT)"
+],
+[
+"RenderWindow_GetPrimary",
+"HANDLE RenderWindow_GetPrimary()"
+],
+[
+"RenderWindow_Destroy",
+"RenderWindow_Destroy(HANDLE)"
+],
+[
+"RenderWindow_SetPosition",
+"RenderWindow_SetPosition(HANDLE, FLOAT, FLOAT)"
+],
+[
+"RenderWindow_SetSize",
+"RenderWindow_SetSize(HANDLE, FLOAT, FLOAT)"
+],
+[
+"Root_Create",
+"Root_Create(STRING, STRING, STRING)"
+],
+[
+"Root_Destroy",
+"Root_Destroy()"
+],
+[
+"Root_Initialise",
+"Root_Initialise()"
+],
+[
+"Root_IsInitialised",
+"FLOAT Root_IsInitialised()"
+],
+[
+"Root_RestoreConfig",
+"FLOAT Root_RestoreConfig()"
+],
+[
+"Root_SaveConfig",
+"Root_SaveConfig()"
+],
+[
+"Root_ShowConfigDialog",
+"FLOAT Root_ShowConfigDialog()"
+],
+[
+"Root_RenderOneFrame",
+"FLOAT Root_RenderOneFrame()"
+],
+[
+"Root_AddResourceLocationFromConfigFile",
+"Root_AddResourceLocationFromConfigFile(STRING)"
+],
+[
+"Root_AddResourceLocation",
+"Root_AddResourceLocation(STRING, STRING, STRING, FLOAT)"
+],
+[
+"Root_InitialiseAllResourceGroups",
+"Root_InitialiseAllResourceGroups()"
+],
+[
+"Root_GetTime",
+"FLOAT Root_GetTime()"
+],
+[
+"Scene_Create",
+"HANDLE Scene_Create(STRING)"
+],
+[
+"Scene_Destroy",
+"Scene_Destroy(HANDLE)"
+],
+[
+"Scene_SetWorldGeometry",
+"Scene_SetWorldGeometry(HANDLE, STRING)"
+],
+[
+"Scene_GetRootSceneNode",
+"HANDLE Scene_GetRootSceneNode(HANDLE)"
+],
+[
+"Scene_SetShadowTechnique",
+"Scene_SetShadowTechnique(HANDLE, FLOAT)"
+],
+[
+"Scene_GetShadowTechnique",
+"FLOAT Scene_GetShadowTechnique(HANDLE)"
+],
+[
+"Scene_SetFog",
+"Scene_SetFog(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Scene_SetAmbientLight",
+"Scene_SetAmbientLight(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Scene_SetSkyBox",
+"Scene_SetSkyBox(HANDLE, FLOAT, STRING, FLOAT)"
+],
+[
+"Scene_GetCamera",
+"HANDLE Scene_GetCamera(HANDLE, STRING)"
+],
+[
+"Scene_GetEntity",
+"HANDLE Scene_GetEntity(HANDLE, STRING)"
+],
+[
+"Scene_GetLight",
+"HANDLE Scene_GetLight(HANDLE, STRING)"
+],
+[
+"Scene_GetParticleSystem",
+"HANDLE Scene_GetParticleSystem(HANDLE, STRING)"
+],
+[
+"Scene_GetSceneNode",
+"HANDLE Scene_GetSceneNode(HANDLE, STRING)"
+],
+[
+"Scene_Clear",
+"Scene_Clear(HANDLE)"
+],
+[
+"Scene_Load",
+"Scene_Load(HANDLE, STRING)"
+],
+[
+"SceneNode_Create",
+"HANDLE SceneNode_Create(HANDLE, STRING)"
+],
+[
+"SceneNode_Destroy",
+"SceneNode_Destroy(HANDLE)"
+],
+[
+"SceneNode_SetAutoTracking",
+"SceneNode_SetAutoTracking(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"SceneNode_AttachObject",
+"SceneNode_AttachObject(HANDLE, HANDLE)"
+],
+[
+"SceneNode_DetachObject",
+"SceneNode_DetachObject(HANDLE, HANDLE)"
+],
+[
+"Technique_Create",
+"HANDLE Technique_Create(HANDLE, STRING)"
+],
+[
+"Technique_GetPassByName",
+"HANDLE Technique_GetPassByName(HANDLE, STRING)"
+],
+[
+"Technique_GetPassByIndex",
+"HANDLE Technique_GetPassByIndex(HANDLE, FLOAT)"
+],
+[
+"TextureUnitState_Create",
+"HANDLE TextureUnitState_Create(HANDLE, STRING)"
+],
+[
+"TextureUnitState_SetTexture",
+"TextureUnitState_SetTexture(HANDLE, STRING, FLOAT)"
+],
+[
+"TextureUnitState_GetTexture",
+"TextureUnitState_GetTexture(HANDLE, STRING, HANDLE)"
+],
+[
+"Viewport_Create",
+"HANDLE Viewport_Create(HANDLE, HANDLE, FLOAT)"
+],
+[
+"Viewport_Destroy",
+"Viewport_Destroy(HANDLE)"
+],
+[
+"Viewport_SetCamera",
+"Viewport_SetCamera(HANDLE, HANDLE)"
+],
+[
+"Viewport_GetCamera",
+"HANDLE Viewport_GetCamera(HANDLE)"
+],
+[
+"Viewport_SetBackgroundColour",
+"Viewport_SetBackgroundColour(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Viewport_SetDimensions",
+"Viewport_SetDimensions(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Viewport_SetOverlaysEnabled",
+"Viewport_SetOverlaysEnabled(HANDLE, FLOAT)"
+],
+[
+"Viewport_GetOverlaysEnabled",
+"FLOAT Viewport_GetOverlaysEnabled(HANDLE)"
+],
+[
+"Viewport_GetRay",
+"Viewport_GetRay(HANDLE, FLOAT, FLOAT, &FLOAT, &FLOAT, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"RenderWindow_CreateEx",
+"HANDLE RenderWindow_CreateEx(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"RenderWindow_ToggleFullscreen",
+"FLOAT RenderWindow_ToggleFullscreen(HANDLE)"
+],
+[
+"BillboardSet_Create",
+"HANDLE BillboardSet_Create(HANDLE, STRING, FLOAT)"
+],
+[
+"BillboardSet_Destroy",
+"BillboardSet_Destroy(HANDLE)"
+],
+[
+"BillboardSet_CreateBillboard",
+"HANDLE BillboardSet_CreateBillboard(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"BillboardSet_GetNumBillboards",
+"FLOAT BillboardSet_GetNumBillboards(HANDLE)"
+],
+[
+"BillboardSet_GetBillboard",
+"HANDLE BillboardSet_GetBillboard(HANDLE, FLOAT)"
+],
+[
+"BillboardSet_RemoveBillboard",
+"BillboardSet_RemoveBillboard(HANDLE, HANDLE)"
+],
+[
+"BillboardSet_SetBillboardType",
+"BillboardSet_SetBillboardType(HANDLE, FLOAT)"
+],
+[
+"BillboardSet_GetBillboardType",
+"FLOAT BillboardSet_GetBillboardType(HANDLE)"
+],
+[
+"BillboardSet_SetCommonDirection",
+"BillboardSet_SetCommonDirection(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"BillboardSet_GetCommonDirection",
+"BillboardSet_GetCommonDirection(HANDLE, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"BillboardSet_SetCommonUpVector",
+"BillboardSet_SetCommonUpVector(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"BillboardSet_GetCommonUpVector",
+"BillboardSet_GetCommonUpVector(HANDLE, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"BillboardSet_SetDefaultDimensions",
+"BillboardSet_SetDefaultDimensions(HANDLE, FLOAT, FLOAT)"
+],
+[
+"BillboardSet_GetDefaultDimensions",
+"BillboardSet_GetDefaultDimensions(HANDLE, &FLOAT, &FLOAT)"
+],
+[
+"BillboardSet_SetMaterialName",
+"BillboardSet_SetMaterialName(HANDLE, STRING)"
+],
+[
+"BillboardSet_GetMaterialName",
+"BillboardSet_GetMaterialName(HANDLE, &STRING)"
+],
+[
+"Billboard_SetRotation",
+"Billboard_SetRotation(HANDLE, FLOAT)"
+],
+[
+"Billboard_GetRotation",
+"FLOAT Billboard_GetRotation(HANDLE)"
+],
+[
+"Billboard_SetPosition",
+"Billboard_SetPosition(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Billboard_GetPosition",
+"Billboard_GetPosition(HANDLE, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"Billboard_SetColour",
+"Billboard_SetColour(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"Billboard_GetColour",
+"Billboard_GetColour(HANDLE, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"Viewport_AddCompositor",
+"HANDLE Viewport_AddCompositor(HANDLE, STRING, FLOAT)"
+],
+[
+"Viewport_RemoveCompositor",
+"Viewport_RemoveCompositor(HANDLE, HANDLE)"
+],
+[
+"Viewport_GetNumCompositors",
+"FLOAT Viewport_GetNumCompositors(HANDLE)"
+],
+[
+"Viewport_GetCompositor",
+"HANDLE Viewport_GetCompositor(HANDLE, FLOAT)"
+],
+[
+"Compositor_SetEnabled",
+"Compositor_SetEnabled(HANDLE, FLOAT)"
+],
+[
+"Compositor_GetEnabled",
+"FLOAT Compositor_GetEnabled(HANDLE)"
+],
+[
+"Node_GetName",
+"Node_GetName(HANDLE, &STRING)"
+],
+[
+"Node_GetPosition",
+"Node_GetPosition(HANDLE, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"Node_GetScale",
+"Node_GetScale(HANDLE, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"Node_GetRotationQuaternion",
+"Node_GetRotationQuaternion(HANDLE, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"Node_GetNumChildren",
+"FLOAT Node_GetNumChildren(HANDLE)"
+],
+[
+"Node_GetChild",
+"HANDLE Node_GetChild(HANDLE, FLOAT)"
+],
+[
+"Movable_GetName",
+"Movable_GetName(HANDLE, &STRING)"
+],
+[
+"Movable_GetBoundingBox",
+"Movable_GetBoundingBox(HANDLE, &FLOAT, &FLOAT, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"SceneNode_GetNumObjects",
+"FLOAT SceneNode_GetNumObjects(HANDLE)"
+],
+[
+"SceneNode_GetObject",
+"HANDLE SceneNode_GetObject(HANDLE, FLOAT)"
+],
+[
+"SceneNode_SetVisible",
+"SceneNode_SetVisible(HANDLE, FLOAT, FLOAT)"
+],
+[
+"SceneNode_GetScene",
+"HANDLE SceneNode_GetScene(HANDLE)"
+],
+[
+"ParticleSystem_CreateEx",
+"HANDLE ParticleSystem_CreateEx(HANDLE, STRING, STRING)"
+],
+[
+"Material_GetName",
+"Material_GetName(HANDLE, &STRING)"
+],
+[
+"MovableText_Create",
+"HANDLE MovableText_Create(STRING, STRING, STRING)"
+],
+[
+"MovableText_Destroy",
+"MovableText_Destroy(HANDLE)"
+],
+[
+"MovableText_SetFontName",
+"MovableText_SetFontName(HANDLE, STRING)"
+],
+[
+"MovableText_GetFontName",
+"MovableText_GetFontName(HANDLE, &STRING)"
+],
+[
+"MovableText_SetCaption",
+"MovableText_SetCaption(HANDLE, STRING)"
+],
+[
+"MovableText_GetCaption",
+"MovableText_GetCaption(HANDLE, &STRING)"
+],
+[
+"MovableText_SetColor",
+"MovableText_SetColor(HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MovableText_GetColor",
+"MovableText_GetColor(HANDLE, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"MovableText_SetCharacterHeight",
+"MovableText_SetCharacterHeight(HANDLE, FLOAT)"
+],
+[
+"MovableText_GetCharacterHeight",
+"FLOAT MovableText_GetCharacterHeight(HANDLE)"
+],
+[
+"MovableText_SetSpaceWidth",
+"MovableText_SetSpaceWidth(HANDLE, FLOAT)"
+],
+[
+"MovableText_GetSpaceWidth",
+"FLOAT MovableText_GetSpaceWidth(HANDLE)"
+],
+[
+"MovableText_SetTextAlignment",
+"MovableText_SetTextAlignment(HANDLE, FLOAT, FLOAT)"
+],
+[
+"MovableText_GetTextAlignment",
+"MovableText_GetTextAlignment(HANDLE, &FLOAT, &FLOAT)"
+],
+[
+"MovableText_SetGlobalTranslation",
+"MovableText_SetGlobalTranslation(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MovableText_GetGlobalTranslation",
+"MovableText_GetGlobalTranslation(HANDLE, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"MovableText_SetLocalTranslation",
+"MovableText_SetLocalTranslation(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"MovableText_GetLocalTranslation",
+"MovableText_GetLocalTranslation(HANDLE, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"Overlay_Create",
+"HANDLE Overlay_Create(STRING)"
+],
+[
+"Overlay_GetName",
+"Overlay_GetName(HANDLE, &STRING)"
+],
+[
+"Overlay_FindElementAt",
+"HANDLE Overlay_FindElementAt(HANDLE, FLOAT, FLOAT)"
+],
+[
+"Overlay_SetZOrder",
+"Overlay_SetZOrder(HANDLE, FLOAT)"
+],
+[
+"Overlay_GetZOrder",
+"FLOAT Overlay_GetZOrder(HANDLE)"
+],
+[
+"Overlay_SetScale",
+"Overlay_SetScale(HANDLE, FLOAT, FLOAT)"
+],
+[
+"Overlay_GetScale",
+"Overlay_GetScale(HANDLE, &FLOAT, &FLOAT)"
+],
+[
+"Overlay_SetScroll",
+"Overlay_SetScroll(HANDLE, FLOAT, FLOAT)"
+],
+[
+"Overlay_GetScroll",
+"Overlay_GetScroll(HANDLE, &FLOAT, &FLOAT)"
+],
+[
+"Overlay_SetRotate",
+"Overlay_SetRotate(HANDLE, FLOAT)"
+],
+[
+"Overlay_GetRotate",
+"FLOAT Overlay_GetRotate(HANDLE)"
+],
+[
+"Overlay_AddChild",
+"Overlay_AddChild(HANDLE, HANDLE)"
+],
+[
+"Overlay_RemoveChild",
+"Overlay_RemoveChild(HANDLE, HANDLE)"
+],
+[
+"OverlayContainer_AddChild",
+"OverlayContainer_AddChild(HANDLE, HANDLE)"
+],
+[
+"OverlayContainer_RemoveChild",
+"OverlayContainer_RemoveChild(HANDLE, HANDLE)"
+],
+[
+"OverlayContainer_GetChild",
+"HANDLE OverlayContainer_GetChild(HANDLE, FLOAT)"
+],
+[
+"OverlayContainer_GetChildCount",
+"FLOAT OverlayContainer_GetChildCount(HANDLE)"
+],
+[
+"OverlayElement_Create",
+"HANDLE OverlayElement_Create(STRING, STRING)"
+],
+[
+"OverlayElement_GetPosition",
+"OverlayElement_GetPosition(HANDLE, &FLOAT, &FLOAT)"
+],
+[
+"OverlayElement_GetSize",
+"OverlayElement_GetSize(HANDLE, &FLOAT, &FLOAT)"
+],
+[
+"OverlayElement_GetColour",
+"OverlayElement_GetColour(HANDLE, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"OverlayElement_GetCaption",
+"OverlayElement_GetCaption(HANDLE, &STRING)"
+],
+[
+"OverlayElement_GetMaterialName",
+"OverlayElement_GetMaterialName(HANDLE, &STRING)"
+],
+[
+"OverlayElement_SetMetricsMode",
+"OverlayElement_SetMetricsMode(HANDLE, FLOAT)"
+],
+[
+"OverlayElement_GetMetricsMode",
+"FLOAT OverlayElement_GetMetricsMode(HANDLE)"
+],
+[
+"OverlayElement_SetAlignment",
+"OverlayElement_SetAlignment(HANDLE, FLOAT, FLOAT)"
+],
+[
+"OverlayElement_GetAlignment",
+"OverlayElement_GetAlignment(HANDLE, &FLOAT, &FLOAT)"
+],
+[
+"OverlayElement_IsContainer",
+"FLOAT OverlayElement_IsContainer(HANDLE)"
+],
+[
+"OverlayElement_GetParent",
+"HANDLE OverlayElement_GetParent(HANDLE)"
+],
+[
+"Entity_GetMaterial",
+"Entity_GetMaterial(HANDLE, FLOAT, &STRING)"
+],
+[
+"Entity_GetSubEntityCount",
+"FLOAT Entity_GetSubEntityCount(HANDLE)"
+],
+[
+"Pass_GetAmbient",
+"Pass_GetAmbient(HANDLE, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"Pass_GetDiffuse",
+"Pass_GetDiffuse(HANDLE, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"Pass_GetSpecular",
+"Pass_GetSpecular(HANDLE, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"Pass_GetShininess",
+"FLOAT Pass_GetShininess(HANDLE)"
+],
+[
+"Pass_GetSelfIllumination",
+"Pass_GetSelfIllumination(HANDLE, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"Pass_GetSceneBlending",
+"Pass_GetSceneBlending(HANDLE, &FLOAT, &FLOAT)"
+],
+[
+"Pass_GetDepthCheckEnabled",
+"FLOAT Pass_GetDepthCheckEnabled(HANDLE)"
+],
+[
+"Pass_GetDepthWriteEnabled",
+"FLOAT Pass_GetDepthWriteEnabled(HANDLE)"
+],
+[
+"Pass_GetDepthFunction",
+"FLOAT Pass_GetDepthFunction(HANDLE)"
+],
+[
+"Pass_GetColourWriteEnabled",
+"FLOAT Pass_GetColourWriteEnabled(HANDLE)"
+],
+[
+"Pass_GetCullingMode",
+"FLOAT Pass_GetCullingMode(HANDLE)"
+],
+[
+"Pass_GetLightingEnabled",
+"FLOAT Pass_GetLightingEnabled(HANDLE)"
+],
+[
+"Pass_GetShadingMode",
+"FLOAT Pass_GetShadingMode(HANDLE)"
+],
+[
+"Pass_GetPolygonMode",
+"FLOAT Pass_GetPolygonMode(HANDLE)"
+],
+[
+"Pass_GetAlphaRejectSettings",
+"Pass_GetAlphaRejectSettings(HANDLE, &FLOAT, &FLOAT)"
+],
+[
+"Node_GetDerivedPosition",
+"Node_GetDerivedPosition(HANDLE, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"Node_GetDerivedScale",
+"Node_GetDerivedScale(HANDLE, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"Node_GetDerivedRotationQuaternion",
+"Node_GetDerivedRotationQuaternion(HANDLE, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"StringInterface_SetParameter",
+"StringInterface_SetParameter(HANDLE, STRING, STRING)"
+],
+[
+"StringInterface_GetParameter",
+"StringInterface_GetParameter(HANDLE, STRING, STRING)"
+],
+[
+"StringInterface_GetParameterCount",
+"FLOAT StringInterface_GetParameterCount(HANDLE)"
+],
+[
+"StringInterface_GetParameterType",
+"FLOAT StringInterface_GetParameterType(HANDLE, FLOAT)"
+],
+[
+"StringInterface_GetParameterName",
+"StringInterface_GetParameterName(HANDLE, FLOAT, STRING)"
+],
+[
+"StringInterface_GetParameterDescription",
+"StringInterface_GetParameterDescription(HANDLE, FLOAT, STRING)"
+],
+[
+"Entity_GetVertexCount",
+"FLOAT Entity_GetVertexCount(HANDLE, FLOAT)"
+],
+[
+"Entity_GetIndexCount",
+"FLOAT Entity_GetIndexCount(HANDLE, FLOAT)"
+],
+[
+"RenderWindow_GetCursorPosition",
+"RenderWindow_GetCursorPosition(HANDLE, &FLOAT, &FLOAT)"
+],
+[
+"RenderWindow_GetCursorHovered",
+"FLOAT RenderWindow_GetCursorHovered(HANDLE)"
+],
+[
+"RenderWindow_GetMouseButtonPressed",
+"FLOAT RenderWindow_GetMouseButtonPressed(HANDLE, FLOAT)"
+],
+[
+"RenderWindow_GetKeyboardButtonPressed",
+"FLOAT RenderWindow_GetKeyboardButtonPressed(HANDLE, FLOAT)"
+],
+[
+"RenderWindow_GetViewportCount",
+"FLOAT RenderWindow_GetViewportCount(HANDLE)"
+],
+[
+"RenderWindow_GetViewport",
+"HANDLE RenderWindow_GetViewport(HANDLE, FLOAT)"
+],
+[
+"RenderWindow_GetCount",
+"FLOAT RenderWindow_GetCount()"
+],
+[
+"RenderWindow_Get",
+"HANDLE RenderWindow_Get(FLOAT)"
+],
+[
+"RenderWindow_GetWheelPosition",
+"FLOAT RenderWindow_GetWheelPosition(HANDLE)"
+],
+[
+"RenderWindow_Create2",
+"HANDLE RenderWindow_Create2(HANDLE, STRING, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"ParticleSystem_SetVisible",
+"ParticleSystem_SetVisible(HANDLE, FLOAT)"
+],
+[
+"ParticleSystem_GetVisible",
+"FLOAT ParticleSystem_GetVisible(HANDLE)"
+],
+[
+"ParticleSystem_SetParent",
+"ParticleSystem_SetParent(HANDLE, HANDLE)"
+],
+[
+"ParticleSystem_GetParent",
+"HANDLE ParticleSystem_GetParent(HANDLE)"
+],
+[
+"ParticleSystem_GetName",
+"ParticleSystem_GetName(HANDLE, STRING)"
+],
+[
+"Viewport_GetBackgroundColour",
+"Viewport_GetBackgroundColour(HANDLE, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"Viewport_GetDimensions",
+"Viewport_GetDimensions(HANDLE, &FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"RenderWindow_GetPosition",
+"RenderWindow_GetPosition(HANDLE, &FLOAT, &FLOAT)"
+],
+[
+"RenderWindow_GetSize",
+"RenderWindow_GetSize(HANDLE, &FLOAT, &FLOAT)"
+],
+[
+"NUI_Init",
+"NUI_Init()"
+],
+[
+"NUI_GetDeviceCount",
+"FLOAT NUI_GetDeviceCount()"
+],
+[
+"NUI_CreateInstance",
+"HANDLE NUI_CreateInstance(FLOAT)"
+],
+[
+"NUI_DestroyInstance",
+"NUI_DestroyInstance(HANDLE)"
+],
+[
+"NUI_GetDeviceName",
+"STRING NUI_GetDeviceName(HANDLE)"
+],
+[
+"NUI_InitInstance",
+"FLOAT NUI_InitInstance(HANDLE, FLOAT, FLOAT, FLOAT)"
+],
+[
+"NUI_GetSkeletonPositions",
+"FLOAT NUI_GetSkeletonPositions(HANDLE, HANDLE, FLOAT)"
+],
+[
+"jmp",
+"jmp()"
+],
+[
+"jnz",
+"jnz(FLOAT)"
+],
+[
+"jz",
+"jz(FLOAT)"
+],
+[
+"push",
+"FLOAT push()"
+],
+[
+"push_new",
+"FLOAT push_new()"
+],
+[
+"push_cst",
+"FLOAT push_cst()"
+],
+[
+"NotBin",
+"FLOAT NotBin(FLOAT)"
+],
+[
+"Xor",
+"FLOAT Xor(FLOAT, FLOAT)"
+],
+[
+"XorBin",
+"FLOAT XorBin(FLOAT, FLOAT)"
+],
+[
+"integer",
+"INTEGER integer(FLOAT)"
+],
+[
+"HANDLE",
+"HANDLE HANDLE(FLOAT)"
+],
+[
+"RGB",
+"COLORREF RGB(FLOAT, FLOAT, FLOAT)"
+],
+[
+"RGBEx",
+"COLORREF RGBEx(FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"RGBf",
+"COLORREF RGBf(FLOAT)"
+],
+[
+"VFunction",
+"VFunction()"
+],
+[
+"DLLFunction",
+"DLLFunction()"
+],
+[
+"GetElement",
+"FLOAT GetElement(FLOAT, [FLOAT])"
+],
+[
+"SetElement",
+"FLOAT SetElement(FLOAT, [FLOAT])"
+],
+[
+"diff0",
+"diff0(&FLOAT, &FLOAT, &FLOAT, FLOAT)"
+],
+[
+"diff1",
+"FLOAT diff1(FLOAT, FLOAT, FLOAT)"
+],
+[
+"diff2",
+"FLOAT diff2(FLOAT, FLOAT, &FLOAT, &FLOAT, &FLOAT, &FLOAT, FLOAT)"
+],
+[
+"equation",
+"equation(FLOAT)"
+],
+[
+"dequation",
+"dequation(FLOAT)"
+],
+[
+"SetStringBufferMode",
+"SetStringBufferMode(FLOAT)"
+],
+[
+"gettickcount",
+"FLOAT gettickcount()"
+],
+[
+"Stop",
+"Stop(FLOAT)"
+],
+[
+"Quit",
+"Quit(FLOAT)"
+],
+[
+"LogMessage",
+"LogMessage(STRING)"
+],
+[
+"CloseAll",
+"CloseAll()"
+],
+[
+"SetStatusText",
+"SetStatusText(FLOAT, STRING)"
+],
+[
+"WinExecute",
+"FLOAT WinExecute(STRING, FLOAT)"
+],
+[
+"Shell",
+"FLOAT Shell(STRING, STRING, STRING, FLOAT)"
+],
+[
+"ShellWait",
+"FLOAT ShellWait(STRING, STRING, STRING, FLOAT)"
+],
+[
+"SendSMS",
+"SendSMS(STRING, STRING)"
+],
+[
+"SendMail",
+"SendMail(STRING)"
+],
+[
+"system",
+"FLOAT system(FLOAT, [FLOAT])"
+],
+[
+"systemstr",
+"STRING systemstr(FLOAT)"
+],
+[
+"SendMessage",
+"SendMessage(STRING, STRING, [STRING, STRING])"
+],
+[
+"Exit",
+"Exit()"
+],
+[
+"GetROMDriveNames",
+"STRING GetROMDriveNames()"
+],
+[
+"EncryptStream",
+"FLOAT EncryptStream(HANDLE, HANDLE)"
+],
+[
+"DecryptStream",
+"FLOAT DecryptStream(HANDLE, HANDLE)"
+],
+[
+"SendData",
+"FLOAT SendData(STRING, FLOAT)"
+],
+[
+"GetUserKeyValue",
+"STRING GetUserKeyValue(STRING)"
+],
+[
+"GetUserKeyFullValue",
+"STRING GetUserKeyFullValue(STRING)"
+],
+[
+"SendUserResult",
+"FLOAT SendUserResult(HANDLE)"
+],
+[
+"CopyUserResult",
+"FLOAT CopyUserResult()"
+],
+[
+"UserKeyIsAutorized",
+"FLOAT UserKeyIsAutorized()"
+],
+[
+"ReadUserKey",
+"HANDLE ReadUserKey(STRING)"
+],
+[
+"ReadProjectKey",
+"FLOAT ReadProjectKey(HANDLE, STRING)"
+],
+[
+"GetClassDirectory",
+"STRING GetClassDirectory(STRING)"
+],
+[
+"GetProjectDirectory",
+"STRING GetProjectDirectory()"
+],
+[
+"GetWindowsDirectory",
+"STRING GetWindowsDirectory()"
+],
+[
+"GetSystemDirectory",
+"STRING GetSystemDirectory()"
+],
+[
+"GetPathFromFile",
+"STRING GetPathFromFile(STRING)"
+],
+[
+"AddSlash",
+"STRING AddSlash(STRING)"
+],
+[
+"GetStratumDirectory",
+"STRING GetStratumDirectory()"
+],
+[
+"GetTempDirectory",
+"STRING GetTempDirectory()"
+],
+[
+"MCISENDSTRINGstr",
+"STRING MCISENDSTRINGstr(STRING)"
+],
+[
+"MCISENDSTRING",
+"FLOAT MCISENDSTRING(STRING)"
+],
+[
+"MCISENDSTRINGEX",
+"STRING MCISENDSTRINGEX(STRING, FLOAT)"
+],
+[
+"GETLASTMCIERROR",
+"FLOAT GETLASTMCIERROR()"
+],
+[
+"GETMCIERRORSTR",
+"STRING GETMCIERRORSTR(FLOAT)"
+],
+[
+"SndPlaySound",
+"FLOAT SndPlaySound(STRING, FLOAT)"
+],
+[
+"GetAsyncKeyState",
+"FLOAT GetAsyncKeyState(FLOAT)"
+],
+[
+"joygetx",
+"FLOAT joygetx(FLOAT)"
+],
+[
+"joygety",
+"FLOAT joygety(FLOAT)"
+],
+[
+"joygetz",
+"FLOAT joygetz(FLOAT)"
+],
+[
+"joygetbuttons",
+"FLOAT joygetbuttons(FLOAT)"
+],
+[
+"CreateObject",
+"HANDLE CreateObject(STRING, STRING, STRING, FLOAT, FLOAT)"
+],
+[
+"GetUniqueClassName",
+"STRING GetUniqueClassName(STRING)"
+],
+[
+"DeleteObject",
+"FLOAT DeleteObject(STRING, HANDLE, FLOAT)"
+],
+[
+"CreateClass",
+"FLOAT CreateClass(STRING, STRING, FLOAT)"
+],
+[
+"DeleteClass",
+"DeleteClass(STRING)"
+],
+[
+"OpenClassScheme",
+"HANDLE OpenClassScheme(STRING, FLOAT)"
+],
+[
+"CloseClassScheme",
+"FLOAT CloseClassScheme(STRING)"
+],
+[
+"CreateLink",
+"HANDLE CreateLink(STRING, HANDLE, HANDLE)"
+],
+[
+"SetLinkVars",
+"FLOAT SetLinkVars(STRING, HANDLE, STRING)"
+],
+[
+"RemoveLink",
+"FLOAT RemoveLink(STRING, HANDLE)"
+],
+[
+"GetLink",
+"HANDLE GetLink(STRING, HANDLE, HANDLE)"
+],
+[
+"GetObjectCount",
+"FLOAT GetObjectCount(STRING)"
+],
+[
+"GetHObjectByNum",
+"HANDLE GetHObjectByNum(STRING, FLOAT)"
+],
+[
+"GetObjectClass",
+"STRING GetObjectClass(STRING, HANDLE)"
+],
+[
+"SetObjectName",
+"FLOAT SetObjectName(STRING, HANDLE, STRING)"
+],
+[
+"GethObjectByName",
+"HANDLE GethObjectByName(STRING)"
+],
+[
+"GethObject",
+"HANDLE GethObject()"
+],
+[
+"GetNameByHandle",
+"STRING GetNameByHandle(STRING, HANDLE)"
+],
+[
+"SetModelText",
+"FLOAT SetModelText(STRING, HANDLE)"
+],
+[
+"GetModelText",
+"FLOAT GetModelText(STRING, HANDLE)"
+],
+[
+"SetVarsToDefault",
+"FLOAT SetVarsToDefault(STRING)"
+],
+[
+"LoadObjectState",
+"FLOAT LoadObjectState(STRING, STRING)"
+],
+[
+"SaveObjectState",
+"FLOAT SaveObjectState(STRING, STRING)"
+],
+[
+"GetClassName",
+"STRING GetClassName(STRING)"
+],
+[
+"GetCalcOrder",
+"FLOAT GetCalcOrder(STRING, HANDLE)"
+],
+[
+"SetCalcOrder",
+"FLOAT SetCalcOrder(STRING, HANDLE, FLOAT)"
+],
+[
+"GetVarCount",
+"FLOAT GetVarCount(STRING)"
+],
+[
+"GetVarInfo",
+"FLOAT GetVarInfo(STRING, FLOAT, &STRING, &STRING, &STRING, &STRING)"
+],
+[
+"GetProjectClasses",
+"HANDLE GetProjectClasses(FLOAT)"
+],
+[
+"GetClassFile",
+"STRING GetClassFile(STRING)"
+],
+[
+"LoadProject",
+"FLOAT LoadProject(STRING)"
+],
+[
+"UnloadProject",
+"FLOAT UnloadProject(STRING)"
+],
+[
+"SetActiveProject",
+"FLOAT SetActiveProject(STRING)"
+],
+[
+"IsProjectExist",
+"FLOAT IsProjectExist(STRING)"
+],
+[
+"SetProjectProp",
+"FLOAT SetProjectProp(STRING, STRING, FLOAT)"
+],
+[
+"GetProjectProp",
+"FLOAT GetProjectProp(STRING, STRING)"
+],
+[
+"GetVarF",
+"FLOAT GetVarF(STRING, STRING)"
+],
+[
+"GetVarS",
+"STRING GetVarS(STRING, STRING)"
+],
+[
+"GetVarH",
+"HANDLE GetVarH(STRING, STRING)"
+],
+[
+"GetVarC",
+"COLORREF GetVarC(STRING, STRING)"
+],
+[
+"SetVar",
+"SetVar(STRING, STRING, FLOAT)"
+],
+[
+"GetTime",
+"GetTime(&FLOAT, &FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"GetDate",
+"GetDate(&FLOAT, &FLOAT, &FLOAT)"
+],
+[
+"CheckDlgButton2d",
+"FLOAT CheckDlgButton2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"EnableControl2d",
+"FLOAT EnableControl2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetControlFocus2d",
+"SetControlFocus2d(HANDLE, HANDLE)"
+],
+[
+"GetControlStyle2d",
+"FLOAT GetControlStyle2d(HANDLE, HANDLE)"
+],
+[
+"GetLastMCIEerror",
+"FLOAT GetLastMCIEerror()"
+],
+[
+"GetTextBkColor",
+"COLORREF GetTextBkColor(HANDLE, HANDLE)"
+],
+[
+"GetTextFgColor",
+"COLORREF GetTextFgColor(HANDLE, HANDLE)"
+],
+[
+"IsDlgButtonChecked2d",
+"FLOAT IsDlgButtonChecked2d(HANDLE, HANDLE)"
+],
+[
+"LBAddString",
+"FLOAT LBAddString(HANDLE, HANDLE, STRING)"
+],
+[
+"LBClearList",
+"FLOAT LBClearList(HANDLE, HANDLE)"
+],
+[
+"LBDeleteString",
+"FLOAT LBDeleteString(HANDLE, HANDLE, FLOAT)"
+],
+[
+"LBFindString",
+"FLOAT LBFindString(HANDLE, HANDLE, STRING, FLOAT)"
+],
+[
+"LBFindStringExact",
+"FLOAT LBFindStringExact(HANDLE, HANDLE, STRING, FLOAT)"
+],
+[
+"LBGetCaretIndex",
+"FLOAT LBGetCaretIndex(HANDLE, HANDLE)"
+],
+[
+"LBGetString",
+"STRING LBGetString(HANDLE, HANDLE, FLOAT)"
+],
+[
+"LBSetCaretIndex",
+"FLOAT LBSetCaretIndex(HANDLE, HANDLE, FLOAT)"
+],
+[
+"LBSetSelIndex",
+"FLOAT LBSetSelIndex(HANDLE, HANDLE, FLOAT)"
+],
+[
+"RegisterNetObject",
+"FLOAT RegisterNetObject(STRING)"
+],
+[
+"RemoveTexture",
+"FLOAT RemoveTexture(HANDLE, HANDLE)"
+],
+[
+"SetCameraPoint3d",
+"FLOAT SetCameraPoint3d(HANDLE, HANDLE, FLOAT, FLOAT, FLOAT, FLOAT)"
+],
+[
+"SetControlStyle2d",
+"FLOAT SetControlStyle2d(HANDLE, HANDLE, FLOAT)"
+],
+[
+"SetControlFont2d",
+"FLOAT SetControlFont2d(HANDLE, HANDLE, HANDLE)"
+],
+[
+"SetHyperJump",
+"FLOAT SetHyperJump(HANDLE, HANDLE, FLOAT [, STRING, STRING, STRING, STRING])"
+],
+[
+"Light_GetType",
+"FLOAT Light_GetType(FLOAT)"
+],
+[
+"RenderTexture_CreateEx",
+"HANDLE RenderTexture_CreateEx(HANDLE, FLOAT, FLOAT, FLOAT)"
+]
+]

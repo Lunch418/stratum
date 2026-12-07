@@ -70,7 +70,7 @@
 - main.tsx, App.tsx - вход и корневой макет | store.ts - состояние (useStore, classByName)
 - api.ts - клиент JSON-API ядра (api) | hyper.ts - обработка гиперсобытий (handleHyper)
 - menus.tsx - меню и команды | print.ts - печать | a11y.ts - доступность | autolink.ts - автоссылки | hooks.ts
-- lang-data.json - данные языка для редактора
+- lang-data.json - функции и константы (генерируется tools/gen_langdata.py из docs/lang/ref/*.txt и signatures.json); help/*.md - темы нашей справки, вшиты в сборку (components/Help.tsx)
 - components/: ModelView, SchemeCanvas (схема), Hierarchy, DbfViewer (таблицы DBF), Inspector, ObjectProps/ObjectDialog, CodeEditor (Monaco), Debug, Messages, Graph/Graphs, PictureEditor, BitmapEditor, Palette, Help, Search, Options, MenuBar, Open/Link/Path/Print/ChooseClass/ProjectDialogs, Icon, ZoomSelect
 ## app/src-tauri/src
 - main.rs - оболочка Tauri: поднимает ядро и WebView (WebviewWindowBuilder)

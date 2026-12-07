@@ -18,13 +18,15 @@ help-install:
 	@test -d docs/help/topics || { echo "run 'make help' first"; exit 1; }
 	@tools/help_install.sh
 
-## compiler tables -> docs/lang/{builtins,operators,constants,tdl}.json
+## compiler tables -> docs/lang/{builtins,operators,constants,tdl}.json, then our reference
+## (docs/lang/ref) -> app/src/lang-data.json
 lang:
 	python3 tools/tpl2json.py fixtures/template docs/lang fixtures/library
 	python3 tools/gen_constants.py docs/lang/constants.json core/src/runtime/constants.rs
+	python3 tools/gen_langdata.py
 	@test -f docs/help/functions.json && \
-	    python3 tools/merge_functions.py docs/lang/builtins.json docs/help/functions.json docs/lang || \
-	    echo "docs/help/functions.json missing - run 'make help' to add descriptions"
+	    python3 tools/merge_functions.py docs/lang/builtins.json docs/help/functions.json docs/help || \
+	    echo "docs/help/functions.json missing - the optional original reference is skipped"
 
 ## model text of every image -> docs/corpus
 texts:

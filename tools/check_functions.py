@@ -34,7 +34,7 @@ def implemented() -> set[str]:
 
 
 def main() -> int:
-    table = json.load(open(ROOT / "docs/lang/functions.json", encoding="utf-8"))
+    table = [{"name": n} for n, _ in json.load(open(ROOT / "docs/lang/signatures.json", encoding="utf-8"))]
     have = implemented()
     groups = collections.defaultdict(list)
     ogre = db = 0
@@ -42,7 +42,7 @@ def main() -> int:
         n = f["name"].lower()
         if n in have:
             continue
-        if n.startswith(OGRE) or "Ogre" in (f.get("group") or ""):
+        if n.startswith(OGRE) or "_" in n.strip("_"):
             ogre += 1
         elif n.startswith("db"):
             db += 1

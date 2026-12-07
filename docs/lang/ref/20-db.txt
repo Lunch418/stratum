@@ -1,0 +1,49 @@
+## Базы данных DBF
+DbOpenBase: Открывает базу (каталог таблиц) и возвращает дескриптор.
+DbOpenTable: Открывает таблицу DBF в базе.
+DbCloseBase: Закрывает базу.
+DbCloseTable: Закрывает таблицу.
+DbCloseAll: Закрывает все базы и таблицы.
+DbGetError: Код последней ошибки.
+DbGetErrorStr: Текст ошибки по коду.
+DbSetDir: Задаёт каталог базы.
+DbGoTop: Переход к первой записи.
+DbGoBottom: Переход к последней записи.
+DbSkip: Смещение на n записей.
+DbGetPos: Номер текущей записи.
+DbGetCount: Число записей.
+DbGetFieldCount: Число полей.
+DbFieldId: Номер поля по имени.
+DbGetField: Значение поля текущей записи строкой.
+DbSetField: Записывает значение поля.
+DBGetFieldN: Числовое значение поля.
+DBGetFieldName: Имя поля по номеру.
+DBGetFieldType: Тип поля по номеру.
+DbInsertRecord: Вставляет запись.
+DbAppendRecord: Добавляет запись в конец.
+DbDeleteRecord: Помечает запись удалённой.
+DbUndeleteRecord: Снимает пометку удаления.
+DbSQL: Выполняет запрос из поддерживаемого подмножества SQL.
+DbCreateTable: Создаёт новую таблицу.
+DbZap: Удаляет все записи таблицы.
+DbPackFile: Физически удаляет помеченные записи.
+DbSortTable: Сортирует таблицу по полю.
+DbAddIndex: Создаёт индекс.
+DbDeleteIndex: Удаляет индекс.
+DbOpenIndex: Открывает файл индекса.
+DbSwitchToIndex: Делает индекс текущим.
+DbCloseIndex: Закрывает индекс.
+DbRegenIndex: Перестраивает индекс.
+DbSetTable: Связывает таблицу с именем.
+DbGetBlob: Читает MEMO или двоичное поле в поток.
+DbPutBlob: Записывает поток в MEMO или двоичное поле.
+DbFreeBlob: Очищает такое поле.
+DbGetDelMode: Режим показа удалённых записей.
+DbSetDelMode: Задаёт режим показа удалённых записей.
+DbSetCodePage: Задаёт кодовую страницу таблицы.
+DbGetCodePage: Кодовая страница таблицы.
+DbLock: Блокировка записи или таблицы.
+DbUnlock: Снятие блокировки.
+DbCopyTo: Копирует таблицу в другой файл.
+DbSetToKey: Переход к записи по ключу индекса.
+DbSetControlTable: Связывает элемент управления с таблицей (принимается без отображения).
