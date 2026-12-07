@@ -1110,31 +1110,10 @@ pub fn handle(method: &str, path: &str, query: &str, body: &str, shared: &Arc<Mu
                 .collect();
             json(format!("{{\"tick\":{},\"total\":{total},\"items\":[{}]}}", s.sim.tick_number(), items.join(",")))
         }
-        // справка: docs/help/topics/*.md (собирается локально из SC3.HLP)
-        ("GET", ["help"]) => {
-            let q = super::param(query, "q").map(super::url_decode).unwrap_or_default().to_lowercase();
-            let Some(dir) = help_dir() else { return json("[]".into()) };
-            let mut names: Vec<String> = std::fs::read_dir(dir)
-                .map(|rd| rd.filter_map(|e| e.ok()).filter_map(|e| e.path().file_stem().map(|s| s.to_string_lossy().to_string())).collect())
-                .unwrap_or_default();
-            names.retain(|n| q.is_empty() || n.to_lowercase().contains(&q));
-            names.sort_by_key(|n| (!n.to_lowercase().starts_with(&q), n.to_lowercase()));
-            names.truncate(50);
-            json(format!("[{}]", names.iter().map(|n| json_string(n)).collect::<Vec<_>>().join(",")))
-        }
-        // картинка темы справки (docs/help/images/NAME.png) в base64
-        ("GET", ["help-image", name]) => {
-            let name = super::url_decode(name);
-            let ok = !name.is_empty() && name.len() < 64 && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-');
-            let file = help_dir().and_then(|d| d.parent().map(|p| p.join("images").join(format!("{name}.png"))));
-            match file.filter(|_| ok).and_then(|f| std::fs::read(f).ok()) {
-                Some(bytes) => json(format!("{{\"data\":\"data:image/png;base64,{}\"}}", crate::gfx::svg::base64(&bytes))),
-                None => error("404 Not Found", "нет такой картинки"),
-            }
-        }
+                // необязательная локальная справка оригинала (docs/help/topics/*.md)
         ("GET", ["help", topic]) => {
             let topic = super::url_decode(topic);
-            let Some(dir) = help_dir() else { return error("404 Not Found", "справка не собрана: make help && make help-install (или STRATUM_HELP=папка с topics/ и images/)") };
+            let Some(dir) = help_dir() else { return error("404 Not Found", "локальная справка не установлена") };
             let found = std::fs::read_dir(&dir).ok().and_then(|rd| {
                 rd.filter_map(|e| e.ok().map(|e| e.path()))
                     .find(|p| p.file_stem().is_some_and(|s| s.to_string_lossy().eq_ignore_ascii_case(&topic)))
@@ -1153,19 +1132,14 @@ pub fn handle(method: &str, path: &str, query: &str, body: &str, shared: &Arc<Mu
             let Some(path) = super::param(query, "path").map(super::url_decode).filter(|p| !p.trim().is_empty()) else {
                 return error("400 Bad Request", "нужен путь path");
             };
-            let mut s = shared.lock().unwrap();
-            match s.open(std::path::PathBuf::from(path.trim())) {
-                Ok(()) => json(format!("{{\"ok\":true,\"dir\":{}}}", json_string(&s.project.dir.display().to_string()))),
-                Err(e) => error("400 Bad Request", &e),
-            }
+            open_dir(shared, std::path::PathBuf::from(path.trim()))
         }
         // новый проект с экрана приветствия: сразу в папке и с окном модели
         ("POST", ["starter"]) => {
             use crate::formats::builtin;
-            let mut s = shared.lock().unwrap();
-            match builtin::create_starter(&builtin::projects_dir()).map_err(|e| e.to_string()).and_then(|d| s.open(d)) {
-                Ok(()) => json(format!("{{\"ok\":true,\"dir\":{}}}", json_string(&s.project.dir.display().to_string()))),
-                Err(e) => error("400 Bad Request", &e),
+            match builtin::create_starter(&builtin::projects_dir()) {
+                Ok(dir) => open_dir(shared, dir),
+                Err(e) => error("400 Bad Request", &format!("не удалось создать проект: {e}")),
             }
         }
         // свои примеры: список и открытие (распаковываются в папку пользователя)
@@ -1179,14 +1153,9 @@ pub fn handle(method: &str, path: &str, query: &str, body: &str, shared: &Arc<Mu
         ("POST", ["example"]) => {
             use crate::formats::builtin;
             let id = super::param(query, "id").map(super::url_decode).unwrap_or_default();
-            let dir = match builtin::extract_example(&id, &builtin::projects_dir().join("examples")) {
-                Ok(d) => d,
-                Err(e) => return error("400 Bad Request", &e.to_string()),
-            };
-            let mut s = shared.lock().unwrap();
-            match s.open(dir) {
-                Ok(()) => json(format!("{{\"ok\":true,\"dir\":{}}}", json_string(&s.project.dir.display().to_string()))),
-                Err(e) => error("400 Bad Request", &e),
+            match builtin::extract_example(&id, &builtin::projects_dir().join("examples")) {
+                Ok(dir) => open_dir(shared, dir),
+                Err(e) => error("400 Bad Request", &format!("не удалось распаковать пример: {e}")),
             }
         }
         // новый проект: пустой в памяти или сразу в папке ?dir= с корнем ?root=
@@ -1742,6 +1711,15 @@ fn help_dir() -> Option<std::path::PathBuf> {
         }
     }
     list.into_iter().find(|p| p.is_dir())
+}
+
+/// Открывает проект и отвечает его папкой.
+fn open_dir(shared: &Arc<Mutex<Shared>>, dir: std::path::PathBuf) -> Response {
+    let mut s = shared.lock().unwrap();
+    match s.open(dir) {
+        Ok(()) => json(format!("{{\"ok\":true,\"dir\":{}}}", json_string(&s.project.dir.display().to_string()))),
+        Err(e) => error("400 Bad Request", &e),
+    }
 }
 
 /// Меняет поле графического объекта (инспектор и редактор рисунка).
