@@ -21,4 +21,4 @@ CloseStream(~f)
 функциями `Write` и `Read`. Папки: `CreateDir`, `GetFileList`, `FileExist`,
 `FileCopy`, `FileDelete`.
 
-Таблицы DBF обслуживают функции `Db...`.
+Для таблиц DBF есть функции `Db...`.

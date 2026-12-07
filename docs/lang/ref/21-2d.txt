@@ -1,8 +1,8 @@
 ## 2D: пространство и объекты
 EmptySpace2d: Удаляет всё из графического пространства.
-LockSpace2d: Принимается без действия: кадр и так выводится целиком после такта.
-SetCrdSystem2d: Принимается без действия.
-SetSpaceRenderEngine2d: Принимается без действия.
+LockSpace2d: Заглушка: кадр и так выводится целиком после такта.
+SetCrdSystem2d: Заглушка: ничего не делает.
+SetSpaceRenderEngine2d: Заглушка: ничего не делает.
 SetSpaceOrg2d: Сдвигает начало видимой области.
 GetSpaceOrg2dx: X начала видимой области.
 GetSpaceOrg2dy: Y начала видимой области.
@@ -16,13 +16,13 @@ CreatePolyLine2d: Создаёт ломаную по точкам: простр�
 AddPoint2d: Добавляет точку в ломаную перед указанным номером.
 DelPoint2d: Удаляет точку ломаной.
 SetVectorPoint2d: Перемещает точку ломаной: пространство, объект, номер, x, y.
-SetPoints2d: Принимается без действия.
+SetPoints2d: Заглушка: ничего не делает.
 GetVectorNumPoints2d: Число точек ломаной.
 GetVectorPoint2dx: X точки ломаной.
 GetVectorPoint2dy: Y точки ломаной.
-SetLineArrows2d: Принимается без действия.
+SetLineArrows2d: Заглушка: ничего не делает.
 GetRGNCreateMode: Всегда 0.
-SetRGNCreateMode: Принимается без действия.
+SetRGNCreateMode: Заглушка: ничего не делает.
 SetObjectOrg2d: Перемещает объект: пространство, объект, x, y.
     SetObjectOrg2d(~hs, ~obj, ~x, ~y)
 GetObjectOrg2dx: X левого верхнего угла объекта.
@@ -45,10 +45,10 @@ GetObjectType2d: Числовой код типа объекта.
 GetObjectName2d: Имя объекта.
 SetObjectName2d: Задаёт имя объекта.
 GetObject2dByName: Ищет объект по имени внутри группы (0 - во всём пространстве).
-SetObjectAttribute2d: Принимается без действия.
+SetObjectAttribute2d: Заглушка: ничего не делает.
 GetObjectAttribute2d: Всегда 0.
-LockObject2d: Принимается без действия.
-SetCurrentObject2d: Принимается без действия.
+LockObject2d: Заглушка: ничего не делает.
+SetCurrentObject2d: Заглушка: ничего не делает.
 GetCurrentObject2d: Всегда 0.
 GetNextObject2d: Следующий объект пространства после данного.
 GetObjectFromPoint2d: Верхний объект в точке (x, y), 0 если там пусто.
@@ -58,7 +58,7 @@ IsObjectsIntersect2d: 1, если пересекаются габаритные 
 CreateObjectFromFile2d: Вставляет рисунок VDR: пространство, файл, x, y, флаги.
 CopyToClipboard2d: Копирует объект в буфер модели.
 PasteFromClipboard2d: Вставляет объект из буфера.
-SaveRectArea2d: Принимается без действия.
+SaveRectArea2d: Заглушка: ничего не делает.
 GetTopObject2d: Самый верхний объект.
 GetBottomObject2d: Самый нижний объект.
 GetUpperObject2d: Объект над данным.
@@ -103,9 +103,9 @@ GetBrushStyle2d: Стиль кисти.
 GetBrushHatch2d: Штриховка кисти.
 GetBrushRop2d: Режим смешивания кисти.
 GetBrushDib2d: Растр кисти.
-SetBrushPoints2d: Точки градиента: принимается без действия.
-SetBrushColors2d: Цвета градиента: принимается без действия.
-SetBkBrush2d: Принимается без действия.
+SetBrushPoints2d: Точки градиента: заглушка, ничего не делает.
+SetBrushColors2d: Цвета градиента: заглушка, ничего не делает.
+SetBkBrush2d: Заглушка: ничего не делает.
 GetBkBrush2d: Возвращает признак существования пространства.
 GetPenObject2d: Перо объекта.
 GetBrushObject2d: Кисть объекта.
@@ -176,10 +176,10 @@ GetControlTextLength2d: Длина текста.
 CheckDlgButton2d: Ставит или снимает флажок.
 IsDlgButtonChecked2d: Отмечен ли флажок.
 EnableControl2d: Разрешает или запрещает элемент.
-SetControlFocus2d: Принимается без действия.
+SetControlFocus2d: Заглушка: ничего не делает.
 GetControlStyle2d: Стиль элемента.
-SetControlStyle2d: Принимается без действия.
-SetControlFont2d: Принимается без действия.
+SetControlStyle2d: Заглушка: ничего не делает.
+SetControlFont2d: Заглушка: ничего не делает.
 LBAddString: Добавляет строку в список.
 LBClearList: Очищает список.
 LBDeleteString: Удаляет строку по номеру.

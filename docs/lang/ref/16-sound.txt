@@ -39,5 +39,5 @@ FrameSetSrcRect2d: Область исходного кадра, показыв�
 FrameGetVideo2d: Дескриптор видео у объекта.
 BeginWriteVideo2d: Начинает "запись видео"; файл AVI не создаётся.
 WriteVideoFrame2d: Считает кадр записи (файл не пишется).
-VideoDialog: Принимается без действия.
+VideoDialog: Заглушка: ничего не делает.
 GetVideoMarker: Не поддерживается, возвращает 0.

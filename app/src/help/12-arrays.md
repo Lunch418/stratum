@@ -15,4 +15,4 @@ LogMessage(String(vGetCount(~a)) + " " + String(vGetF(~a, 1, "x")))
 delete(~a)
 ```
 
-`vSort`, `vDelete`, `vSave` и `vLoad` (через поток) - остальные операции.
+Ещё есть `vSort`, `vDelete`, а также `vSave` и `vLoad` - сохранение в поток и чтение из него.
